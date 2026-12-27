@@ -6,7 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__))+'/';FR=sys.argv[1];VO=json.load(
 TX=dict(N1='Kamu *laper. / Duit sisa / *dua *ribu.',N2='Terus... / kamu nyium / bau *rendang.',P1='Temennya siapa, / Mas?',K1='Temennya... / yang *nikah.',P2='Ya iya, / yang *mana?',K2='Yang... / *cowok?',N3='Katanya cuma / mau *nyicip.',
  I1='Lahap bener, Mas. / Temen deket, ya?',K3='Deket banget, Bu. / Udah kayak *sodara.',I2='!YA !AMPUN! / !PAK !MC! / *INI *SODARANYA!',M1='Silakan, Mas. / Sepatah dua patah / kata.',K4='Dia itu... / orangnya... / *orang.',B1='*Dalem banget...',
  C1='Bentar. / Lu *siapa, dah?',K5='Hehe... / *numpang *makan, / Mas.',C2='Siapa lagi yang / *numpang *makan?!',M2='Saya juga, Mas. / Mic-nya aja / *nemu.',I3='!KABUUUR!',O1='Awas, awas! / *Kuahnya!',M3='Hadirin, / *hati-hati / di jalan!',
- C3='Woi! / *Motor gua jangan / dibawa lari!',S1='...*Rendangnya / aman?',N4='Siapa yang pernah / *numpang *makan? / *Ngaku / di komen!')
+ C3='Woi! / *Motor gua jangan / dibawa lari!',S1='*...Rendangnya / aman?',N4='Siapa yang pernah / *numpang *makan? / *Ngaku / di komen!')
 def suku(w):
     w=w.lower();return {'mc!':2,'mic-nya':2,'kabuuur!':3}.get(w.strip('*!'),max(1,len(re.findall('[aiueo]+' if 'ai' in w or 'au' in w else '[aiueo]',w))))
 _au={}

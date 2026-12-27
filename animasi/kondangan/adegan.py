@@ -234,7 +234,7 @@ if shot in('H1','H2','H3','H4'):   # lari massal
 if shot=='H1':   # keluar dari gerbang
     LS=PG_([(-0.62, -5.6, 'piring', 3.4), (0.62, -4.78, 'galon', 3.4), (0.0, -3.96, 'piring', 3.4), (-0.62, -3.14, 'kursi', 3.4), (0.62, -2.32, 'ompreng', 3.4), (0.0, -1.5, 'kipas', 3.4), (-0.62, -0.68, 'piring', 3.4), (0.62, 0.14, 'kardus', 3.4), (0.0, 0.96, 'piring', 3.4), (-0.62, 1.78, 'sapu', 3.4), (0.62, 2.6, 'piring', 3.4), (0.0, 3.42, 'piring2', 3.4), (-0.62, 4.24, 'kursi', 3.4), (0.62, 5.06, 'piring', 3.4), (0.0, 5.88, 'piring', 3.4), (-0.62, 6.7, 'galon', 3.4), (0.62, 7.52, 'piring2', 3.4), (0.0, 8.34, 'kursi', 3.4)]);X0=[p.x for p in LS]
     def upd(t):
-        for i,p in enumerate(LS):p.di(t+1.15);y=p.L.o.location.y;p.L.o.location.x=X0[i]+(X0[i]*1.7+.25*sn(i*2.1)-.35)*ez((-6.8-y)/4)
+        for i,p in enumerate(LS):p.di(t+1.15);y=p.L.o.location.y;p.L.o.location.x=X0[i]+(X0[i]*1.7+.25*sn(i*2.1)-.35)*ez((-6.8-y)/4);x_=p.L.o.location.x;cx=-.55+.1*t/2.6;d_=y-(-13.4-2.9*min(1,t/2.6));p.L.o.location.x=x_+((min(x_,cx-1.1) if i%2==0 else max(x_,cx+1.1))-x_)*ez((3.-d_)/1.9) if abs(x_-cx)<1.1 else x_   # nyamping, jangan nembus kamera
         km_(lp((-.55,-13.4,1.55),(-.45,-16.3,1.45),t/2.6),(-.25,-7.6,1.10),25,18,.05*sn(t*3))
 elif shot=='H2':   # ibu ompreng: kuahnya!
     Q_=ibuompreng();OM=inst(ompreng(),s=1.08);ml=ML('O1');EI=Q_.eyeC[0].z;LS=PG_([(-1.35,-7.9,'piring',3.),(1.05,-7.5,'galon',3.),(-.75,-6.9,'kursi',3.),(.45,-6.6,'piring2',3.),(-1.9,-6.6,'kardus',3.),(1.5,-6.2,'piring',3.),(-.1,-5.7,'piring',3.)]);kh=terbang(18,(0,0,0),7,(.5,.4),(.5,1.5),lambda i:sph('kh',(0,0,-9),.007+.004*(i%3),mat('kuahr',(.55,.22,.04),.1,coat=1)),2.0)
@@ -267,7 +267,7 @@ if shot=='J1':   # helm dulu, baru kabur
         [p.di(t) for p in LT_];tg_=W_['J1'];v=RP(t,.8,.95)*.006;k=ez((t-tg_)/.1);PV.location=(-.05+v*sn(t*95),-3.1-2.2*max(0,t-tg_),v*abs(sn(t*83)));PV.rotation_euler=(-.25*k,0,0);n=1-ez((t-.52)/.18);nd=.22*G_1(t,1.05,.12)
         naikm(t,dict(spine=(.04+.08*k,0,0),neck=(-.02,0,0),head=(-.04+nd,.0,.0),naik=.5+.7*k,cemas=-1.2,senyum=.9,lid=.12-.6*k,jaw=.03+.5*k,**({'hand.L':((.085,-.02,ES-.12-.02),(1,.2,-.5),(-.4,-.1,1),(-1,.2,0)),'hand.R':((-.085,-.02,ES-.12-.02),(-1,.2,-.5),(.4,-.1,1),(1,.2,0)),'curl.L':.4,'curl.R':.4} if t<.55 else {})),dict(head=(.0,-.30,.0+.0),neck=(0,-.25,0),spine=(.05,-.18,0),naik=1.6,cemas=1.4,lid=-.75,jaw=.10,senyum=-.8));km_(lp((-.86,-5.75,1.40),(-.80,-5.62,1.42),t/1.7),(-.16,-3.3,1.20),26,8,.09)
 elif shot=='J2':   # wheelie keluar gerbang
-    G=gang();LS=[Pelari(i,x,y,b,v) for i,(x,y,b,v) in enumerate(((-2.5,-9.4,'piring',2.8),(1.5,-10.4,'kursi',2.8),(-2.7,-12.0,'galon',2.8),(1.45,-13.,'piring',2.8)))]
+    G=gang();LS=[Pelari(i,x,y,b,v) for i,(x,y,b,v) in enumerate(((-2.9,-10.5,'piring',2.8),(1.5,-10.4,'kursi',2.8),(-2.7,-12.0,'galon',2.8),(1.45,-13.,'piring',2.8)))]
     def upd(t):
         [p.di(t,.5*(1 if p.x>0 else -1)*ez(t/.3)*0) for p in LS];w=ez(t/.45);y=-5.2-4.6*t-1.2*t*t;x=-.15+.25*sn(t*4)*w;PV.location=(x,y,0);th=.80*w+.10*sn(t*7);PV.rotation_euler=(-th,.10*sn(t*4+1),.12*sn(t*4+.5))
         naikm(t,dict(spine=(.20,0,0),neck=(.20,0,0),head=(.25,0,.05*sn(t*20)),jaw=.95,lid=-.6,naik=1.6,cemas=-.5,senyum=1.2),dict(spine=(.25,-.0,0),neck=(.10,-.22,0),head=(.20,-.32,0),jaw=.12,lid=-1.,naik=1.8,cemas=1.5,senyum=-1.));km_(lp((-2.35,-9.6,.75),(-2.45,-12.9,.85),ez(t/1.5)),(x,y+.45,1.10),24,14,-.10)
