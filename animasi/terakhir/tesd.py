@@ -1,0 +1,10 @@
+import sys,os;W_,KM=sys.argv[1],sys.argv[2];LR=int(sys.argv[3]) if len(sys.argv)>3 else 0;sys.argv=['x','X','0','1','/tmp']
+import time;T0=time.time();exec(open('/home/user/animasi/terakhir/mesin.py').read())
+for f in('kepala','bocil','dunia'):exec(compile(open(RT+f+'.py').read(),f,'exec'))
+kampung(W_,LR);mangga();B=bola();B.location=(.25,1.4,.11);b=burung();b(1)
+for i,(x,y) in enumerate(((-.7,3.0),(.9,3.0))):s=sandalj(SDL[i]);s.location=(x,y,.03)
+s=sandalj(SDL[1],1.35);s.location=DHN[0];s.rotation_euler=(.9,.4,.6)
+h=riki();h.o.location=(-.25,1.4,0);berdiri(h,senyum=1,buka=.5,naik=.4);lampu((1.6,-1.6,2.2),(0,1.4,.8),42,1.6,(1,.74,.55))
+{'a':lambda:cam((.3,-2.6,1.0),(.1,1.4,1.12),30,4.0,4),'b':lambda:cam((-3.5,-1.5,1.7),(1.6,5,2.0),24),'c':lambda:cam((1.5,.9,1.5),DHN[0],45,2.3,3)}[KM]();print('siap',round(time.time()-T0,1))
+r=S.render;r.engine='CYCLES';C=S.cycles;C.samples=int(os.environ.get('SPP','4'));C.use_denoising=True;C.denoiser='OPENIMAGEDENOISE';C.max_bounces=5;C.diffuse_bounces=1;C.transparent_max_bounces=12;C.use_light_tree=False;C.sample_clamp_indirect=4;r.threads_mode='FIXED';r.threads=1;r.resolution_x=1080;r.resolution_y=1920;r.resolution_percentage=int(os.environ.get('PC','40'));S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Punchy';S.view_settings.exposure=float(os.environ.get('EV','.25'))
+t0=time.time();r.filepath=f"{os.environ['O']}/d_{W_}_{KM}{LR}.png";bpy.ops.render.render(write_still=True);print('render',round(time.time()-t0,1))
