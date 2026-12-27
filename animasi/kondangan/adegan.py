@@ -219,7 +219,7 @@ elif shot=='G2':   # satu tangan naik... lalu satu tenda
 elif shot=='G3':   # MC ikut ngaku
     Q_=mc();Q_.o.location=(-1.15,4.35,.291);MK=inst(mikm());ml=ML('M2');EM=Q_.eyeC[0].z;inst(sepiker(),(-2.35,4.0,.0),.3)
     def upd(t):
-        te=W_['M2']+W_['dM2'];q=ez(t/.2);z=ez((t-te+.35)/.15);dr(Q_,1.7,t,kdp=1,spine=(.03,0,0),head=(.04-.05*ml(t),-.12,.10),look=(.12*sn(t*2.5),0),jaw=.04+.45*ml(t),senyum=1.0+.5*z,naik=1.2,cemas=1.2,lid=-.2,**MICP(Q_),**{'hand.L':((.25,-.10,EM-.45+.62*q),(1,.3,-.4),(.05,-.1,1),(-.1,-1,0)),'curl.L':.06});genggam(Q_,MK,'.R',.055);km_(lp((-.95,3.15,.291+EM+.0),(-1.02,3.32,.291+EM-.02),t/2.7),(-1.12,4.35,.291+EM-.06),26,6,-.06)
+        te=W_['M2']+W_['dM2'];q=ez(t/.2);z=ez((t-te+.35)/.15);dr(Q_,1.7,t,kdp=1,spine=(.03,0,0),head=(.04-.05*ml(t),-.12,.10),look=(.12*sn(t*2.5),0),jaw=.04+.45*ml(t),senyum=1.0+.5*z,naik=1.2,cemas=1.2,lid=-.2,**MICP(Q_),**{'hand.L':((.25,-.10,EM-.45+.62*q),(1,.3,-.4),(.05,-.1,1),(-.1,-1,0)),'curl.L':.06});genggam(Q_,MK,'.R',.055);km_(lp((-.95,3.15,.291+EM+.0),(-1.02,3.32,.291+EM-.02),t/4.7),(-1.12,4.35,.291+EM-.06),26,6,-.06)
 elif shot=='G4':   # KABUUUR
     I_=heboh_();I_.o.location=(1.0,.35,0);I_.o.rotation_euler=(0,0,pi);EI=I_.eyeC[0].z;ml=ML('I3');LT_=[Pelari(i,x,y,None,0) for i,(x,y) in enumerate(((.3,-1.4),(1.7,-1.0),(-.5,-.6),(-1.4,-1.7),(2.0,-2.3),(.7,-2.6),(-2.1,-.3),(-.7,-2.9),(1.45,-3.3),(-1.7,-3.4)))];inst(kursih(),(1.75,-.1,.22),(pi/2,0,.5));inst(kursih(),(.1,-.4,.22),(pi/2,0,2.))
     def upd(t):
