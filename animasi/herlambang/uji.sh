@@ -1,0 +1,3 @@
+#!/bin/bash
+# uji.sh "SHOT f1,f2" ... -> gambar cek
+P=/home/user/animasi/alat; cd /home/user/animasi/herlambang; export O=$(mktemp -d $P/kb.XXXX) FULL=1 PC=${PC:-26} SPP=${SPP:-4} TH=1; printf "%s\n" "$@" | timeout 560 xargs -P4 -L1 bash -c 'FR=$1 python3 set.py $0 0 0 $O 2>&1 | grep -E "Error|line [0-9]|dtk" | grep -v CUEW | sed "s/^/$0 /"'; i=0; for x in "$@"; do set -- $x; for n in ${2//,/ }; do f=$O/$1_$(printf %04d $n).png; [ -f $f ] && { cp $f $O/z$(printf %02d $i).png; i=$((i+1)); }; done; done; ffmpeg -y -loglevel error -i $O/z%02d.png -vf "scale=${W:-380}:-1,tile=${T:-4x2}" -frames:v 1 $P/ut.png; echo $i gambar $O

@@ -1,0 +1,75 @@
+Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel YouTube **Tesseracta Lab**. Jawab pakai bahasa Indonesia santai (gua/lu), singkat. User di HP, jadi balas pendek, dan kirim videonya langsung kalau udah jadi.
+
+**Langkah pertama tiap sesi baru: `bash pasang.sh`** (masang alat, dan nyambungin `/home/user/animasi` ke repo ini). Mesinnya udah jadi, jangan bikin dari nol. Baca dulu `animasi/remote2/` (proyek terbaru, contoh paling lengkap), baru kerja.
+
+## Banyak sesi jalan barengan
+- Satu sesi = satu video. Satu serial jangan dikerjain dua sesi sekaligus.
+- Proyek baru = folder baru di `animasi/` (contoh `remote3/`, `herlambang2/`). Pakai mesin yang ada lewat import/exec, jangan ngubah folder proyek lain.
+- Kalau video udah disetujui, simpan kode, suara, dan data proyeknya ke repo (cuma folder proyek itu + catatan status di file ini). Gambar render dan mp4 jangan dimasukin, udah diatur di `.gitignore`.
+- Mesin cloud mati kalau lama nganggur, dan yang belum di-push hilang. Kirim videonya begitu jadi.
+
+## Alat
+- **Blender lewat Python (`bpy`)**, mesin render Cycles. Nggak buka aplikasi Blender, semuanya kode.
+- **MakeHuman** (`aset/mh` + folder `makehumancommunity`): badan, baju, rambut, kulit.
+- **skia-python + ffmpeg**: teks, kartu, efek layar, gabung video 1080x1920 60 fps.
+- **FluidSynth**: musik. **Freesound (lisensi CC0)**: efek suara.
+- **sherpa-onnx whisper**: ngecek isi suara. **Piper**: nyocokin waktu tiap kata.
+- Suara tokoh gua bikin sendiri di ElevenLabs, terus gua kirim filenya.
+
+## Isi folder
+- `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
+- `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
+- `remote2/`: Percepat Waktu Part 2. `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
+
+Isi tiap proyek:
+- `set.py` = pintu masuk render, `dunia.py` = tempat & benda, `adegan.py` = tiap shot (`if shot=='A1'` + fungsi `upd(t)`).
+- `urutan.py` = urutan adegan, ngikutin durasi suara asli. `tampil.py` = lapisan teks/kartu. `gabung.py` = gabung gambar + suara. `rek.py` = daftar efek suara.
+- `suara_pakai.json` = potongan suara (`kunci: [file, awal, akhir]`), `kata.json` = waktu tiap kata.
+
+## Urutan kerja
+1. **Cerita dulu.** Kirim cerita lengkap, tunggu gua setuju. Bocil harus langsung ngerti.
+2. **Naskah ElevenLabs** per tokoh: pakai tag ekspresi (narator juga), tanpa baris kosong antar kalimat.
+3. Gua kirim suara. Ubah ke WAV 48 kHz mono 16-bit, cek isinya pakai whisper, potong per kalimat ke `suara_pakai.json`.
+4. Tulis `urutan.py`, jalanin `python3 gabung.py waktu`, `python3 selaras.py`, terus `gabung.py waktu` lagi.
+5. Bikin `dunia.py` + `adegan.py`. Tes kecil: `./uji.sh "A1 0,20" "B2 30"`, lihat gambarnya, benerin. Cek gambar awal DAN akhir tiap shot: badan tembus benda, tangan nutupin muka, muka gelap, benda nyasar.
+6. Render final: `python3 garap.py simpan A0 A1 ...` (aman kalau mati di tengah, yang udah jadi nggak diulang).
+7. Isi gambar di antaranya: `python3 ../tidur/isi.py simpan`, terus `python3 tajam.py` buat yang rusak.
+8. Gabung: `python3 gabung.py simpan HASIL.mp4`.
+9. Cek sebelum ngasih ke gua: 1080x1920, 60 fps, durasi, sekitar -14 LUFS, puncak di bawah -1,5 dBFS, lihat potongan gambar sampai detik terakhir, dan whisper-in hasil akhirnya. Kalau nggak bisa denger langsung, bilang jujur.
+
+Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu gambar; gerakan cepat (`CEPAT`) semua gambar.
+
+## Mesin cloud
+4 CPU, RAM sekitar 15 GB, tanpa GPU. `garap.py` jalan 4 proses. Render panjang selalu di latar belakang. Jangan render barengan sama kerjaan berat lain. Video 1,5 menit sekitar 1-1,5 jam render.
+
+## Gaya video
+- Manusia 3D semi-realistis, tokoh jelas beda-beda, tokoh sampingan jangan mirip tokoh utama.
+- 3 detik pertama harus langsung narik. Sekitar 1 menit sampai 1:30.
+- Subtitle muncul kata per kata, putih, kata penting kuning, font Jakarta800.
+- Humor dari kejadian sehari-hari orang Indonesia. Ceritanya simpel, nyambung, nggak kebanyakan twist.
+- Musik di bawah suara (sekitar 13 dB) dan berhenti pas momen lucu/tegang. Efek suara natural, jangan cringe.
+- Penutup serial: pilihan A/B/C yang jelas pakai gambar + ajakan komen dan subscribe.
+- Nama orang yang komen boleh ditampilin (username aja, tanpa foto). Jangan ngarang nama.
+- Nggak ada darah, nggak ada yang jorok, nggak pakai wajah orang asli.
+
+## Percepat Waktu
+Part 1: kamu nemu remote pengatur waktu, lihat besok dapur gosong dan kamu udah nggak ada. Part 2: penonton milih C (lari). Mamah ternyata punya remote juga. Akhirnya jam 18.59, dapur bau gas, Mamah mau nyalain kompor.
+Pilihan Part 3: A tarik Mamah keluar, B teriak jangan masak, C kabur lagi.
+Rencana hasil (RAHASIA, jangan ditulis di judul/deskripsi/komen): A = Mamah selamat tapi kucing masih di dalam. B = Mamah nggak jadi masak, tapi bapak ronda dateng sambil ngerokok. C = temen masuk nolongin Mamah, makanya tangannya diperban.
+Aturan: yang megang remote nggak ikut berhenti.
+
+## Herlambang (6 part, Part 1 jadi)
+Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
+P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di kantong. P3: Rendi jadi murid, ada surat ancaman. P4: permen merah bikin orang nurut, pembuatnya Kepala Sekolah. P6: Herlambang ketangkep, Rendi ngambil topinya.
+
+## Pelajaran penting
+- Kalau suara satu kalimat diganti, jangan render ulang: cocokin tempo gambar yang ada ke suara baru (contoh `alat/tempo.py`).
+- Orang lari di trotoar, bukan di tengah jalan. Barang yang dibawa harus beneran digenggam (`jinjing`, `pegang` di `remote2/dunia.py`). Cek tangan dari dekat sebelum render final.
+- Pilihan akhir harus sekonkret Part 1. Jangan pakai tombol misterius atau twist yang bikin bocil bingung.
+- Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
+- `kata.json` untuk N1 dan K2 di `remote2` disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
+
+## Status
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
+- Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).

@@ -1,0 +1,14 @@
+__pycache__/
+*.mp4
+*.log
+.venv/
+animasi/*/simpan*/*
+!animasi/remote/simpan/
+!animasi/remote/simpan/B5_bg.png
+!animasi/remote/simpan/B3_bg.png
+animasi/*/asli/
+animasi/*/coba/
+animasi/*/dengar/
+animasi/alat/asr/
+animasi/alat/r2.*/
+animasi/alat/*.png

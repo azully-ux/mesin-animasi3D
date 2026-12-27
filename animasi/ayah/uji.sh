@@ -1,0 +1,3 @@
+#!/bin/bash
+# uji.sh "SHOT frame" ... : lihat cepat ke $P/uq.png
+P=/home/user/animasi/alat; cd /home/user/animasi/ayah; mkdir -p $P/uq; rm -f $P/uq/*; export FULL=1 PC=${PC:-28} SPP=6 TH=1; printf "%s\n" "$@" | timeout 280 xargs -P4 -L1 bash -c 'FR=$1 python3 set.py $0 0 0 '$P'/uq 2>&1 | grep -E "Error|line [0-9]|hilang|^sisa" | grep -v CUEW | sed "s/^/$0 /"'; i=0; L=""; for x in "$@"; do set -- $x; f=$P/uq/$1_$(printf %04d $2).png; [ -f $f ] && { cp $f $P/uq/z$(printf %02d $i).png; i=$((i+1)); }; done; ffmpeg -y -loglevel error -i $P/uq/z%02d.png -vf "scale=${W:-360}:-1,tile=${T:-6x2}" -frames:v 1 $P/uq.png; echo $i gambar
