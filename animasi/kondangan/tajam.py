@@ -8,5 +8,9 @@ for l in o.splitlines():
     if m:print(k,m,flush=True);tot+=len(m);J+=[(k,m[i:i+14]) for i in range(0,len(m),14)]
 print('total',tot,flush=True)
 if 'n' in sys.argv:sys.exit()
-r=lambda q:subprocess.run(['python3','set.py',q[0],'0','0',O],env={**os.environ,'O':O,'FULL':'1','PC':'60','SPP':'3','TH':'1','FR':','.join(map(str,q[1]))},capture_output=True).returncode
+def mutu(O,s):   # adegan yang gambarnya sudah ada ikut ukuran itu, sisanya 50% 2 sampel (cepat)
+    import glob,struct
+    p=sorted(glob.glob(f'{O}/{s}_*.png'));w=struct.unpack('>I',open(p[0],'rb').read(20)[16:20])[0] if p else 540
+    return {'PC':str(round(w/10.8)),'SPP':'2'}
+r=lambda q:subprocess.run(['python3','set.py',q[0],'0','0',O],env={**os.environ,'O':O,'FULL':'1',**mutu(O,q[0]),'TH':'1','FR':','.join(map(str,q[1]))},capture_output=True).returncode
 print(ThreadPool(4).map(r,sorted(J,key=lambda q:-len(q[1])),chunksize=1))
