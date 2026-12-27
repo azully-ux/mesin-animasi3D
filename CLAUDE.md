@@ -38,7 +38,7 @@ Isi tiap proyek:
 8. Gabung: `python3 gabung.py simpan HASIL.mp4`.
 9. Cek sebelum ngasih ke gua: 1080x1920, 60 fps, durasi, sekitar -14 LUFS, puncak di bawah -1,5 dBFS, lihat potongan gambar sampai detik terakhir, dan whisper-in hasil akhirnya. Kalau nggak bisa denger langsung, bilang jujur.
 
-Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu gambar; gerakan cepat (`CEPAT`) semua gambar.
+Render: **100% resolusi (1080x1920), 1 sampel**, denoise OpenImageDenoise, `use_fast_gi` REPLACE (contoh `kondangan/set.py` + `kondangan/garap.py`), 24 fps, **semua gambar dirender asli**, sekitar 8 detik per gambar. Cara lama (60%, 3 sampel, selang satu gambar + `isi.py`) bikin gambar burik dan benda kecil jadi dobel, user komplain. Jangan dipakai lagi.
 
 ## Mesin cloud
 4 CPU, RAM sekitar 15 GB, tanpa GPU. `garap.py` jalan 4 proses. Render panjang selalu di latar belakang. Jangan render barengan sama kerjaan berat lain. Video 1,5 menit sekitar 1-1,5 jam render.
@@ -72,5 +72,5 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 
 ## Status
 - Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
-- Lagi dikerjain: Numpang Makan (`kondangan/`), belum disetujui. Semua suara udah lengkap, render akhir jalan. File `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`.
+- Lagi dikerjain: Numpang Makan (`kondangan/`), belum disetujui. Versi pertama udah dikirim, user bilang bagus tapi burik dan distorsi. Render ulang HD ke `simpan2/` lagi jalan (`./lanjut.sh simpan2 NUMPANG_MAKAN_HD.mp4`). File `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`.
 - Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).
