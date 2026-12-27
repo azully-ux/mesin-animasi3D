@@ -7,7 +7,7 @@ _kc=open('/home/user/animasi/kebelet/ruang.py').read();exec(compile(_kc.split('d
 CEPAT={};_T=[0];WK=json.load(open(RD+'waktu.json')) if os.path.exists(RD+'waktu.json') else {}
 exec(compile(open(RD+'orang.py').read(),'orang','exec'));exec(compile(open(RD+'dunia.py').read(),'dunia','exec'));exec(compile(open(RD+'adegan.py').read(),'adegan','exec'))
 _upd=upd
-def upd(t):_T[0]=t;_upd(t)
+def upd(t):_T[0]=t;lalin(t);_upd(t)
 def LANG(a,b):
     n=json.load(open(RD+'jumlah.json')).get(shot,1);return [f for f in range(a,b) if f%2==0 or f==n-1 or any(x<=f<y for x,y in CEPAT.get(shot,[]))]
 _tail=open('/home/user/animasi/parkir/set.py').read().split("if not S.camera",1)[1].replace("C.transparent_max_bounces=6","C.transparent_max_bounces=20").replace("P=[h.o.matrix_world","P_b=[h.o.matrix_world").replace("P+=[c.matrix","P_b+=[c.matrix").replace("for p in P:","for p in P_b:").replace("else range(a,b)","else LANG(a,b)").replace("C.denoiser='OPENIMAGEDENOISE'","C.denoiser='OPENIMAGEDENOISE';C.denoising_prefilter='FAST';C.denoising_quality='BALANCED';C.use_light_tree=False")
