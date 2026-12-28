@@ -25,7 +25,7 @@ def audio():
     # musik: satu tarikan tanpa putus; ditarik mundur dari beat 3:33 (mulai sekitar 2:25), pelan & diredam di awal, penuh tepat di beat
     SY,TB_=WK['sunyi'],S0['F1'];EY=next(s for k,s in KL if k=='N6a');K_=lambda *p:np.interp(tm,[q[0] for q in p],[q[1] for q in p])[:,None]
     def muat(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
-    m=muat(HERE+('sfx/piano.wav' if TL else 'sfx/lagu.mp3'));LG=m[0 if TL else int(212.91*SR)-int(TB_*SR):][:n];LG=np.pad(LG,((0,n-len(LG)),(0,0)));LG=LG*(.105 if TL else .125)/np.sqrt((LG[int(TB_*SR):int((TB_+9)*SR)]**2).mean())
+    m=muat(HERE+('sfx/piano.wav' if TL else 'sfx/lagu.mp3'));LG=m[0 if TL else int(214.575*SR)-int(TB_*SR):][:n];LG=np.pad(LG,((0,n-len(LG)),(0,0)));LG=LG*(.105 if TL else .125)/np.sqrt((LG[int(TB_*SR):int((TB_+9)*SR)]**2).mean())
     RD=np.stack([filt(LG[:,c],40,1100) for c in(0,1)],1);md=K_((0,.95),(44,.9),(SY-1,.45),(SY+.1,.95),(EY,.9),(TB_-.02,.45),(TB_,0)) if not TL else 0;LG=LG*(1-md)+RD*md
     kr=1.9 if TL else 1.;LG=LG*K_((0,0),(1.0,.66*kr),(44,.66*kr),(SY-.7,.76*kr),(SY+.05,.20*kr),(EY-.1,.22*kr),(EY+.6,.46*kr),(TB_-.03,.68*(1.3 if TL else 1)),(TB_-.005,1),(S0['G1'],1.),(S0['G1']+1.5,.80),(S0['H1'],.75),(S0['H1']+1,.62),(S0['I1'],.70),(S0['I2'],.85),(TOT-1.6,1.),(TOT-.05,0))
     def rek(f,a,lo,hi):
