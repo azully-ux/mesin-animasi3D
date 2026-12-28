@@ -12,3 +12,6 @@ animasi/*/dengar/
 animasi/alat/asr/
 animasi/alat/r2.*/
 animasi/alat/*.png
+# kondangan: mesh hasil panggang (bisa dibikin ulang: panggang.py; set.py BANGUN) dan gambar tes
+animasi/kondangan/*.blend
+animasi/alat/kd.*/
