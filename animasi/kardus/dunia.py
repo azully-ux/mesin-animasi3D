@@ -75,8 +75,8 @@ def gerbang(w='kelabu',buka=0.):   # tembok penjara + pintu besi dua daun
     P=[V((x,Y+.16*cs(x*16),4.32+.16*sn(x*16))) for x in np.arange(-6,6,.035)];batang(P,.008,.008,polos('kwt',(.35,.35,.35),.4,metal=.7),5)
     g=polos('gbs',(.040,.105,.075),.42,metal=.35,noise=.12,scale=5);L=[]
     for s in(-1,1):
-        e=emp((s*1.33,Y-.05,0));box('gb',(-s*.66,0,1.6),(1.30,.06,3.14),g,.01,par=e);[box('gr',(-s*.66,-.045,z),(1.26,.04,.08),g,.006,par=e) for z in(.25,1.15,2.05,2.95)];[sph('pk',(-s*(.10+.225*i),-.07,z),.017,g,par=e) for i in range(6) for z in(.25,1.15,2.05,2.95)];L.append((e,s));MV.append(e) if buka else None
-    cyl('gg',(-.12,Y-.14,1.25),.05,.03,polos('krm',(.7,.7,.7),.2,metal=1),rot=(pi/2,0,0))
+        e=emp((s*1.33,Y-.05,0));box('gb',(-s*.66,0,1.6),(1.30,.06,3.14),g,.01,par=e);[box('gr',(-s*.66,-.045,z),(1.26,.04,.08),g,.006,par=e) for z in(.25,1.15,2.05,2.95)];[sph('pk',(-s*(.10+.225*i),-.07,z),.017,g,par=e) for i in range(6) for z in(.25,1.15,2.05,2.95)];L.append((e,s));MV.append(e) if buka or w=='siang' else None
+    cyl('gg',(1.21,-.09,1.25),.05,.03,polos('krm',(.7,.7,.7),.2,metal=1),rot=(pi/2,0,0),par=L[0][0])   # gagang ikut daun pintu kiri
     def bk(u):
         for e,s in L:e.rotation_euler=(0,0,-s*1.45*u)
     bk(buka);return bk

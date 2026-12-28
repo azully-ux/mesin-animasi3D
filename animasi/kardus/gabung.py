@@ -50,13 +50,16 @@ if __name__=='__main__':
         import PIL.Image as I;L=[I.fromarray(frame(int(float(q)*60))).convert('RGB').resize((360,640)) for q in sys.argv[3].split(',')];o=I.new('RGB',(360*len(L),640));[o.paste(m,(360*i,0)) for i,m in enumerate(L)];o.save(OUT);sys.exit()
     if OUT=='suara':audio();sys.exit()
     # python3 gabung.py FOLDER KELUAR(tanpa .mp4) : KELUAR_full/_part1/_part2.mp4; gambar dienkode per potong lalu disambung tanpa enkode ulang
-    audio();n1=round(S0['X1']*FPS);n2=round(TP2*FPS);nt=round(TOT*FPS)
+    LK=2 if os.environ.get('KILAT') else 1   # KILAT=1: gerak kamera 30 per detik (berkas tetap 60 fps), dua kali lebih cepat
+    PT=os.environ.get('POTONG','full,part1,part2').split(',');os.environ.get('SUARAJADI') or audio();n1=round(S0['X1']*FPS);n2=round(TP2*FPS);nt=round(TOT*FPS)
     def enk(nm,a,b,kartu):
         global KARTU
-        KARTU=kartu;ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','60','-i','-','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf',os.environ.get('CRF','18'),'-pix_fmt','yuv420p','-video_track_timescale','15360',f'{FR}/_v_{nm}.mp4'],stdin=subprocess.PIPE)
+        KARTU=kartu;ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r',str(60//LK),'-i','-','-r','60','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset',os.environ.get('PRESET','veryfast'),'-crf',os.environ.get('CRF','18'),'-pix_fmt','yuv420p','-video_track_timescale','15360',f'{FR}/_v_{nm}.mp4'],stdin=subprocess.PIPE)
         with Pool(4) as p:
-            for q in p.imap(raw,range(a,b),6):ff.stdin.write(q)
+            for q in p.imap(raw,range(a,b,LK),12):ff.stdin.write(q)
         ff.stdin.close();assert ff.wait()==0,nm;print(nm,b-a,flush=True)
-    enk('a',0,n1,'');enk('b',n1,n2,'LANJUT KE');enk('c',n1,n2,'');enk('d',n2,nt,'')
-    for nm,L in(('full','acd'),('part1','ab'),('part2','d')):
+    n1-=n1%2;n2-=n2%2;nt-=nt%2;SG=dict(a=(0,n1,''),b=(n1,n2,'LANJUT KE'),c=(n1,n2,''),d=(n2,nt,''));nm_=round(S0['J1']*FPS/2)*2;SG.update(p=(n2,nm_,''),q=(nm_,nt,''));RS=[(nm,L) for nm,L in(('part1','ab'),('full','acd'),('part2','d')) if nm in PT]+([('part2','pq')] if 'cepat2' in PT else [])
+    if os.environ.get('CUMA'):[enk(q,*SG[q]) for q in os.environ['CUMA']];sys.exit()   # enkode satu potong saja
+    for q in sorted({q for _,L in RS for q in L}):os.path.exists(f'{FR}/_v_{q}.mp4') and os.environ.get('PAKAI','').find(q)>=0 or enk(q,*SG[q])
+    for nm,L in RS:
         open(f'{FR}/_{nm}.txt','w').write(''.join(f"file '{FR}/_v_{q}.mp4'\n" for q in L));subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i',f'{FR}/_{nm}.txt','-i',f'{FR}/mix_{nm}.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',f'{OUT}_{nm}.mp4'],check=True);print(OUT,nm,flush=True)

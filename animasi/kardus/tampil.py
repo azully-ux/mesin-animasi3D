@@ -36,13 +36,13 @@ def jadi(src,f,wr):
 def lukis(c,sh,t,al=1.):
     _,ts,du,(z0,z1),g,pk,ml=SH[IX[sh]];u=t-ts
     if pk=='-':return
-    pt=peta(pk) if pk==sh else None;ug=max(0,float(np.interp(u,*pt)) if pt else ml+u)*FPG;a_,b_,v_=tetangga(pk,ug+1e-4);im=jadi(pk,a_,WRNA[sh]);im2=jadi(pk,b_,WRNA[sh]) if pk in TENANG and v_>.02 and b_-a_<=4 else None
+    pt=peta(pk) if pk==sh else None;ug=max(0,float(np.interp(u,*pt)) if pt else ml+u)*FPG;a_,b_,v_=tetangga(pk,ug+1e-4);im=jadi(pk,a_,WRNA[sh]);im2=jadi(pk,b_,WRNA[sh]) if pk in TENANG and v_>.02 and 2<=b_-a_<=4 else None
     if im is None:return
     z=(z0+(z1-z0)*ease(u/du)*.6+(z1-z0)*.4*min(1,max(0,u/du)))*1.015;i=IX[sh];dx=(g[0]+(g[2]-g[0])*ease(u/du))*W+2.6*math.sin(t*.9+i);dy=(g[1]+(g[3]-g[1])*ease(u/du))*H+2.2*math.sin(t*.7+i*2)
     if sh[:2]=='KF' or sh=='K4':z*=1+.035*math.exp(-7*max(0,u))
     if sh=='D2':v=u-(WK['A1']+D('A1')*.62);z*=1+(.018*math.exp(-8*v) if v>0 else 0)
     c.save();al<1 and c.saveLayerAlpha(None,int(255*al));c.translate(540+dx,960+dy);c.scale(z,z);c.translate(-540,-960);c.drawImageRect(im,skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint());al<1 and c.restore();c.restore()
-WR_=json.load(open(HERE+'waktu_render.json')) if os.path.exists(HERE+'waktu_render.json') else {}
+WR_=json.load(open(FR+'/waktu_render.json')) if os.path.exists(FR+'/waktu_render.json') else {}   # ada kalau gambar di FR dirender sebelum suara asli masuk
 @functools.lru_cache(None)
 def peta(sh):   # titik (waktu video, waktu gambar) per shot: awal & akhir tiap kalimat
     ts,du=SH[IX[sh]][1:3];ks=[k for k,s in KL if ts-1e-6<=s<ts+du]
@@ -51,12 +51,21 @@ def peta(sh):   # titik (waktu video, waktu gambar) per shot: awal & akhir tiap 
     for k in ks:P+=[(WK[k],WR_[k]),(WK[k]+D(k),WR_[k]+WR_['D_'+k])]
     P.append((du,WR_['L_'+sh]));return tuple(zip(*P))
 RINCI=set(json.load(open(HERE+'rinci.json'))) if os.path.exists(HERE+'rinci.json') else set()   # shot yang sudah dirender dengan suara asli
-_rg=np.random.default_rng(8);GRN=[skia.Image.fromarray(np.dstack([np.repeat((128+_rg.normal(0,26,(480,270,1))).clip(0,255).astype(np.uint8),3,2),np.full((480,270,1),255,np.uint8)]),colorType=skia.kRGBA_8888_ColorType) for _ in range(6)];DBU=_rg.random((30,6))
-def butiran(c,n,a):c.drawImageRect(GRN[(n//3)%6],skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(Alphaf=a,BlendMode=skia.BlendMode.kOverlay))
+_rg=np.random.default_rng(8);DBU=_rg.random((30,6))
+def _siap(w,h,f):s=skia.Surface(w,h);f(s.getCanvas());return s.makeImageSnapshot().makeRasterImage()   # lapisan disiapkan sekali, digambar 1:1 (jauh lebih cepat)
+_gr=_rg.normal(0,1,(6,960,540));_ga=lambda g:np.repeat(np.repeat(np.dstack([np.where(g>0,255,0)]*3+[(np.abs(g)*2.0).clip(0,9)]).astype(np.uint8),2,0),2,1).copy()
+GRN=[skia.Image.fromarray(_ga(g),colorType=skia.kRGBA_8888_ColorType) for g in _gr]
+def butiran(c,n,a):c.drawImage(GRN[(n//3)%6],0,0)
+VGN={}
+def vinyet(c,dk):
+    k=round(dk*20)
+    if k not in VGN:VGN[k]=_siap(W,H,lambda q:q.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((540,900),1300,[0,0,skia.Color(4,4,14,int(85+255*k/20*.6))],[0,.55-.2*k/20,1]))))
+    c.drawImage(VGN[k],0,0)
+BCR=_siap(1760,1760,lambda q:q.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((880,880),880,[skia.Color(255,150,66,78),skia.Color(255,96,60,28),0],[0,.45,1]))))
 def debuc(c,t,k):   # titik cahaya lembut melayang
     for x,y,r,s_,p,q in DBU:
         X=(x*1.2-.1+.025*math.sin(t*.5+p*6.3))*W;Y=((y-t*(.018+.03*s_))%1.1-.05)*H;R_=4+22*r**3;al=k*(.08+.14*q)*(.55+.45*math.sin(t*(.8+s_)+p*6.3));c.drawCircle(X,Y,R_,skia.Paint(AntiAlias=True,Color=skia.Color(255,214,150,int(255*max(0,al))),BlendMode=skia.BlendMode.kScreen,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,1.5+R_*.22)))
-def bocor(c,t,k):x=W*(1.02+.10*math.sin(t*.55));y=H*(.22+.12*math.sin(t*.37+1));c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kScreen,Shader=skia.GradientShader.MakeRadial((x,y),880,[skia.Color(255,150,66,int(78*k)),skia.Color(255,96,60,int(28*k)),0],[0,.45,1])))
+def bocor(c,t,k):c.drawImage(BCR,round(W*(1.02+.10*math.sin(t*.55))-880),round(H*(.22+.12*math.sin(t*.37+1))-880),skia.SamplingOptions(),skia.Paint(BlendMode=skia.BlendMode.kScreen,Alphaf=min(1,k)))
 def teks(c,s,y,size,al,sp=0,col=PUTIH,x=540,tepi=0,sk=1.):
     if al<=0:return
     fn=skia.Font(TF,size);wd=[fn.measureText(q)+sp for q in s];X0=-(sum(wd)-sp)/2;c.save();c.translate(x,y);c.scale(sk,sk);c.saveLayerAlpha(None,int(255*al))
@@ -85,7 +94,7 @@ def frame(n):
         if sh in HANGAT:q=.50*HANGAT[sh]*ease(u/.5);bocor(c,t,q);debuc(c,t,q)
         if sh[:2]=='KF' and u<.16:c.drawPaint(skia.Paint(Color=skia.Color(255,235,205,int(44*(1-u/.16))),BlendMode=skia.BlendMode.kScreen))
         butiran(c,n,.055)
-        dk={'G1':.35,'F5':.25*ease(u/2),'F2':.15}.get(sh,0);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((540,900),1300,[0,0,skia.Color(4,4,14,int(85+255*dk*.6))],[0,.55-.2*dk,1])))
+        dk={'G1':.35,'F5':.25*ease(u/2),'F2':.15}.get(sh,0);vinyet(c,dk)
     if sh=='A2':   # judul
         a=WK['N2']+D('N2')-.05;q=ease((u-a)/.28)*(1-ease((u-du+.10)/.10))
         if q>0:k=.92+.08*spring(u-a);teks(c,'ANAK DI DALAM',360,86,q,2,PUTIH,tepi=20,sk=k);teks(c,'KARDUS',500,150,q,4,AKSEN,tepi=28,sk=k)

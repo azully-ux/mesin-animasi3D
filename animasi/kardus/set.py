@@ -7,13 +7,13 @@ WKT=json.load(open(KD+'waktu.json')) if os.path.exists(KD+'waktu.json') else {};
 for _f in('dunia','adegan'):exec(compile(open(KD+_f+'.py').read(),'kardus_'+_f,'exec'))
 PENUH=False
 upd=LAPS[sys.argv[1]]()
-upd(0)
+upd(0);bpy.context.scene.render.use_simplify=True;bpy.context.scene.render.simplify_subdivision_render=int(os.environ.get('HALUS','0'))
 _a=AKHIR.split("BG='BG' in os.environ")[0].split('\n',1)[1].replace("C.transparent_max_bounces=6","C.transparent_max_bounces=8").replace("C.denoiser='OPENIMAGEDENOISE'","C.denoiser='OPENIMAGEDENOISE';C.denoising_prefilter='"+os.environ.get('DNP','FAST')+"';C.denoising_quality='"+os.environ.get('DNQ','FAST')+"';C.use_light_tree=False").replace('AgX - Medium High Contrast','AgX - Punchy')
 os.environ.setdefault('EV','.55')
 exec(compile(_a,'akhir','exec'))
 import PIL.Image as _I
 _sh=sys.argv[1];_o=sys.argv[4];_F=[int(x) for x in os.environ['FR'].split(',')];_n=int(json.load(open(KD+'jumlah.json')).get(_sh,1)*float(os.environ.get('LEBIH','1'))) if os.path.exists(KD+'jumlah.json') else 1;_sp=C.samples
-if not os.environ.get('LENGKAP') and _sh in('C2','F3','G1','I2','I3','I4','I5','J1') and not os.environ.get('KASAR'):_F=[f for f in _F if f%4==0]
+if not os.environ.get('LENGKAP') and _sh in('C2','F3','G1','I2','I3','I4','I5','J1','E1','F1','F2','F4','F5','D3','D5','H1','H2','H3','J3','J4','J5','K1','K2','K3','K5','K6') and not os.environ.get('KASAR'):_F=[f for f in _F if f%4==0]
 def _rd(p):r.filepath=p;bpy.ops.render.render(write_still=True)
 if os.environ.get('KASAR'):
     for f in _F:t0=time.time();upd(f/12);_rd(f'{_o}/{_sh}_{f:04d}.png');print(_sh,f,round(time.time()-t0,1),flush=True)
@@ -29,8 +29,9 @@ else:
                 q=w2c(S,S.camera,p)
                 if q.z>0:B=[min(B[0],q.x),min(B[1],q.y),max(B[2],q.x),max(B[3],q.y)]
         return [max(0,B[0]-.07),max(0,B[1]-.05),min(1,B[2]+.07),min(1,B[3]+.045)]
-    _B=_bb();_ds=f'{_o}/_dasar_{_sh}.png'
-    if not os.path.exists(_ds):upd(0);C.samples=max(5,_sp);_rd(_ds[:-4]+f'.{os.getpid()}.png');os.replace(_ds[:-4]+f'.{os.getpid()}.png',_ds)
+    _B=_bb();_L={'A1':(0,0,1,None),'B1':(None,0,None,None),'C1':(0,None,1,1),'J2':(None,0,1,None),'K8':(0,0,1,None),'K7':(None,0,None,None)}.get(_sh,(None,)*4);_B=[b if l is None else l for b,l in zip(_B,_L)]   # kotak dilebarkan kalau bayangannya jatuh jauh
+    _ds=f'{_o}/_dasar_{_sh}.png'
+    if not os.path.exists(_ds):upd(0);C.samples=5;_rd(_ds[:-4]+f'.{os.getpid()}.png');os.replace(_ds[:-4]+f'.{os.getpid()}.png',_ds)
     C.samples=_sp;D_=np.asarray(_I.open(_ds).convert('RGB')).astype(np.float32);_H,_W=D_.shape[:2];x0,x1,y0,y1=int(_B[0]*_W),int(math.ceil(_B[2]*_W)),int((1-_B[3])*_H),int(math.ceil((1-_B[1])*_H));print(_sh,'kotak',[round(q,2) for q in _B],flush=True)
     r.use_border=r.use_crop_to_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=x0/_W,x1/_W,1-y1/_H,1-y0/_H
     for f in _F:
