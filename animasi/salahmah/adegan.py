@@ -16,7 +16,7 @@ def antre(t,geser=0.,bpk=1,nengok=.0):   # orang di belakang kamu
     if bpk:
         taruh(B_,-1.10+geser,.34,1.05);p=dasarp(B_);putarkepala(B_,p,nengok+.05*sn(t*1.6),0);B_.pose(p)
     if I_:taruh(I_,-1.66+geser,.16,1.0);p=dasarp(I_);p['hand.L']=((.10,-.20,1.02),(1,.5,-.5),(-1,-.2,0),(0,1,0));p['hand.R']=((-.10,-.21,1.0),(-1,.5,-.5),(1,-.2,0),(0,1,0));putarkepala(I_,p,nengok*.8+.05*sn(t*1.3+1),0);I_.pose(p)
-TOKO=('A1','A2','A3','B1','C2','D1','D2','D3','E1','E2','E3','F1','F2','F3','G1','G2','G3')
+TOKO=('A1','A2','A3','B1','C2','D1','D2','D3','E1','E2','E3','F1','F2','F3','G1','G2','G3','T1')
 if sh in TOKO:
     toko(lalu=[('angkot',(.05,.32,.62),1.55,11.,-3.4),('mobil',(.75,.76,.78),-1.75,-9.,4.5)] if sh[0] in 'ABCF' else [('mobil',(.85,.60,.08),1.55,9.,-3.6)],dekat=sh[0] in 'ABCDE')
     S_=kasir();P_=mc();B_=bapak(0) if sh not in('E2','F2') else None;I_=istri() if sh in('A1','A3','B1','G1','G2','G3') else None
@@ -86,6 +86,11 @@ if sh in('G1','G2'):
 if sh=='G3':
     def upd(t):
         b=ez((t-.12)/.38);G=(GS[0],GS[1],GS[2]+.10*b);taruh(S_,US,0,RS);p=dasarp(S_);sodor(S_,p,G,1.);putarkepala(S_,p,.45*ez((t-.6)/.3)+.05,.10);S_.pose(p);eksp(S_,t,[(0,'kaget'),(.55,'maksa')]);taruh(B_,UM,0,RM_+.2);p=dasarp(B_);salimi(B_,p,G,b,1.);B_.pose(p);B_.eks('haru');taruh(P_,-3,1.6,0);P_.pose(dasarp(P_));antre(t,.45,0);I_.eks('senyum');kam((-.05,-2.75,1.52),(-.05,.0,1.26),40)
+if sh=='T1':   # gambar thumbnail
+    light('AREA',tuple(W(-.2,-2.3,2.2)),tuple(W(0,-.6,1.45)),9,1.2,(1,.95,.88))
+    def upd(t):
+        B_.o.location=(0,0,-20);B_.pose(dasarp(B_));taruh(P_,-.20,-.70,.30);p=dasarp(P_);e=(V(P_.eyeC[0])+V(P_.eyeC[1]))/2;p['spine']=(-.04,0,0);p['hand.R']=((-.155,e.y-.02,e.z-.02),(-1,.2,-.6),(.12,-.1,1),(.95,.3,0));p['hand.L']=((.155,e.y-.02,e.z-.02),(1,.2,-.6),(-.12,-.1,1),(-.95,.3,0));p['curl.R']=p['curl.L']=.12;putarkepala(P_,p,-.12,.0);p['head']=(p['head'][0],.10,p['head'][2]);P_.pose(p);P_.eks('takut')
+        taruh(S_,.22,-.98,-.25);p=dasarp(S_);p['hand.R']=((-.07,-.19,1.17),(-1,.3,-.7),(.50,.45,.55),(0,1,-.2));p['curl.R']=(.6,.05,1.2,1.3,1.3);putarkepala(S_,p,.05,.02);p['head']=(p['head'][0],-.10,p['head'][2]);S_.pose(p);S_.eks('kaget');kam((.0,-2.75,1.50),(.01,-.6,1.52),62)
 # ---------- kelas ----------
 KM_,KK_,KG=(-.88,.46),(-.38,-.06),(.80,.0)
 KELAS=('H1','H2','Z1','Z2','Z3','Z4','Z5')
