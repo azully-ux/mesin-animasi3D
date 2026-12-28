@@ -72,5 +72,5 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 
 ## Status
 - Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
-- Lagi dikerjain: Numpang Makan (`kondangan/`), belum disetujui. Versi pertama udah dikirim, user bilang bagus tapi burik dan distorsi. Render ulang HD ke `simpan2/` lagi jalan (`./lanjut.sh simpan2 NUMPANG_MAKAN_HD.mp4`). File `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`.
+- Lagi dikerjain: Numpang Makan (`kondangan/`), belum disetujui. Versi pertama burik, versi HD (`simpan2/`, `NUMPANG_MAKAN_HD.mp4`) udah selesai dan dikirim, tunggu persetujuan. File `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`.
 - Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).
