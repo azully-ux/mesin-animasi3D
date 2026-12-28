@@ -20,7 +20,7 @@ def cap(c,s,x,y,sz,col,v,rot=0,bg=None,garis=0xFF15110F):   # tulisan membal
     if v<=0:return
     k=spring(v)*(1+.0*v);f=skia.Font(TF,sz);w=f.measureText(s);c.save();c.translate(x,y);c.rotate(rot);k=max(.01,.4+.6*k);c.scale(k,k);c.saveLayerAlpha(None,int(255*ease(v/.08)))
     if bg:r=skia.Rect.MakeXYWH(-w/2-34,-sz*.72,w+68,sz*1.40);c.drawRoundRect(r,26,26,skia.Paint(AntiAlias=True,Color=0x66000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,12)));c.drawRoundRect(r,26,26,skia.Paint(AntiAlias=True,Color=bg));c.drawRoundRect(r.makeInset(9,9),18,18,skia.Paint(AntiAlias=True,Color=col,Style=skia.Paint.kStroke_Style,StrokeWidth=5))
-    else:c.drawString(s,-w/2,sz*.35,f,skia.Paint(AntiAlias=True,Color=garis,Style=skia.Paint.kStroke_Style,StrokeWidth=sz*.16,StrokeJoin=skia.Paint.kRound_Join))
+    else:c.drawString(s,-w/2,sz*.35,f,skia.Paint(AntiAlias=True,Color=garis,Style=skia.Paint.kStroke_Style,StrokeWidth=sz*.22,StrokeJoin=skia.Paint.kRound_Join))
     c.drawString(s,-w/2,sz*.35,f,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
 def silang(c,x,y,r,v,ok):
     if v<=0:return
@@ -32,14 +32,14 @@ def bawah(c,sh,t,u):
     v=lambda q:t-A_t(q)
     if sh=='S13':cap(c,'1x',400,330,170,0xFFFFFFFF,v(22.58));silang(c,640,330,92,v(22.95),1)
     if sh=='S14':
-        cap(c,'2x',400,330,170,0xFFFFCE2E,v(24.65));silang(c,640,330,92,v(24.88),0);w=v(24.95)
+        cap(c,'2x',400,330,170,AKSEN,v(24.65));silang(c,640,330,92,v(24.88),0);w=v(24.95)
         if w>0:
             k=min(1,w/1.2);c.drawArc(skia.Rect.MakeXYWH(440,480,200,200),-90,360*(1-k),True,skia.Paint(AntiAlias=True,Color=0xFFE4322B));c.drawCircle(540,580,72,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));cap(c,str(max(1,round(20*(1-k)))),540,580,84,0xFFE4322B,1,garis=0xFFFFFFFF)
     if sh=='S18':cap(c,'REMEDIAL!',540,420,150,0xFFE4322B,v(31.40),-9,0xFFFFF6E0)
     if sh=='S20':cap(c,'TERLARANG',540,330,128,0xFFFFFFFF,v(34.12),-5,0xFFD9201A)
     if sh in('S27',):q=.5+.5*math.sin(t*16);c.drawPaint(skia.Paint(Color=int(60*q)<<24|0xFF0000))
     if sh=='S28':q=max(0,1-u/.30);c.drawPaint(skia.Paint(Color=int(200*q)<<24|0xFFFFFF));cap(c,'FREEZE!',540,330,150,0xFFFFFFFF,v(46.1),4)
-    if sh=='S37':cap(c,'DAPET!',540,400,170,0xFFFFCE2E,v(59.50),-6)
+    if sh=='S37':cap(c,'DAPET!',540,400,170,AKSEN,v(59.50),-6)
     if sh in('S24','S65'):
         w=v(40.0) if sh=='S24' else v(102.0);x0=250
         if w>0:

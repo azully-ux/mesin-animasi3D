@@ -99,6 +99,7 @@ def audio():
     mix=V[:n]+(X*sm(sx)[:,None])[:n]+LG[:n]*sm(dk)[:n,None]+A_;m=np.tanh(mix*1.1);m*=.75/abs(m).max();sf.write(FR+'/mix.wav',m,SR);print('mix',round(r(m,0,TOT),1))
 def ambil_(f,a,b):x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-t',str(b-a),'-i',HERE+'suara/'+f+'.wav','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float).copy();k=int(.02*SR);x[:k]*=np.linspace(0,1,k);x[-k:]*=np.linspace(1,0,k);return filt(x,80,14000)*1.3
 # ---------- gambar ----------
+import sys;sys.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN
 load=skia.Image.open;TF=skia.Typeface.MakeFromFile('/home/user/animasi/parkir/font/Jakarta800.ttf')
 def spring(u):return 0 if u<=0 else 1-math.exp(-13*u)*math.cos(17*u)
 ease=lambda u:(lambda u:u*u*(3-2*u))(min(1,max(0,u)))
@@ -128,9 +129,9 @@ def frame(n):
         for q,t1,w_ in zip(ws,T,wd):
             v=t-t1+.04
             if v>0:
-                sp=spring(v);al=ease(v/.09)*(1-out);sc=.70+.30*sp-.08*out;jx=6*math.sin(t*88) if big and v<.5 else 0;c.save();c.translate(X+w_/2+jx,26*(1-min(1,sp))-14*out);c.scale(sc,sc);col=0xFFFFCE2E if q[1] else 0xFFFFFFFF;y=size*.35
-                c.saveLayerAlpha(None,int(255*al));c.drawString(q[0],-w_/2,y+5,fn,skia.Paint(AntiAlias=True,Color=0xB0000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9),Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=9))
-                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=12,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
+                sp=spring(v);al=ease(v/.09)*(1-out);sc=.70+.30*sp-.08*out;jx=6*math.sin(t*88) if big and v<.5 else 0;c.save();c.translate(X+w_/2+jx,26*(1-min(1,sp))-14*out);c.scale(sc,sc);col=AKSEN if q[1] else 0xFFFFFFFF;y=size*.35
+                c.saveLayerAlpha(None,int(255*al));c.drawString(q[0],-w_/2,y+5,fn,skia.Paint(AntiAlias=True,Color=0xB0000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9),Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=16))
+                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=20,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
             X+=w_+gp
         c.restore()
     return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
