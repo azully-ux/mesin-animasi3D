@@ -30,8 +30,8 @@ ev('struk',.45,.7);e=omong('N9b',t+.10)-t;adegan('H2',e+.40,1.,1.06)
 # Z: penutup tanpa narasi
 AKH=t;ev('banting',.08);adegan('Z1',1.45,1.,1.10)
 ev('putar',.04,.5);ev('kursi',1.02,.9);adegan('Z2',1.10,1.,1.06)
-ev('lari',.0,1.);ev('sandal',.0,1.);[ev('naik',.25+.48*i,.5) for i in range(5)];adegan('Z3',2.45,1.,1.03)
-ev('lari',.0,.45);ev('sandal',.0,.5);adegan('Z4',2.05,1.,1.05)
+ev('lari',.0,1.8);ev('sandal',.0,1.7);ev('napas',.2,1.3);[ev('naik',.25+.48*i,.5) for i in range(5)];adegan('Z3',2.45,1.,1.03)
+ev('lari',.0,1.);ev('sandal',.0,1.);adegan('Z4',2.05,1.,1.05)
 ev('tepuk',.85,.5);ev('jangkrik',1.0);adegan('Z5',2.25,1.,1.09)
 LN={s[0]:s[2] for s in SH};RM['C1']=[(0,2.75),(LN['C1']*.82,.25),(LN['C1'],.0)];TOT=t;S0={s[0]:s[1] for s in SH}
 if FR=='waktu':
