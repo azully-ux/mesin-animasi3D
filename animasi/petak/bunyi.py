@@ -32,7 +32,7 @@ def audio():
     def rek(f,a,lo,hi):
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-i',f if f[0]=='/' else '/home/user/animasi/tidur/ambience/'+f+'.ogg','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float);k=SR
         while len(x)<n+SR:y=x.copy();w=np.linspace(0,1,k)[:,None];x=np.concatenate([x[:-k],x[-k:]*np.sqrt(1-w)+y[:k]*np.sqrt(w),y[k:]])
-        x=np.stack([filt(x[:n,c],lo,hi) for c in(0,1)],1);return x/np.sqrt((x**2).mean())
+        x=np.stack([filt(x[:n,c],lo,hi) for c in(0,1)],1);b=SR//2;m_=np.sqrt(np.array([(x[i:i+b]**2).mean() for i in range(0,n,b)])+1e-12);e_=np.interp(np.arange(n),np.arange(len(m_))*b+b/2,np.convolve(np.pad(m_,2,'edge'),np.ones(5)/5,'valid'));x=x/np.maximum(e_,np.median(m_)*.5)[:,None]**.85*np.median(m_)**-.15;return x/np.sqrt((x**2).mean())   # diratakan: tidak ada gemuruh mendadak
     def lajur(d):
         g=np.zeros(n)
         for s in SH:g[int(s[1]*SR):int((s[1]+s[2])*SR)]=d.get(s[0],0)
@@ -50,12 +50,15 @@ def audio():
     p=int(.28*SR);pd=ir[:p]*np.linspace(1,0,p)[:,None]*np.exp(-9*q[:p])[:,None];pd/=np.sqrt((pd**2).sum(0));Z=X+.14*gema(X,pd)+Kn*.35+.75*gema(Kn,ir);V[:]=V+.05*gema(V,pd)
     r=lambda w,a,b:20*np.log10(np.sqrt((w[int(a*SR):int(b*SR)]**2).mean())+1e-9);dk=np.ones(n);sx=np.ones(len(Z))
     for k,s in KL:
-        i,j=max(0,int((s-.15)*SR)),int((s+D(k)+.15)*SR);sx[i:j]=.6;tg_=10.5 if s<TB_ else 7.5
+        i,j=max(0,int((s-.15)*SR)),int((s+D(k)+.15)*SR);sx[i:j]=.6;tg_=10.5 if s<TB_ else 4.5 if k in('N8a','N8b') else 6
         if k in BISU:dk[i:j]=.55 if k not in ting else .8
         else:m_=r(LG,s,min(TOT-.01,s+D(k)));dk[i:j]=np.minimum(dk[i:j],10**(min(0,r(V,s,s+D(k))-m_-tg_)/20) if m_>-70 else 1)
     # selama tanjakan, peredaman di bawah suara ikut lepas perlahan (tidak mendadak naik saat narator selesai)
-    a_,b_=int(S0['J3']*SR),int(TB_*SR);dk[a_:b_]=np.maximum(dk[a_:b_],.9)
+    a_,b_=int(S0['J3']*SR),int(TB_*SR);dk[a_:b_]=np.maximum(dk[a_:b_],.66)
     w=np.hanning(int(.40*SR));w/=w.sum();sm=lambda q:FC(np.pad(q,len(w)//2,'edge'),w)[len(w)//2:][:len(q)]
+    if os.environ.get('LAPOR'):
+        M_=LG*sm(dk)[:,None];q_=lambda x,a,b_:round(float(20*np.log10(np.sqrt((x[int(a*SR):int(b_*SR)]**2).mean())+1e-7)))
+        print('musik/3dtk',[(int(a),q_(M_,a,a+3)) for a in range(0,int(TOT)-3,3)]);print('alam',[(s[0],q_(A_,s[1],s[1]+s[2])) for s in SH]);print('suara-musik',[(k,q_(V,s,s+D(k))-q_(M_,s,s+D(k))) for k,s in KL])
     mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:,None]+A_;sf.write(FR+f'/mentah{TL}.wav',np.clip(mix/max(1,abs(mix).max()),-1,1),SR,subtype='FLOAT')
     # volume -14 LUFS, puncak < -1.5
     def ukur(p):o=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[-1];return float(re.search(r'I:\s+(-?[\d.]+)',o).group(1)),float(re.search(r'Peak:\s+(-?[\d.]+)',o).group(1))

@@ -3,7 +3,7 @@ import sys,os,json,subprocess,time,re
 from multiprocessing.pool import ThreadPool
 os.chdir('/home/user/animasi/petak');O=os.path.abspath(sys.argv[1]);os.makedirs(O,exist_ok=True);N=json.load(open('jumlah.json'));J=[];LB=float(os.environ.get('LEBIH','1'))
 A_=open('adegan.py').read();PN={k for k in N if re.search(r"PENUH=True|lautan\(|genteng_\(|diperahu\(|_naik\(",A_.split(f"@shotnya('{k}')",1)[1].split('@shotnya',1)[0])}
-SLG=set((os.environ.get('SELANG') or 'G2 H1 H3 I1 I4 J2 J5 K1 K2 K4 K5 K9').split())   # gerakan pelan: selang satu gambar, sisanya diisi
+SLG=set((os.environ.get('SELANG') or 'G2 H1 H3 I1 I4 J1 J2 K1 K2 K4 K5').split())   # gerakan pelan: selang satu gambar, sisanya diisi
 sys.path.insert(0,'/home/user/animasi/tidur');import cv2;from isi import antara
 def isikan(s):
     v=[f for f in range(N[s]) if os.path.exists(f'{O}/{s}_{f:04d}.png')]

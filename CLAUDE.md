@@ -98,9 +98,15 @@ Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam.
 - Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
+## Petak Umpet (tamat, 2 part)
+`petak/` = contoh cara tercepat: video 3 menit jadi sekitar 35 menit render. 3D cuma 12 gambar per detik dengan kamera diam, terus zoom, hujan, dan kilat ditambahin di 2D 60 fps (`tampil.py`, pakai cv2).
+- Render: `OPT=c PC=48 SPP=1 python3 garap.py FOLDER`. Gabung per adegan: `python3 gabung.py FOLDER seg:A1`, terus `python3 satu.py FOLDER KELUAR` buat bikin Part 1, Part 2, dan versi penuh sekaligus.
+- Adegan yang ada kain/jemuran gerak jangan diisi pakai interpolasi, bakal rusak. Render semua gambarnya.
+- Lagu cover (`sfx/lagu1.mp3`, `lagu2.mp3`) nggak ada di repo. Minta lagi ke user kalau perlu.
+
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`).
-- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Petak Umpet (`petak/`) sama Anak di Dalam Kardus (`kardus/`, 2 part) masih digarap di sesi lain.
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`), Petak Umpet P1 & P2 (`petak/`).
+- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Anak di Dalam Kardus (`kardus/`, 2 part) masih digarap di sesi lain.
 - Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
 - Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.

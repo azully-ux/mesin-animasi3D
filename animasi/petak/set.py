@@ -22,6 +22,8 @@ if 'b' in _op:C.max_bounces=2;C.glossy_bounces=1;C.transparent_max_bounces=5
 if 'c' in _op:C.denoising_prefilter='FAST';C.denoising_quality='FAST'
 import PIL.Image as _I
 _sh=sys.argv[1];_o=sys.argv[4];_F=[int(x) for x in os.environ['FR'].split(',')];_n=json.load(open(PT+'jumlah.json')).get(_sh,1);_sp=C.samples
+if _sh=='K9' and len(_F)>20:_F=[f for f in range(_n) if not os.path.exists(f'{_o}/{_sh}_{f:04d}.png')]
+if _sh in('J1',) and len(_F)>3:_F=[f for f in _F if f%2==0 or f==_n-1]   # gerakan pelan: selang satu, diisi garap.py
 def _rd(p):r.filepath=p;bpy.ops.render.render(write_still=True)
 if os.environ.get('KASAR'):
     for f in _F:t0=time.time();upd(f/12);_rd(f'{_o}/{_sh}_{f:04d}.png');print(_sh,f,round(time.time()-t0,1),flush=True)

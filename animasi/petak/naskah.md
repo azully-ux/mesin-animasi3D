@@ -1,4 +1,4 @@
-# Petak Umpet (terinspirasi Life Is Beautiful, tokoh & dialog baru) - cerita dipilih user, NASKAH MENUNGGU DISETUJUI
+# Petak Umpet (terinspirasi Life Is Beautiful, tokoh & dialog baru) - sudah dibuat
 Satu proyek, satu render, sekitar 3:00. Dipotong jadi Part 1 (0:00-1:30) dan Part 2 (1:30-3:00). Titik potong: layar gelap sesudah "krek".
 Tokoh: Arka 7 tahun (kaos biru langit), Bapak, Arka dewasa = narator (kaos biru langit), Om penolong.
 Aturan kunci: kalau yang nyari bilang nyerah, yang ngumpet harus keluar.
@@ -20,3 +20,8 @@ Aturan kunci: kalau yang nyari bilang nyerah, yang ngumpet harus keluar.
 5 20 tahun kemudian, halaman yang sama, peluit di tangan. NARATOR Dua puluh tahun kemudian, gua balik ke rumah itu. Aturannya masih sama. Kalau gua nyerah, Bapak harus keluar.
 6 Tutup mata. ARKA DEWASA Sembilan puluh sembilan. Seratus. / Pak, aku nyerah. / Keluar dong, Pak.
 7 Jemuran ketiup angin. Nggak ada siapa-siapa. Peluit digantung di jemuran. Tanpa suara orang.
+8 Puncak (pas beat lagu 2 di 0:57,93). Balik ke malam itu: Bapak di dalam air, megangin ban Arka. NARATOR Ternyata malam itu, Bapak nggak pernah ngumpet. / Semalaman, dia yang megangin ban gua. Kilas balik cepat ikut ketukan.
+9 Jemuran keemasan kebuka, Bapak di situ. ARKA KECIL Ketemu! / Peluk. BAPAK Iya, Arka menang. / Balik ke Arka dewasa sendirian, peluit di jemuran. Teks: Buat semua Bapak yang selalu bilang, "Bapak nggak apa-apa."
+
+## Musik
+Part 1: lagu 1 mulai dari 3:28, berhenti di KREK. Part 2: lagu 2 ditarik mundur supaya 0:57,93 pas di awal puncak, pelan dulu lalu naik halus.
