@@ -26,8 +26,8 @@ def kelasdiam(t,kc=(),G=None,k=0.,eks=None,G0=(.4,-3.2),rx=.03):   # yang duduk:
         if eks!=0:e=(MLT_ if k>.5 else DS)[n] if eks is None else eks.get(n);e and h.eks(e)
 _y=(sum(map(ord,shot))*7)%11   # posisi kendaraan beda tiap shot
 LL=[('angkot',(.05,.32,.62),1.55,-3.+_y,-3.4),('mobil',[(.75,.76,.78),(.85,.60,.08),(.62,.05,.05)][_y%3],-1.75,-7.+(_y*3)%9,3.8)]
-KLS=('A1','A2','A3','B1','C2','D1','D2','E0','E1','E2','E3','E4','E5','E6','F1','F2','F3','G1','G2','G3')
-ORG=dict(A1='ktu tmn bng jlk wln',A2='ktu tmn bng jlk wln',A3='tmn bng jlk',B1='ktu tmn bng jlk wln',C2='tmn bng jlk',D1='tmn bng jlk',D2='tmn bng jlk',E0='',E1='ktu wln',E2='bng jlk',E3='jlk bng wln',E4='tmn jlk wln',E5='wln',E6='tmn bng jlk',F1='tmn bng jlk',F2='',F3='tmn',G1='ktu tmn bng jlk',G2='ktu',G3='ktu tmn bng jlk')
+KLS=('A1','A2','A3','B1','C2','D1','D2','E0','E1','E2','E3','E4','E5','E6','F1','F2','F3','G1','G2','G3','TH')
+ORG=dict(A1='ktu tmn bng jlk wln',A2='ktu tmn bng jlk wln',A3='tmn bng jlk',B1='ktu tmn bng jlk wln',C2='tmn bng jlk',D1='tmn bng jlk',D2='tmn bng jlk',E0='',E1='ktu wln',E2='bng jlk',E3='jlk bng wln',E4='tmn jlk wln',E5='wln',E6='tmn bng jlk',F1='tmn bng jlk',F2='',F3='tmn',G1='ktu tmn bng jlk',G2='ktu',G3='ktu tmn bng jlk',TH='tmn bng jlk')
 if sh in KLS:
     ruangk(lalu=LL);panggil(*ORG[sh].split());P_=mc() if sh not in('E1','E2','E3','E4','E5','E0','F2') else None;G_=istri() if sh in('E0','F2','F3') else None
     TS=tasr() if P_ else None
@@ -178,3 +178,8 @@ if sh=='Z4':
 if sh=='Z5':
     def upd(t):
         kelasdiam(t*.3,G=KR,k=1.,eks=GMT);k=ez((t-.42)/.38);n=.5-.5*cs(max(0,t-.90)*2*pi/.40);p=dud(P_,KR);pegangbuku(P_,p,1.,.80+.17*k,-.43);p['spine']=(.03,0,0);putarkepala(P_,p,.0,.02+.24*n*(t>.9));P_.pose(p);eksp(P_,t,[(0,'kaku'),(.85,'mikir')] if 0 else [(0,'kaku')]);dilokal(P_,BK,(0,-.47,.80+.17*k),(-.10,pi,0));BK.scale=(1.1,)*3;TS.location=W(-1.0,-.95,0);kam((-.30,-2.0,1.36),(-.26,-.3,1.10),39)
+if sh=='TH':   # gambar thumbnail: kamu megang buku kebalik, sekelas ngeliatin
+    BK=bukup()
+    def upd(t):
+        TS.location=W(0,30,0);p=dud(P_,KR);pegangbuku(P_,p,1.,.86,-.43);putarkepala(P_,p,.04,.02);p['head']=(p['head'][0],-.10,p['head'][2]);P_.pose(p);P_.eks('kaku');dilokal(P_,BK,(0,-.47,.86),(-.10,pi,0));BK.scale=(1.1,)*3
+        kelasdiam(t,G=KR,k=1.,eks={'tmn':'bingung','bng':'maksa'});kam((-.02,-2.05,1.42),(-.04,-.2,1.24),38)
