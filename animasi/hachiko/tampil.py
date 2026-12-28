@@ -27,8 +27,25 @@ def lukis(c,sh,t,al=1.):
     ts,du,z0,z1=next((s[1],s[2],s[3],s[4]) for s in SH if s[0]==sh);u=t-ts;im=jadi(sh,int(max(0,u)*24+1e-4))
     if im is None:return
     z=(z0+(z1-z0)*ease(u/du))*1.012
-    if sh[0]=='F':z*=1+.022*math.exp(-9*max(0,u))
+    if sh[0]=='F':z*=1+.014*math.exp(-9*max(0,u))
     c.save();al<1 and c.saveLayerAlpha(None,int(255*al));c.translate(540,960);c.scale(z,z);c.translate(-540,-960);c.drawImageRect(im,skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint());al<1 and c.restore();c.restore()
+# ---- efek editan
+_rg=np.random.default_rng(8);GRN=[skia.Image.fromarray(np.dstack([np.repeat((128+_rg.normal(0,26,(480,270,1))).clip(0,255).astype(np.uint8),3,2),np.full((480,270,1),255,np.uint8)]),colorType=skia.kRGBA_8888_ColorType) for _ in range(6)]
+DBU=_rg.random((34,6));HANGAT={'B3':.8,'B4':1.,'C1':.6,'C2':1.,'D1':.7,'D2b':.6,'D3':1.,'E1':.7,'E2':.9,'G2':1.,'G3a':.6,'G3b':.9,'G3c':1.2,'G4':1.1,'I1':.5,'I2':1.}
+FOTO={'C2':'C1','C3':'C2'};PITA=('G1','G2','G3a','G3b','G3c','G4')
+def butir(c,n,a):c.drawImageRect(GRN[(n//3)%6],skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(Alphaf=a,BlendMode=skia.BlendMode.kOverlay))
+def debu(c,t,k):   # titik cahaya lembut melayang
+    for x,y,r,s_,p,q in DBU:
+        X=(x*1.2-.1+.025*math.sin(t*.5+p*6.3))*W;Y=((y-t*(.018+.03*s_))%1.1-.05)*H;R_=5+26*r**3;al=k*(.10+.16*q)*(.55+.45*math.sin(t*(.8+s_)+p*6.3));c.drawCircle(X,Y,R_,skia.Paint(AntiAlias=True,Color=skia.Color(255,214,150,int(255*max(0,al))),BlendMode=skia.BlendMode.kScreen,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,1.5+R_*.22)))
+def bocor(c,t,k):   # cahaya bocor hangat di pinggir
+    x=W*(1.02+.10*math.sin(t*.55));y=H*(.22+.12*math.sin(t*.37+1));c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kScreen,Shader=skia.GradientShader.MakeRadial((x,y),880,[skia.Color(255,150,66,int(82*k)),skia.Color(255,96,60,int(30*k)),0],[0,.45,1])))
+def foto(c,pv,ts,v,arah):   # adegan sebelumnya jadi foto kenangan lalu jatuh keluar
+    e=ease(min(1,v/.42));o=max(0,(v-.52)/.48)**2.2;c.save();c.translate(540+arah*150*e+arah*520*o,900+90*e+1750*o);c.rotate(arah*(7*e+24*o));k=1-.42*e;c.scale(k,k)
+    c.drawRect(skia.Rect.MakeXYWH(-585,-700*e-960*(1-e)-45*e,1170,(1400*e+1920*(1-e))+250*e),skia.Paint(AntiAlias=True,Color=skia.Color(0,0,0,int(120*e)),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,34)))
+    h_=700*e+960*(1-e);c.drawRect(skia.Rect.MakeLTRB(-540-46*e,-h_-46*e,540+46*e,h_+205*e),skia.Paint(AntiAlias=True,Color=0xFFF6F0E4));c.save();c.clipRect(skia.Rect.MakeLTRB(-540,-h_,540,h_),True);c.translate(-540,-960);lukis(c,pv,ts-1e-3);c.drawPaint(skia.Paint(Color=skia.Color(255,190,110,int(34*e)),BlendMode=skia.BlendMode.kScreen));c.restore();c.restore()
+    if v<.20:c.drawPaint(skia.Paint(Color=skia.Color(255,250,240,int(80*(1-v/.20)))))
+def jenuh(sh,u,du):   # warna memudar saat semua tahu, kembali saat tinggal Hachi
+    return 1-.45*ease(u/du) if sh=='E4' else .55 if sh=='E5' else .55+.45*ease((u-1.1)/1.2) if sh=='E6' else 1-.25*(1-ease(u/3)) if sh=='H1' else 1
 def teks(c,s,y,size,al,sp=0,col=(255,255,255),x=540):
     if al<=0:return
     fn=skia.Font(TF,size);wd=[fn.measureText(q)+sp for q in s];X=x-(sum(wd)-sp)/2;a=int(255*al)
@@ -36,7 +53,9 @@ def teks(c,s,y,size,al,sp=0,col=(255,255,255),x=540):
         c.drawString(q,X,y+3,fn,skia.Paint(AntiAlias=True,Color=skia.Color(0,0,0,int(a*.65)),MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9)));c.drawString(q,X,y,fn,skia.Paint(AntiAlias=True,Color=skia.Color(*col,a)));X+=w
 def frame(n):
     t=(n+.5)/FPS;i=max(k for k,x in enumerate(SH) if x[1]<=t);sh,ts,du,z0,z1=SH[i];u=t-ts;s=skia.Surface(W,H);c=s.getCanvas();c.clear(0xFF000000)
-    if sh in ALIH and u<ALIH[sh][0] and i:
+    js=jenuh(sh,u,du);js<.995 and c.saveLayer(None,skia.Paint(ColorFilter=skia.ColorFilters.Matrix(_mat(js,1,1,1,1,0))))
+    if sh in FOTO and u<.95:lukis(c,sh,t);foto(c,FOTO[sh],ts,u/.95,-1 if sh=='C3' else 1)
+    elif sh in ALIH and u<ALIH[sh][0] and i:
         d,j=ALIH[sh];v=u/d;pv=SH[i-1][0];P0=(4,4,10) if j=='hitam' else (255,246,232)
         if j in('hitam','putih'):
             if v<.42:lukis(c,pv,ts-1e-3);c.drawPaint(skia.Paint(Color=skia.Color(*P0,int(255*ease(v/.40)))))
@@ -45,13 +64,20 @@ def frame(n):
             lukis(c,pv,ts-1e-3);lukis(c,sh,t,ease(v))
             if j=='terang':c.drawPaint(skia.Paint(Color=skia.Color(255,214,150,int(120*math.sin(math.pi*v))),BlendMode=skia.BlendMode.kScreen))
     else:lukis(c,sh,t)
-    if sh[0]=='F' and u<.16:c.drawPaint(skia.Paint(Color=skia.Color(255,235,205,int(46*(1-u/.16))),BlendMode=skia.BlendMode.kScreen))
+    js<.995 and c.restore()
+    if sh in HANGAT:q=.55*HANGAT[sh]*ease(u/.5);bocor(c,t,q);debu(c,t,q)
+    butir(c,n,.10 if sh in('A1','B1','B2') else .06)
+    if sh[0]=='F' and u<.16:c.drawPaint(skia.Paint(Color=skia.Color(255,235,205,int(26*(1-u/.16))),BlendMode=skia.BlendMode.kScreen))
     c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((540,900),1300,[0,0,0x55040410],[0,.55,1])))
+    if sh in PITA or sh=='H1' and u<.5:q=ease((t-S0['G1'])/.7) if sh!='H1' else 1-ease(u/.45);[c.drawRect(skia.Rect.MakeXYWH(0,y_,W,150),skia.Paint(Color=0xFF000000)) for y_ in(-150+150*q,H-150*q)]
     if sh in KET:
-        a,b,t0,t1=KET[sh];q=ease((u-t0)/.5)*(1-ease((u-t1)/.45));teks(c,a,330,46 if b else 50,q,7,(255,211,74) if sh=='A1' else (255,255,255));b and teks(c,b,398,42,q*.92,3)
-    if sh[0]=='F':th=1924+int(sh[1:]);teks(c,str(th),350,78,.95,6)
+        a,b,t0,t1=KET[sh]
+        if sh=='B1':b='Januari %d'%(1935-round(11*ease((u-.5)/1.1)))
+        q=ease((u-t0)/.5)*(1-ease((u-t1)/.45));teks(c,a,330,46 if b else 50,q,7,(255,211,74) if sh=='A1' else (255,255,255));b and teks(c,b,398,42,q*.92,3)
+    if sh[0]=='F':   # angka tahun bergulir
+        th=1924+int(sh[1:]);v=1-(1-min(1,u/.20))**3;c.save();c.clipRect(skia.Rect.MakeXYWH(0,262,W,118));teks(c,str(th),350+92*(1-v),82,v,6);v<1 and teks(c,str(th-1),350-92*v,82,1-v,6);c.restore()
     if sh=='I2':
-        q=ease((u-(WK['N9b']-ts+D('N9b')+.15))/.6)
+        q=ease((u-(WK['N9b']-ts+D('N9b')+.42))/.6)
         if q>0:teks(c,'HACHIKO',1360,84,q,12,(255,211,74));teks(c,'1923 – 1935',1436,48,q,4);teks(c,'Diangkat dari kisah nyata.',1520,38,q*.9,1);teks(c,'Beberapa adegan didramatisasi.',1570,34,q*.75,1)
     for ws,T,end in CUES:
         if not(T[0]-.04<=t<end):continue
