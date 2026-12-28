@@ -34,6 +34,6 @@ def bawah(c,sh,t,u):   # di bawah teks
         q=t-a
         if 0<=q<d_:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(g_*(1-ease(q/d_))))))
     def tanya(v,x,y,sz=250):
-        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,0xFFFFCE2E,.5,18);c.restore()
+        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,AKSEN,.5,18);c.restore()
     if sh=='E1':tanya(u-.35,820,480,210);tanya(u-.62,215,560,170)
     if sh=='Z3':tanya(u-.25,830,470,220)
