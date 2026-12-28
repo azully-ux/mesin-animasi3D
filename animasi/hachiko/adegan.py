@@ -101,7 +101,7 @@ def _():
     for i in range(26):a=2*pi*i/26;x=.105*cs(a);z=.150+.050+.080*sn(a)+.0;y=.02-.215*math.sqrt(max(0,1-(x/.2)**2-((z-.150)/.165)**2))-.004;bb.append(V((x,y,z)))
     batang(bb+[bb[0]],.013,.013,m,7);sl=light('AREA',(-.8,-1.4,1.7),(0,-.1,.2),26,.35,(.62,.74,1));l2=light('AREA',(.9,-1.3,.8),(0,0,.2),15,.5,(1,.66,.36));U=uap(3)
     def upd(t):
-        gc=.006*sn(t*17)+.004*sn(t*11);g=.0022*sn(t*60);ng=sg_(t,1.9,2.6);d.pose({**rebah(d),'pos':(g,.060,.085+gc*.4),'kp':(-.40-.10*ng,0,.10*sn(t*.8)),'lid':max(.16-.12*ng,kd_(t,(1.0,2.9))),'sedih':.6,'ku':.75,'belo':0});kr.rotation_euler=(gc,gc*.6,0);sl.data.energy=16+20*max(0,sn(t*5.2))**2
+        gc=.006*sn(t*17)+.004*sn(t*11);g=.0022*sn(t*60);ng=sg_(t,1.9,2.6);d.pose({**rebah(d),'pos':(g,.060,.085+gc*.4),'kp':(-.40-.10*ng,0,.10*sn(t*.8)),'lid':max(.05-.05*ng,kd_(t,(1.0,2.9))),'sedih':1.7,'ku':.35,'belo':2.2});kr.rotation_euler=(gc,gc*.6,0);sl.data.energy=16+20*max(0,sn(t*5.2))**2
         pasangcam((.12,-1.02,.33),(.05,-.72,.27),(0,-.1,.205),(0,-.12,.200),sg_(t,0,WW('L_B2')),44,d.W('kepala'),2.4,t,.006);napasuap(d,U,t,.55,1.3)
     return upd
 def kamarhangat(w=0):   # ruang tatami + shoji
