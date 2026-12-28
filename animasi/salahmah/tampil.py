@@ -33,7 +33,7 @@ def bawah(c,sh,t,u):   # di bawah teks
         q=t-a
         if 0<=q<d_:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(g_*(1-ease(q/d_))))))
     def tanya(v,x,y,sz=250):
-        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,0xFFFFCE2E,.5,18);c.restore()
+        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,AKSEN,.5,24);c.restore()
     if sh=='D2':tanya(u-.30,250,470,230)
     if sh=='E3' and u>.12:   # struk
         s=spring(u-.12);c.save();c.translate(540,300-420*(1-min(1,s)));c.rotate(-2.5+1.5*math.exp(-3*u)*math.sin(u*35));kotak(c,-330,-150,660,300,18,0x60000000);kotak(c,-330,-160,660,300,18,0xFFFDFDF8);tulis(c,'STRUK BELANJA',0,-92,44,0xFF6A7280,.5)

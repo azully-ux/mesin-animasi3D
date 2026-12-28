@@ -2,6 +2,7 @@
 suara_pakai.json: kunci -> [berkas, awal, akhir]; yang belum ada diperkirakan dari jumlah suku kata (bisu)."""
 import re,sys,os,math,json,subprocess,numpy as np,skia,soundfile as sf
 from multiprocessing import Pool
+sys.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN
 HERE=os.path.dirname(os.path.abspath(__file__))+'/';FR=sys.argv[1];VO=json.load(open(HERE+'suara_pakai.json'));W,H,FPS,SR=1080,1920,60,48000
 TX=dict(N1a='Kalo kamu / *keceplosan / manggil *kasir,',N1b='!"Mah",',N1c='kamu *ngapain?',N2='Biasanya / orang bakal / *ketawa, / terus *minta *maaf.',N3='*Bukan *gitu.',N3b='Kamu *lanjutin.',N4a='Pertama, / *salim.',N4b='Dia bakal / *bingung.',N4c='Tapi tangannya / *tetep *maju.',N5a='Terus, / minta *uang *jajan.',N5b='Dia bakal ngasih / *lima *ratus.',N5c='Itu emang / *kembalian *kamu.',
  N6a='Abis itu, / *pamit *main.',N6b='Dia bakal / *nunjuk *jam.',N6c='Artinya, / pulang / *sebelum *magrib.',N7='Bapak di / *belakang kamu / bakal ngira, / emang gitu / *aturannya.',N8='Dia *ikut *salim.',N9a='Besoknya, / dia dateng / ke *sekolah.',N9b='Ngambil / *rapor *kamu.')
@@ -155,9 +156,9 @@ def frame(n):
         for q,t1,w_ in zip(ws,T,wd):
             v=t-t1+.04
             if v>0:
-                sp=spring(v);al=ease(v/.09)*(1-out);sc=.72+.28*sp-.08*out;jx=6*math.sin(t*88) if big and v<.5 else 0;c.save();c.translate(X+w_/2+jx,26*(1-min(1,sp))-14*out);c.scale(sc,sc);col=0xFFFFCE2E if q[1] else 0xFFFFFFFF;y=size*.35
-                c.saveLayerAlpha(None,int(255*al));c.drawString(q[0],-w_/2,y+5,fn,skia.Paint(AntiAlias=True,Color=0xB0000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9),Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=9))
-                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=10,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
+                sp=spring(v);al=ease(v/.09)*(1-out);sc=.72+.28*sp-.08*out;jx=6*math.sin(t*88) if big and v<.5 else 0;c.save();c.translate(X+w_/2+jx,26*(1-min(1,sp))-14*out);c.scale(sc,sc);col=AKSEN if q[1] else 0xFFFFFFFF;y=size*.35
+                c.saveLayerAlpha(None,int(255*al));c.drawString(q[0],-w_/2,y+5,fn,skia.Paint(AntiAlias=True,Color=0xB0000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9),Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=19))
+                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=19,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
             X+=w_+gp
         c.restore()
     return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
