@@ -19,7 +19,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `salahmah/`: Salah Manggil Kasir "Mah" (toko & kelas warna rame).
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
 
 Isi tiap proyek:
@@ -88,6 +88,6 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
-- `salahmah/` (Kalo Kamu Keceplosan Manggil Kasir "Mah"): video jadi 44 detik, udah dikirim, nunggu persetujuan user. Warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
+- `salahmah/` (Kalo Kamu Keceplosan Manggil Kasir "Mah"): video jadi 44 detik, lengkap sama thumbnail dan teks unggah (`teks-unggah/`). Warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat).
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).
