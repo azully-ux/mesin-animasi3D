@@ -87,6 +87,9 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
+- Cara paling cepat & tajam ada di `tetangga/`: `garap.py` cuma render area tokoh (PC 60, 3 sampel), latar kosong dirender sekali per shot, `satu.py` nempelin tokoh ke latar (background nggak goyang), `pipa.py` nyatuin + encode per shot, `sambung.sh` gabung akhir. Kamera shot harus diam, benda bergerak masukin ke `MV`.
+- Tiap video jadi: simpan judul, deskripsi, dan komen pin di `teks-unggah/<Nama Video>.md`.
+
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Anak Tetangga (`tetangga/`).
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).
