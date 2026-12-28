@@ -40,4 +40,4 @@ D. Jalan mundur sampe rumah
 ```
 
 ## Thumbnail
-![mundur/thumbnail.png](../animasi/mundur/thumbnail.png)
+![18-jalan-mundur.png](thumbnail/18-jalan-mundur.png)

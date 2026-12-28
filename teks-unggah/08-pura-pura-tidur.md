@@ -31,5 +31,5 @@ Rekor kamu berapa lama?
 ```
 
 ## Thumbnail
-![tidur/thumbnail_pura_pura_tidur.png](../animasi/tidur/thumbnail_pura_pura_tidur.png)
+![08-pura-pura-tidur.png](thumbnail/08-pura-pura-tidur.png)
 Kalau harus milih frame: **detik 14**.

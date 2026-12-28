@@ -35,3 +35,6 @@ Subscribe Tesseracta Lab buat cerita animasi 3D lainnya 💙
 ```
 Kalau kotanya bisa pindah lagi, lu mau tinggal di atas hewan apa? 👇 Yang paling kocak bisa jadi video berikutnya 😂
 ```
+
+## Thumbnail
+![26-kota-di-atas-daun.png](thumbnail/26-kota-di-atas-daun.png)

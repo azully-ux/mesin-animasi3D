@@ -48,5 +48,5 @@ Yang paling banyak jadi Part 2. Btw, ada petunjuk di dapur jam 18.55. Ada yang s
 ```
 
 ## Thumbnail
-![remote/thumbnail_PART1.png](../animasi/remote/thumbnail_PART1.png)
+![10-percepat-waktu-part-1.png](thumbnail/10-percepat-waktu-part-1.png)
 Kalau harus milih frame: **1:29**.

@@ -19,17 +19,14 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kurir/`: Racta.
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
-- `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar.
+- `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar. Gambar thumbnail-nya disalin ke `teks-unggah/thumbnail/` dengan nama yang sama.
 
 Isi tiap proyek:
 - `set.py` = pintu masuk render, `dunia.py` = tempat & benda, `adegan.py` = tiap shot (`if shot=='A1'` + fungsi `upd(t)`).
 - `urutan.py` = urutan adegan, ngikutin durasi suara asli. `tampil.py` = lapisan teks/kartu. `gabung.py` = gabung gambar + suara. `rek.py` = daftar efek suara.
 - `suara_pakai.json` = potongan suara (`kunci: [file, awal, akhir]`), `kata.json` = waktu tiap kata.
-
-## Teks upload
-`teks_upload/` = backup judul, deskripsi, dan komen pin. Satu file per video, dinamain sesuai judulnya. Tiap video baru jadi, tambahin filenya di situ.
 
 ## Urutan kerja
 1. **Cerita dulu.** Kirim cerita lengkap, tunggu gua setuju. Bocil harus langsung ngerti.
@@ -42,7 +39,7 @@ Isi tiap proyek:
 8. Gabung: `python3 gabung.py simpan HASIL.mp4`.
 9. Cek sebelum ngasih ke gua: 1080x1920, 60 fps, durasi, sekitar -14 LUFS, puncak di bawah -1,5 dBFS, lihat potongan gambar sampai detik terakhir, dan whisper-in hasil akhirnya. Kalau nggak bisa denger langsung, bilang jujur.
 
-Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu gambar; gerakan cepat (`CEPAT`) semua gambar.
+Render: **100% resolusi (1080x1920), 1 sampel**, denoise OpenImageDenoise, `use_fast_gi` REPLACE (contoh `kondangan/set.py` + `kondangan/garap.py`), 24 fps, **semua gambar dirender asli**, sekitar 8 detik per gambar. Cara lama (60%, 3 sampel, selang satu gambar + `isi.py`) bikin gambar burik dan benda kecil jadi dobel, user komplain. Jangan dipakai lagi.
 
 ## Mesin cloud
 4 CPU, RAM sekitar 15 GB, tanpa GPU. `garap.py` jalan 4 proses. Render panjang selalu di latar belakang. Jangan render barengan sama kerjaan berat lain. Video 1,5 menit sekitar 1-1,5 jam render.
@@ -92,5 +89,9 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`).
+- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Salah Mah (`salahmah/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Petak Umpet (`petak/`) masih digarap di sesi lain.
+- Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
+- Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
+- Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).

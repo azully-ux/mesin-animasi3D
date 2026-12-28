@@ -46,6 +46,6 @@ Satu hal yang belum sempat kamu bilang ke ayahmu? Tulis di sini 🤍
 ```
 
 ## Thumbnail
-![ayah/thumbnail_1_gendong_bayi.png](../animasi/ayah/thumbnail_1_gendong_bayi.png)
-![ayah/thumbnail_2_genggam_jari.png](../animasi/ayah/thumbnail_2_genggam_jari.png)
+![07-tangan-ayah-1-gendong-bayi.png](thumbnail/07-tangan-ayah-1-gendong-bayi.png)
+![07-tangan-ayah-2-genggam-jari.png](thumbnail/07-tangan-ayah-2-genggam-jari.png)
 Kalau harus milih frame: **detik 45**.

@@ -23,3 +23,6 @@ Temen aslinya masih nunggu sampe sekarang 😭 Kalian pernah salah nepuk orang j
 
 Cadangan:
 - Tag temen kamu yang masih nunggu 🐦
+
+## Thumbnail
+![19-salah-nepuk-pundak.png](thumbnail/19-salah-nepuk-pundak.png)

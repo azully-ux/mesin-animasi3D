@@ -36,3 +36,6 @@ A. Makan dulu, salaman belakangan
 B. Nambah rendang 3x
 C. Nggak kenal siapa-siapa, yang penting kenyang
 ```
+
+## Thumbnail
+![20-numpang-makan-kondangan.png](thumbnail/20-numpang-makan-kondangan.png)

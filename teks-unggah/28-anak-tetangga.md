@@ -22,3 +22,6 @@ Subscribe Tesseracta Lab buat cerita animasi 3D lainnya!
 ## Komen pin
 Jujur, siapa nama "Rio" di hidup lu? 😭👇
 Tulis namanya + kalimat andalan emak lu pas bandingin. Yang paling kocak gua bales!
+
+## Thumbnail
+![28-anak-tetangga.png](thumbnail/28-anak-tetangga.png)

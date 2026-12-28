@@ -34,4 +34,4 @@ Jujur, kamu pernah salah naik ojol atau salah masuk mobil orang nggak? 😭 Ceri
 ```
 
 ## Thumbnail
-![salahojol/thumbnail.png](../animasi/salahojol/thumbnail.png)
+![16-salah-naik-ojol.png](thumbnail/16-salah-naik-ojol.png)

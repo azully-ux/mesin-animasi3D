@@ -38,4 +38,4 @@ Jawab di bawah 👇
 ```
 
 ## Thumbnail
-![salaman/thumbnail.png](../animasi/salaman/thumbnail.png)
+![17-salaman-dikacangin.png](thumbnail/17-salaman-dikacangin.png)

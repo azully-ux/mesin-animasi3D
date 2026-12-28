@@ -29,4 +29,4 @@ Belum nonton Part 1 & 2? Pencet #PercepatWaktuTL
 ```
 
 ## Thumbnail
-![remote3/thumbnail_PART3.png](../animasi/remote3/thumbnail_PART3.png)
+![12-percepat-waktu-part-3-tamat.png](thumbnail/12-percepat-waktu-part-3-tamat.png)

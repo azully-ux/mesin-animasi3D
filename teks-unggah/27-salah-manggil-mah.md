@@ -22,3 +22,6 @@ Subscribe Tesseracta Lab buat cerita animasi 3D lainnya!
 ## Komen pin
 Jujur, siapa yang pernah keceplosan manggil guru atau kasir "Mah"? 😭👇
 Ceritain malunya. Yang paling kocak gua bales!
+
+## Thumbnail
+![27-salah-manggil-mah.png](thumbnail/27-salah-manggil-mah.png)

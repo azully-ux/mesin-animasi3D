@@ -52,5 +52,5 @@ Waktu berhenti, tapi kok Mamah bisa gerak?! 😱 Pilih A, B, atau C di komen! Pa
 ```
 
 ## Thumbnail
-![remote2/thumbnail_PART2.png](../animasi/remote2/thumbnail_PART2.png)
+![11-percepat-waktu-part-2.png](thumbnail/11-percepat-waktu-part-2.png)
 Kalau harus milih frame: **detik 28-29**.

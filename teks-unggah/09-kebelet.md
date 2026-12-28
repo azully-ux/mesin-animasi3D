@@ -44,4 +44,4 @@ C. Nonton dua-duanya, kirain Part 2 😭
 ```
 
 ## Thumbnail
-![kebelet/thumbnail_KEBELET.png](../animasi/kebelet/thumbnail_KEBELET.png)
+![09-kebelet.png](thumbnail/09-kebelet.png)
