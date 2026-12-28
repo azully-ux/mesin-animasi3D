@@ -404,11 +404,15 @@ def _():
 @shotnya('I2')
 def _():
     AZ[0]=.5;langit('emas');lantai('kini');m=PRG();h=profesor(jaket=1);d=anjing('dewasa');b=mat('btu2',(.34,.32,.31),.45,noise=.22,scale=22,coat=.25);box('ds',(0,.0,.10),(2.0,1.3,.20),b,.04);box('ds2',(0,0,.30),(1.7,1.05,.24),b,.04)
-    fz=h.H['foot.L'].z;h.pose({'root':((0,.02,-.05),(.20,0,0)),'spine':(.26,0,0),'neck':(.10,0,0),'head':(.10,0,0),'senyum':1.,'lid':.3,'foot.L':((.12,-.12,fz),(.1,-1,0)),'foot.R':((-.11,.20,fz+.01),(-.1,-1,0),(.15,0,0)),'hand.L':((.22,-.50,1.0),(.9,.4,-.3),(-.3,-.9,-.1),(-.4,.2,-.9)),'hand.R':((-.22,-.50,1.02),(-.9,.4,-.3),(.3,-.9,-.1),(.4,.2,-.9)),'curl.L':.3,'curl.R':.3});h.o.location=(.46,0,.42);h.o.rotation_euler=(0,0,-pi/2);d.pose(berdiri2(d,(-.52,.0,.42),pi/2,.12,.86,rh=.5,ldh=.7,kp=(-.12,0,0),dL=((.10,-.40,.86),-1.1),dR=((-.10,-.40,.80),-1.1)));perunggu(d,m)
+    fz=h.H['foot.L'].z;h.pose({'root':((0,.02,-.05),(.20,0,0)),'spine':(.26,0,0),'neck':(.10,0,0),'head':(.10,0,0),'senyum':1.,'lid':.3,'foot.L':((.12,-.12,fz),(.1,-1,0)),'foot.R':((-.11,.20,fz+.01),(-.1,-1,0),(.15,0,0)),'hand.L':((.22,-.50,1.0),(.9,.4,-.3),(-.3,-.9,-.1),(-.4,.2,-.9)),'hand.R':((-.22,-.50,1.02),(-.9,.4,-.3),(.3,-.9,-.1),(.4,.2,-.9)),'curl.L':.3,'curl.R':.3});h.o.location=(.46,0,.42);h.o.rotation_euler=(0,0,-pi/2);d.pose(berdiri2(d,(-.37,.0,.42),pi/2,.12,.86,rh=.5,ldh=.7,kp=(-.12,0,0),dL=((.10,-.46,.70),-.75),dR=((-.10,-.43,.66),-.75)));perunggu(d,m)
     for o in h.o.children:
         if o.type=='MESH':
             if any(x in o.name for x in('bulu','mata','gigi','lidah')) and 'mata' not in o.name:o.hide_render=True;continue
             o.data.materials.clear();o.data.materials.append(m)
+    for o in h.kpl.e.children_recursive:   # kepala Profesor ikut perunggu
+        if o.type=='MESH':
+            for q in o.material_slots:q.material=m
+            if not o.data.materials:o.data.materials.append(m)
     for i,(x,y,s) in enumerate(((-4.2,5,1.25),(4.0,5.6,1.3),(-1.2,9.5,1.4),(2.4,11,1.5),(-5.8,1.5,1.2),(5.6,1.8,1.2))):pohonm(x,y,'sakura' if i%3 else 'hijau',s,i+1,6000)
     e=emp((0,17,0));bt=mat('btm',(.42,.20,.12),.85,noise=.15,scale=6);box('gd',(0,2,4),(18,4,8),bt,0,par=e);[box('jd',(x,-.03,z),(.9,.06,1.7),NS('jdk',(1,.74,.42),1.1),.0,par=e) for x in np.linspace(-7.5,7.5,9) for z in(2.,5.2)];R_=Rame([('kinic',26,-2.6,5.0,pi/2,.7,.2),('kini',25,3.2,7.2,-pi/2,.8,.6)]);taburan('sakura',1400,(-5,5,-4,8));p=Tabur('sakura',300,(0,.6,1.9),(2.8,3.4,2.3));light('AREA',(-1.9,-2.6,2.9),(0,0,1.2),250,1.5,(1,.82,.60));light('AREA',(2.2,2.0,3.2),(0,0,1.4),190,1.4,(1,.62,.34))
     def upd(t):R_(t);p(t);u=sg_(t,0,WW('L_I2'));a=-.42+.55*u;r=3.05+.75*u;pasangcam((r*sn(a),-r*cs(a),1.35),(r*sn(a),-r*cs(a),1.35),(0,0,1.22),(0,0,1.36),u,36,V((0,0,1.4)),3.0,t)
