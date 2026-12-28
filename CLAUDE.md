@@ -19,7 +19,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
 
 Isi tiap proyek:
@@ -46,18 +46,34 @@ Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu g
 ## Gaya video
 - Manusia 3D semi-realistis, tokoh jelas beda-beda, tokoh sampingan jangan mirip tokoh utama.
 - 3 detik pertama harus langsung narik. Sekitar 1 menit sampai 1:30.
-- Subtitle muncul kata per kata, putih, kata penting kuning, font Jakarta800.
+- Subtitle muncul kata per kata, putih, kata penting **biru langit** (bukan kuning/oren lagi), font Jakarta800.
+- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`.
 - Humor dari kejadian sehari-hari orang Indonesia. Ceritanya simpel, nyambung, nggak kebanyakan twist.
 - Musik di bawah suara (sekitar 13 dB) dan berhenti pas momen lucu/tegang. Efek suara natural, jangan cringe.
 - Penutup serial: pilihan A/B/C yang jelas pakai gambar + ajakan komen dan subscribe.
 - Nama orang yang komen boleh ditampilin (username aja, tanpa foto). Jangan ngarang nama.
 - Nggak ada darah, nggak ada yang jorok, nggak pakai wajah orang asli.
 
+## Tokoh utama (ciri khas channel)
+- Tokoh utama ("kamu") SELALU pakai **kaos biru langit** di semua video baru. Dari `kamu()` di `tidur/tokoh_KUNCI_v7.py`, warnanya `BIRU_LANGIT`, otomatis kepakai.
+- Tokoh lain jangan pakai kaos biru langit, biar tokoh utama gampang dikenalin. Background di belakangnya juga jangan biru yang sama.
+- Percepat Waktu P1 dan P2 udah tayang pakai kaos kuning. Kalau perlu render ulang adegan lama itu, tambahin `BAJU_MC=kuning` di depan perintahnya.
+
+## Warna channel: biru langit
+Ciri khas Tesseracta Lab: kaos tokoh utama, kata penting di subtitle, dan teks thumbnail semuanya biru langit.
+- Warna teks ada di `animasi/tidur/gaya.py`: `AKSEN` (`#4FC3FF`) dan `PUTIH`. Ambil dari situ, jangan nulis kode warna sendiri: `import sys;sys.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN`.
+- Berlaku buat SEMUA video dan thumbnail baru, termasuk Herlambang P2 dan seterusnya.
+- Contoh yang udah bener: `remote3/` (`gabung.py`, `tampil.py`, `thumbnail.py`). Proyek lain masih kode lama yang kuning (`0xFFFFCE2E`). Kalau nyalin dari situ, ganti semua `0xFFFFCE2E` jadi `AKSEN`.
+- Kuning/merah cuma buat tanda khusus, misalnya baterai atau peringatan.
+- Kalau background-nya biru, garis tepi hitamnya harus tebal biar teks tetep kebaca.
+
 ## Percepat Waktu
 Part 1: kamu nemu remote pengatur waktu, lihat besok dapur gosong dan kamu udah nggak ada. Part 2: penonton milih C (lari). Mamah ternyata punya remote juga. Akhirnya jam 18.59, dapur bau gas, Mamah mau nyalain kompor.
 Pilihan Part 3: A tarik Mamah keluar, B teriak jangan masak, C kabur lagi.
 Rencana hasil (RAHASIA, jangan ditulis di judul/deskripsi/komen): A = Mamah selamat tapi kucing masih di dalam. B = Mamah nggak jadi masak, tapi bapak ronda dateng sambil ngerokok. C = temen masuk nolongin Mamah, makanya tangannya diperban.
 Aturan: yang megang remote nggak ikut berhenti.
+Part 3 = TAMAT, udah jadi (2 menit 1 detik). Penonton milih A: Mamah ditarik keluar, Oyen nginjek tombol kompor, Mamah pause pas api di depan tangan temen, 10 detik terakhir beresin gas, jam 19.00 selamat, dua remote terbang jadi cahaya, besoknya lelucon remote TV. Serial ini SELESAI, jangan bikin lanjutan kecuali user minta.
+Di `remote3/`: adegan malam otomatis kaos kuning, adegan pagi (F*, G*) kaos biru langit (diatur di `set.py`). `dunia.py` diambil dari `remote2`, tambahannya di `dunia3.py` (Oyen berdiri, api volumetrik, remote TV). `perban/` = potongan gambar Part 1 buat kilas balik. Nama penonton di `tampil.py` (`KOM`): cuma @username publik, tanpa foto, hapus kalau orangnya minta.
 
 ## Herlambang (6 part, Part 1 jadi)
 Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
@@ -65,11 +81,12 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 
 ## Pelajaran penting
 - Kalau suara satu kalimat diganti, jangan render ulang: cocokin tempo gambar yang ada ke suara baru (contoh `alat/tempo.py`).
+- Api: pakai `api_()` di `remote3/dunia3.py` (volumetrik). Api dari mesh biasa kelihatan kayak kertas.
 - Orang lari di trotoar, bukan di tengah jalan. Barang yang dibawa harus beneran digenggam (`jinjing`, `pegang` di `remote2/dunia.py`). Cek tangan dari dekat sebelum render final.
 - Pilihan akhir harus sekonkret Part 1. Jangan pakai tombol misterius atau twist yang bikin bocil bingung.
 - Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
-- `kata.json` untuk N1 dan K2 di `remote2` disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
+- `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
-- Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat).
+- Berikutnya: Herlambang P2, Racta (nunggu suara asli).
