@@ -25,9 +25,12 @@ def audio():
     # musik: satu tarikan tanpa putus; ditarik mundur dari beat 3:33 (mulai sekitar 2:25), pelan & diredam di awal, penuh tepat di beat
     SY,TB_=WK['sunyi'],S0['F1'];EY=next(s for k,s in KL if k=='N6a');K_=lambda *p:np.interp(tm,[q[0] for q in p],[q[1] for q in p])[:,None]
     def muat(f):return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float)
-    m=muat(HERE+('sfx/piano.wav' if TL else 'sfx/lagu.mp3'));LG=m[0 if TL else int(214.575*SR)-int(TB_*SR):][:n];LG=np.pad(LG,((0,n-len(LG)),(0,0)));LG=LG*(.105 if TL else .125)/np.sqrt((LG[int(TB_*SR):int((TB_+9)*SR)]**2).mean())
-    RD=np.stack([filt(LG[:,c],40,1100) for c in(0,1)],1);md=K_((0,.95),(44,.9),(SY-1,.45),(SY+.1,.95),(EY,.9),(TB_-.02,.45),(TB_,0)) if not TL else 0;LG=LG*(1-md)+RD*md
-    kr=1.9 if TL else 1.;LG=LG*K_((0,0),(1.0,.66*kr),(44,.66*kr),(SY-.7,.76*kr),(SY+.05,.20*kr),(EY-.1,.22*kr),(EY+.6,.46*kr),(TB_-.03,.68*(1.3 if TL else 1)),(TB_-.005,1),(S0['G1'],1.),(S0['G1']+1.5,.80),(S0['H1'],.75),(S0['H1']+1,.62),(S0['I1'],.70),(S0['I2'],.85),(TOT-1.6,1.),(TOT-.05,0))
+    m=muat(HERE+('sfx/piano.wav' if TL else 'sfx/lagu.mp3'));LG=m[0 if TL else int(214.158*SR)-int(TB_*SR):][:n];LG=np.pad(LG,((0,n-len(LG)),(0,0)));LG=LG*(.105 if TL else .125)/np.sqrt((LG[int(TB_*SR):int((TB_+9)*SR)]**2).mean())
+    # naik halus: dari "Jadi besoknya" sampai beat, volume (dB) dan kejernihan naik sedikit demi sedikit, tanpa lompatan
+    kr=1.9 if TL else 1.;naik=np.clip((tm-(SY+1.2))/(TB_-SY-1.2),0,1);hl=naik*naik*(3-2*naik);dB_=lambda *p:10**(np.interp(tm,[q[0] for q in p],[q[1] for q in p])/20)[:,None]
+    RD=np.stack([filt(LG[:,c],40,1100) for c in(0,1)],1);md=np.interp(tm,(0,44,SY-1,SY+.6),(.95,.9,.6,.9))*(1-hl)*(tm<TB_);md=0 if TL else md[:,None];LG=LG*(1-md)+RD*md
+    e1=dB_((0,-60),(1.2,-3.6),(44,-3.6),(SY-1.6,-2.6),(SY+.6,-14),(TOT,-14));e2=10**((-14+14*(.55*naik+.45*hl))/20)[:,None];e3=K_((0,1),(S0['G1'],1.),(S0['G1']+1.5,.80),(S0['H1'],.75),(S0['H1']+1,.62),(S0['I1'],.70),(S0['I2'],.85),(TOT-1.6,1.),(TOT-.05,0))
+    LG=LG*np.where((tm<SY+1.2)[:,None],e1,e2)*np.where((tm<TB_)[:,None],kr if TL else 1,1)*e3
     def rek(f,a,lo,hi):
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-i',f if f[0]=='/' else '/home/user/animasi/tidur/ambience/'+f+'.ogg','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float);k=SR
         while len(x)<n+SR:y=x.copy();w=np.linspace(0,1,k)[:,None];x=np.concatenate([x[:-k],x[-k:]*np.sqrt(1-w)+y[:k]*np.sqrt(w),y[k:]])
@@ -53,6 +56,8 @@ def audio():
         i,j=max(0,int((s-.15)*SR)),int((s+D(k)+.15)*SR);sx[i:j]=.6;tg_=8 if k in ting else 11.5
         if k in BISU:dk[i:j]=.55 if k not in ting else .8
         else:m_=r(LG,s,min(TOT-.01,s+D(k)));dk[i:j]=np.minimum(dk[i:j],10**(min(0,r(V,s,s+D(k))-m_-tg_)/20) if m_>-70 else 1)
+    # selama tanjakan, peredaman di bawah suara ikut lepas perlahan (tidak mendadak naik saat narator selesai)
+    a_,b_=int((SY+.6)*SR),int(TB_*SR);dk[a_:b_]=np.maximum(dk[a_:b_],1.)
     w=np.hanning(int(.40*SR));w/=w.sum();sm=lambda q:FC(np.pad(q,len(w)//2,'edge'),w)[len(w)//2:][:len(q)]
     mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:,None]+A_;sf.write(FR+f'/mentah{TL}.wav',np.clip(mix/max(1,abs(mix).max()),-1,1),SR,subtype='FLOAT')
     # volume -14 LUFS, puncak < -1.5

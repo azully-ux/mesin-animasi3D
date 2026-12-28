@@ -32,7 +32,7 @@ WK['sunyi']=round(t,3);e=omong('N5d',.30);adegan('E6',e+1.05)
 ev('langkahanjing',0,.8);e=omong('N6a',.20);adegan('E7a',e+.18)
 ev('hujan',0);e=omong('N6b',.10);adegan('E7b',e+.22)
 e=omong('N6c',.12);adegan('E7c',e+.62)
-BT=[214.575+.8327*i for i in range(12)];TB=t
+BT=[214.158+.8327*i for i in range(12)];TB=t
 for i in range(11):adegan(f'F{i+1}',BT[i+1]-BT[i],1.+.008*i,1.008+.008*i)
 ev('kereta4',.2);adegan('G1',3.35)
 ev('pintu2',.1);ev('langkah1',.4);e=omong('P3',2.05);adegan('G2',e+.45)
@@ -41,6 +41,6 @@ ev('kain',.2,.8);ev('rintih3',.9,.5);adegan('G4',3.5)
 ev('angin',0);e=omong('N7',.95);adegan('H1',e+.45)
 ev('kota',0);e=omong('N8a',.45);e=omong('N8b',e+.28);adegan('I1',e+.35)
 ev('daun',0);e=omong('N9a',.30);e=omong('N9b',e+.32);adegan('I2',e+3.0)
-TOT=t;LAGU1=0.;LAGU2=214.575-TB
+TOT=t;LAGU1=0.;LAGU2=214.158-TB
 if __name__=='__main__':
     json.dump(N,open(HERE+'jumlah.json','w'));json.dump({**WK,**{'D_'+k:round(D(k),3) for k in TX}},open(HERE+'waktu.json','w'));print(' '.join(f'{s[0]}:{s[1]:.1f}+{s[2]:.2f}' for s in SH));print('TOTAL',round(TOT,2),'gambar',sum(N.values()),'beat di',round(TB,2),'akhir lagu',round(TOT+LAGU2,1))
