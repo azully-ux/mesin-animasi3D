@@ -89,8 +89,8 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`).
-- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Salah Mah (`salahmah/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Petak Umpet (`petak/`) masih digarap di sesi lain.
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`).
+- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Petak Umpet (`petak/`) masih digarap di sesi lain.
 - Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
 - Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.
