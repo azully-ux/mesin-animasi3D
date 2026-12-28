@@ -296,7 +296,7 @@ def _():   # dari belakang Bapak
 def _():
     sidang(1);G=narag();mp=box('map',(0,0,0),(.24,.02,.32),polos('mapk',(.36,.05,.05),.5),.004);MV.append(mp);cahaya((0,1.6,1.4),1.5)
     def upd(t):
-        s=st(t,0,1.6);y=3.0-1.45*s;v=1-st(t,1.3,1.7);w=t*5.6;hadap(G,0,y,0,0);up();c=V((.10,y-.17,1.02));k=dict(head=(.0,0,0),senyum=.12+.2*st(t,W('N13')+W('D_N13')-.4,W('N13')+W('D_N13')),marah=.18,merem=kedip(1,t),look=(0,.02),**{'hand.L':kt(G,'.L',c+V((.13,.03,-.06)),(-.8,-.45,.1),(-.3,.6,-.6)),'curl.L':.5});jalan(G,w,.24*v,**k) if v>.05 else pos(G,**k);mp.location=c+V((.0,.03,0));mp.rotation_euler=(.12,.10,.12);kam((.0,-.95,1.42),(0,1.8,1.24),36,(0,1.6,1.4),6)
+        s=st(t,0,1.6);y=3.0-1.45*s;v=1-st(t,1.3,1.7);w=t*5.6;hadap(G,0,y,0,0);up();c=V((.10,y-.25,1.02));k=dict(head=(.0,0,0),senyum=.12+.2*st(t,W('N13')+W('D_N13')-.4,W('N13')+W('D_N13')),marah=.18,merem=kedip(1,t),look=(0,.02),**{'hand.L':kt(G,'.L',c+V((.13,.03,-.06)),(-.8,-.45,.1),(-.3,.6,-.6)),'curl.L':.5});jalan(G,w,.24*v,**k) if v>.05 else pos(G,**k);mp.location=c+V((.0,.03,0));mp.rotation_euler=(.12,.10,.12);kam((.0,-.95,1.42),(0,1.8,1.24),36,(0,1.6,1.4),6)
     return upd
 @shotnya('J3')
 def _():

@@ -29,7 +29,8 @@ else:
                 q=w2c(S,S.camera,p)
                 if q.z>0:B=[min(B[0],q.x),min(B[1],q.y),max(B[2],q.x),max(B[3],q.y)]
         return [max(0,B[0]-.07),max(0,B[1]-.05),min(1,B[2]+.07),min(1,B[3]+.045)]
-    _B=_bb();_ds=f'{_o}/_dasar_{_sh}.png'
+    _B=_bb();_L={'A1':(0,0,1,None),'B1':(None,0,None,None),'C1':(0,None,1,1),'J2':(None,0,1,None),'K8':(0,0,1,None),'K7':(None,0,None,None)}.get(_sh,(None,)*4);_B=[b if l is None else l for b,l in zip(_B,_L)]   # kotak dilebarkan kalau bayangannya jatuh jauh
+    _ds=f'{_o}/_dasar_{_sh}.png'
     if not os.path.exists(_ds):upd(0);C.samples=5;_rd(_ds[:-4]+f'.{os.getpid()}.png');os.replace(_ds[:-4]+f'.{os.getpid()}.png',_ds)
     C.samples=_sp;D_=np.asarray(_I.open(_ds).convert('RGB')).astype(np.float32);_H,_W=D_.shape[:2];x0,x1,y0,y1=int(_B[0]*_W),int(math.ceil(_B[2]*_W)),int((1-_B[3])*_H),int(math.ceil((1-_B[1])*_H));print(_sh,'kotak',[round(q,2) for q in _B],flush=True)
     r.use_border=r.use_crop_to_border=True;r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=x0/_W,x1/_W,1-y1/_H,1-y0/_H
