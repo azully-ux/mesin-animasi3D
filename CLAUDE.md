@@ -46,7 +46,8 @@ Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu g
 ## Gaya video
 - Manusia 3D semi-realistis, tokoh jelas beda-beda, tokoh sampingan jangan mirip tokoh utama.
 - 3 detik pertama harus langsung narik. Sekitar 1 menit sampai 1:30.
-- Subtitle muncul kata per kata, putih, kata penting kuning, font Jakarta800.
+- Subtitle muncul kata per kata, putih, kata penting **biru langit** (bukan kuning/oren lagi), font Jakarta800.
+- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`.
 - Humor dari kejadian sehari-hari orang Indonesia. Ceritanya simpel, nyambung, nggak kebanyakan twist.
 - Musik di bawah suara (sekitar 13 dB) dan berhenti pas momen lucu/tegang. Efek suara natural, jangan cringe.
 - Penutup serial: pilihan A/B/C yang jelas pakai gambar + ajakan komen dan subscribe.
@@ -57,6 +58,14 @@ Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu g
 - Tokoh utama ("kamu") SELALU pakai **kaos biru langit** di semua video baru. Dari `kamu()` di `tidur/tokoh_KUNCI_v7.py`, warnanya `BIRU_LANGIT`, otomatis kepakai.
 - Tokoh lain jangan pakai kaos biru langit, biar tokoh utama gampang dikenalin. Background di belakangnya juga jangan biru yang sama.
 - Percepat Waktu P1 dan P2 udah tayang pakai kaos kuning. Kalau perlu render ulang adegan lama itu, tambahin `BAJU_MC=kuning` di depan perintahnya.
+
+## Warna channel: biru langit
+Ciri khas Tesseracta Lab: kaos tokoh utama, kata penting di subtitle, dan teks thumbnail semuanya biru langit.
+- Warna teks ada di `animasi/tidur/gaya.py`: `AKSEN` (`#4FC3FF`) dan `PUTIH`. Ambil dari situ, jangan nulis kode warna sendiri: `import sys;sys.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN`.
+- Berlaku buat SEMUA video dan thumbnail baru, termasuk Herlambang P2 dan seterusnya.
+- Contoh yang udah bener: `remote3/` (`gabung.py`, `tampil.py`, `thumbnail.py`). Proyek lain masih kode lama yang kuning (`0xFFFFCE2E`). Kalau nyalin dari situ, ganti semua `0xFFFFCE2E` jadi `AKSEN`.
+- Kuning/merah cuma buat tanda khusus, misalnya baterai atau peringatan.
+- Kalau background-nya biru, garis tepi hitamnya harus tebal biar teks tetep kebaca.
 
 ## Percepat Waktu
 Part 1: kamu nemu remote pengatur waktu, lihat besok dapur gosong dan kamu udah nggak ada. Part 2: penonton milih C (lari). Mamah ternyata punya remote juga. Akhirnya jam 18.59, dapur bau gas, Mamah mau nyalain kompor.

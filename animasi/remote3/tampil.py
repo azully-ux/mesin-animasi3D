@@ -92,14 +92,14 @@ def bawah(c,sh,t,u):   # di bawah teks
     if BEKU2+.02<=t<BEKU2+.9:ikon(c,'main',540,620,.7+.3*spring(t-BEKU2-.02),muncul(t,BEKU2+.02,BEKU2+.9))
     if KIL2-.12<=t<KIL2+.40:k=muncul(t,KIL2-.12,KIL2+.40,.06);garisvhs(c,t,k);ikon(c,'mundur',540,330,.8+.2*spring(t-KIL2+.12),k)
     if KIL-.12<=t<KIL+.30:garisvhs(c,t,muncul(t,KIL-.12,KIL+.30,.06))
-    penanda(c,t,S0['A1']+.02,S0['A2'],'SATU MENIT LAGI','18.59',0xFFFF6A5E);penanda(c,t,KIL+.05,KIL2-.14,'BESOK','09.00',0xFF9FD0FF);penanda(c,t,S0['E0']+.25,S0['E1'],'TEPAT','19.00',0xFFFFCE2E);penanda(c,t,S0['F1']+.05,S0['F1b']+LN['F1b'],'BESOKNYA','09.00',0xFFFFCE2E)
+    penanda(c,t,S0['A1']+.02,S0['A2'],'SATU MENIT LAGI','18.59',0xFFFF6A5E);penanda(c,t,KIL+.05,KIL2-.14,'BESOK','09.00',0xFF9FD0FF);penanda(c,t,S0['E0']+.25,S0['E1'],'TEPAT','19.00',AKSEN);penanda(c,t,S0['F1']+.05,S0['F1b']+LN['F1b'],'BESOKNYA','09.00',AKSEN)
     baterai(c,t);aman(c,t,S0['A6']+.15,S0['B0']+.5,215)
     if sh=='F1':c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(255*(1-ease(u/.45))))))
     if sh=='E5' and t>S0['F1']-.35:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(255*ease((t-S0['F1']+.35)/.35)))))
     if sh!='G1':return
     a=ease((t-NM+.1)/.25);c.drawPaint(skia.Paint(Color=skia.Color(6,8,14,int(60*ease(u/.3)+110*a))));v=t-TMT
     if v>0:   # TAMAT besar, lalu naik mengecil jadi judul
-        k=1-.62*a;y=430-255*a;s_=k*(1+.9*math.exp(-9*v));c.save();c.translate(540,y);c.scale(s_,s_);tulis(c,'TAMAT',0,75,250,0xFFFFCE2E,.5,22,ease(v/.10));c.restore()
+        k=1-.62*a;y=430-255*a;s_=k*(1+.9*math.exp(-9*v));c.save();c.translate(540,y);c.scale(s_,s_);tulis(c,'TAMAT',0,75,250,AKSEN,.5,22,ease(v/.10));c.restore()
         if a<1:tulis(c,'Percepat Waktu',540,610,64,0xFFFFFFFF,.5,10,ease((v-.35)/.2)*(1-a))
     if a>0:   # semua yang milih A
         kotak(c,30,262,1020,1000,44,skia.Color(12,14,20,int(200*a)));tulis(c,f'Makasih {len(KOM)} orang yang milih A:',540,328,50,0xFF6FD0FF,.5,7,a);jr=66;brs=math.ceil(len(KOM)/2);U0,U1=356,1246;gl=max(0,brs*jr-(U1-U0)+16)*min(1,max(0,(t-NM-1.5)/(TOT-1.3-NM-1.5)));c.save();c.clipRect(skia.Rect.MakeLTRB(30,U0,1050,U1))
@@ -111,7 +111,7 @@ def bawah(c,sh,t,u):   # di bawah teks
             f=skia.Font(TX2,39);sz=39*min(1,424/f.measureText(nm));c.drawCircle(x+24,y-13,23,P_((WRN[i%7]&0xFFFFFF)|(int(255*w)<<24)));tulis(c,nm[1].upper(),x+24,y-2,29,0xFFFFFFFF,.5,0,w);tulis(c,nm,x+58,y,sz,0xFFFFFFFF,0,0,w)
         c.restore()
     v=t-SUB+.05
-    if KOMEN-.05<=t<SUB:w=ease((t-KOMEN+.05)/.12)*(1-ease((t-SUB+.12)/.12));c.save();c.translate(540,1345);k=.85+.15*spring(t-KOMEN+.05)+.02*math.sin(t*7);c.scale(k,k);tulis(c,'Mau balik ke hari apa?',0,0,74,0xFFFFCE2E,.5,11,w);c.restore()
+    if KOMEN-.05<=t<SUB:w=ease((t-KOMEN+.05)/.12)*(1-ease((t-SUB+.12)/.12));c.save();c.translate(540,1345);k=.85+.15*spring(t-KOMEN+.05)+.02*math.sin(t*7);c.scale(k,k);tulis(c,'Mau balik ke hari apa?',0,0,74,AKSEN,.5,11,w);c.restore()
     if v>0:
         kl=D('N43')*.3+.05;on=v>kl;sc=spring(v)*(1-.10*math.exp(-((v-kl)/.06)**2));c.save();c.translate(540,1350);c.scale(sc,sc);kotak(c,-270,-58,540,132,66,0x70000000);kotak(c,-270,-66,540,132,66,0xFF3A3F47 if on else 0xFFE5152B);tulis(c,'SUBSCRIBED' if on else 'SUBSCRIBE',0,22,64,0xFFFFFFFF,.5);c.restore()
     aman(c,t,SUB+.9,TOT+1,1455) if 0 else None
