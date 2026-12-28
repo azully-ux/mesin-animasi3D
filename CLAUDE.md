@@ -77,5 +77,6 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - `kata.json` untuk N1 dan K2 di `remote2` disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
+- `salahmah/` (Kalo Kamu Keceplosan Manggil Kasir "Mah"): video jadi 44 detik, udah dikirim, nunggu persetujuan user. Warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
 - Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).
