@@ -89,14 +89,15 @@ def murid_ngobrol():   # murid nongkrong di teras sekolah
     def f(t):
         for i,b in enumerate(L):b.pose(('diri','tengok','tengokR','tengok')[int(t*.9+i*1.7)%4])
     HIDUP.append(f)
-def gang_hidup():   # ujung gang: jalan besar malam yang rame
+def gang_hidup(isi=1):   # ujung gang: jalan besar malam yang rame
     for o in list(bpy.data.objects):
         if o.name.split('.')[0]=='ug':o.location.z=-90
     W_=[fasad('fm%d'%i,c,(.03,.04,.07),1,i+20) for i,c in enumerate(((.36,.30,.24),(.24,.27,.32),(.34,.20,.16)))];x=-14
     for i,(w,h) in enumerate(((5,11),(4.5,15),(5,9.5),(5.5,17),(5,12),(5,14))):gedung(x+w/2,21+i%2*2,w,5,h,W_[i%3],i);x+=w+.15
     box('lgn',(0,60,15),(160,.1,90),NS('lgn',(.06,.13,.34),1.),0);box('jl2',(0,13,-.04),(50,9,.1),mat('asp',(.05,.05,.055),.22),0)
     for x,z,c,s in((-1.0,3.2,(1,.12,.30),'KOPI'),(1.1,2.5,(.15,1,.55),'PULSA'),(.1,4.6,(1,.70,.12),'BAKSO')):box('pp',(x,18.0,z+.2),(1.9,.12,.9),mat('ppn',(.02,.02,.03),.6),.03);teks(s,(x,17.9,z),.52,NS('nn'+s,c,5.))
-    [(cyl('tll',(x,9.6,2.6),.06,5.2,HT(),bev=0),sph('tlb',(x,9.6,5.2),.18,NS('lpj2',(1,.75,.40),16))) for x in(-2.2,2.3)];light('AREA',(0,13,7),(0,13,0),1500,5,(1,.72,.42));light('AREA',(0,17,16),(0,21,8),1400,8,(.35,.52,1));light('AREA',(-.9,-1.6,2.6),(0,1.2,1.4),26,.8,(.55,.70,1));dunia((.10,.17,.36),.9)
+    [(cyl('tll',(x,9.6,2.6),.06,5.2,HT(),bev=0),sph('tlb',(x,9.6,5.2),.18,NS('lpj2',(1,.75,.40),16))) for x in(-2.2,2.3)];light('AREA',(0,13,7),(0,13,0),1500,5,(1,.72,.42));light('AREA',(0,17,16),(0,21,8),1400,8,(.35,.52,1))
+    if isi:light('AREA',(-.9,-1.6,2.6),(0,1.2,1.4),26,.8,(.55,.70,1));dunia((.10,.17,.36),.9)
     lalulintas(11.4,1,5.5,[motor2((.75,.05,.05),1),mobil('angkot',(.05,.45,.25),1),motor2((.1,.3,.6),1),mobil('sedan',(.8,.8,.82),1)],5.5);lalulintas(14.2,-1,6.5,[mobil('sedan',(.6,.06,.05),1),motor2((.05,.3,.1),1),mobil('angkot',(.85,.60,.05),1),motor2((.7,.5,.1),1)],5.5)
 def teras_hidup():   # sangkar burung goyang, laron muter di lampu, sorot motor lewat
     e=emp((1.18,1.55,2.75));k=mat('sgk',(.45,.26,.08),.6);cyl('tli',(0,0,-.15),.006,.3,HT(),par=e,bev=0);cyl('sa',(0,0,-.75),.17,.03,k,par=e);cyl('sb',(0,0,-.33),.17,.03,k,par=e);[cyl('j',(.16*cs(a*pi/8),.16*sn(a*pi/8),-.54),.005,.42,k,par=e,bev=0) for a in range(16)];b=sph('bu',(0,0,-.62),.055,mat('bur',(.90,.62,.06),.8),(1,1.5,1),par=e);L=[sph('lr',(0,0,-9),.010,NS('lrn',(1,.85,.55),3)) for _ in range(7)];m=light('AREA',(-6,-3.4,1.2),(0,2,1.2),1,.5,(1,.90,.70))
