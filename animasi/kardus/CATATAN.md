@@ -1,8 +1,7 @@
 # Anak di Dalam Kardus — status kerja (28 Des 2026)
 Cerita: Nara 7 tahun diumpetin di sel penjara pakai kardus roti; Bapaknya tukang sapu yang nggak bisa baca. Part 1 + Part 2 dalam satu proyek.
 
-**Butuh** folder `animasi/terakhir/` dari branch `claude/focused-bell-fezej3` (mesin kepala/badan/gerak):
-`git checkout origin/claude/focused-bell-fezej3 -- animasi/terakhir` dan `pip install scikit-image`.
+Pakai mesin di `animasi/terakhir/` (kepala, badan, gerak), salinan apa adanya dari branch `claude/focused-bell-fezej3`, jangan diubah. Perlu juga `pip install scikit-image`.
 
 Sudah: naskah (`naskah.md`), judul/deskripsi/komen pin (`unggah.md`), 2 thumbnail, tokoh, tempat, semua adegan, musik (`python3 sfx/musik.py` bikin ulang `sfx/musik.wav`), efek suara CC0, subtitle, gabung.
 Suara 5 tokoh sudah masuk (`suara/semua.mp3`, satu berkas; batas tiap kalimat di `potong.json`, waktu kata di `kata.json`, A6 dan B2 disetel tangan). Versi kebut Part 1, Part 2, full sudah dikirim. Belum: render halus (12 gambar per detik penuh, mulut dari suara asli).
