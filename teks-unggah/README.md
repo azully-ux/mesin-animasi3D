@@ -10,8 +10,8 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Menara 3D (Loop)](02-menara-3d-loop.md) | Sadar Nggak Kapan Video Ini Ngulang? 👀 #shorts | Belum ada |
 | [Terowongan (12 Tamu)](03-terowongan.md) | POV: Kamu Kebelet, Tapi Ada 12 Tamu di Rumah 😭 #shorts | Belum ada |
 | [Tukang Parkir](04-tukang-parkir.md) | Di Dunia Ini, Kamu Nggak Bisa Kabur dari Tukang Parkir 😭 #shorts | Belum ada |
-| [Hotel](05-hotel.md) | Hotel Ini Nunjukin Hidup Kamu yang Lain 🚪 #shorts | Belum ada |
-| [Viral Dulu](06-viral-dulu.md) | Di Negara Ini, Kebakaran Harus Viral Dulu 🔥 | Belum ada |
+| [Hotel](05-hotel.md) | Hotel Ini Nunjukin Hidup Kamu yang Lain 🚪 #shorts | Ada |
+| [Viral Dulu](06-viral-dulu.md) | Di Negara Ini, Kebakaran Harus Viral Dulu 🔥 | Ada |
 | [Tangan Ayah](07-tangan-ayah.md) | Aku Malu Sama Tangan Ayahku... 💔 #shorts | Ada |
 | [Pura-pura Tidur](08-pura-pura-tidur.md) | POV: Kamu Pura-pura Tidur Pas Ada Tamu 😭 | Ada |
 | [Kebelet di Rumah Temen](09-kebelet.md) | POV: Kamu Kebelet Berak di Rumah Temen 😭 | Ada |

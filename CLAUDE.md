@@ -48,7 +48,7 @@ Render: **100% resolusi (1080x1920), 1 sampel**, denoise OpenImageDenoise, `use_
 - Manusia 3D semi-realistis, tokoh jelas beda-beda, tokoh sampingan jangan mirip tokoh utama.
 - 3 detik pertama harus langsung narik. Sekitar 1 menit sampai 1:30.
 - Subtitle muncul kata per kata, putih, kata penting **biru langit** (bukan kuning/oren lagi), font Jakarta800.
-- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`.
+- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`. Cara cepat dari satu gambar: `buat()` di `tidur/thumbteks.py`, contoh `hotel/thumbnail.py`.
 - Humor dari kejadian sehari-hari orang Indonesia. Ceritanya simpel, nyambung, nggak kebanyakan twist.
 - Musik di bawah suara (sekitar 13 dB) dan berhenti pas momen lucu/tegang. Efek suara natural, jangan cringe.
 - Penutup serial: pilihan A/B/C yang jelas pakai gambar + ajakan komen dan subscribe.

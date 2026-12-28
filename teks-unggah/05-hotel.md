@@ -37,4 +37,6 @@ Habis nonton ini, coba telepon ibu kamu. 🤍
 ```
 
 ## Thumbnail
-Pilih frame sekitar **detik 6** (resepsionis nyodorin kunci 107).
+![05-hotel.png](thumbnail/05-hotel.png)
+
+Kalau harus milih frame dari video: sekitar **detik 6** (resepsionis nyodorin kunci 107).

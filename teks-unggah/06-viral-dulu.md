@@ -42,3 +42,8 @@ Share dulu, baru apinya kami padamin 🚒
 ```
 Followers kamu berapa? Biar kami tau harus nolong atau nggak 🚒
 ```
+
+## Thumbnail
+![06-viral-dulu.png](thumbnail/06-viral-dulu.png)
+
+Kalau harus milih frame dari video: sekitar **detik 11** (petugas pemadam megang HP).
