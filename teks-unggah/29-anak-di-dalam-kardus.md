@@ -2,7 +2,7 @@
 
 - **Folder proyek:** `animasi/kardus/`
 - **Status teks:** Teks dari chat
-- Videonya belum final: suara belum ada, render masih jalan di sesi lain.
+- Videonya belum final: suara udah masuk, render masih digarap di sesi lain.
 
 # PART 1
 ## Judul

@@ -34,3 +34,6 @@ Kalau lu jadi Hachi, lu bakal tetep nunggu nggak? 👇
 
 ## Catatan
 - Kode videonya ada di `animasi/hachiko/`.
+
+## Thumbnail
+![22-hachiko.png](thumbnail/22-hachiko.png)

@@ -26,9 +26,9 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Jalan Mundur (Masuk Video Joget)](18-jalan-mundur.md) | Kalo Kamu Masuk Video Joget Orang, Jalan Mundur Aja 😭 #shorts | Ada |
 | [Numpang Makan (Kondangan)](19-numpang-makan.md) | Numpang Makan di Kondangan Orang, Malah Disuruh Pidato 😭 | Ada |
 | [Kalo Kamu Salah Nepuk Pundak Orang](20-salah-nepuk-pundak.md) | Kalo Kamu Salah Nepuk Pundak Orang 😭 #shorts | Ada |
-| [Main Terakhir](21-main-terakhir.md) | "Besok Lanjut, Ya!" Ternyata Itu yang Terakhir 🥺 | Belum ada |
-| [Nanti Sore, Ya (Hachiko)](22-hachiko.md) | Anjing Ini Nunggu Hampir 10 Tahun di Stasiun 😢 (Kisah Nyata) | Belum ada |
-| [Petak Umpet](23-petak-umpet-part-1-dan-2.md) | Bapak Bilang, Ini Cuma Main Petak Umpet 🥺 (Part 1) / Ternyata Malam Itu, Bapak Nggak Pernah Ngumpet 😭 (Part 2) | Belum ada |
+| [Main Terakhir](21-main-terakhir.md) | "Besok Lanjut, Ya!" Ternyata Itu yang Terakhir 🥺 | Ada |
+| [Nanti Sore, Ya (Hachiko)](22-hachiko.md) | Anjing Ini Nunggu Hampir 10 Tahun di Stasiun 😢 (Kisah Nyata) | Ada |
+| [Petak Umpet](23-petak-umpet-part-1-dan-2.md) | Bapak Bilang, Ini Cuma Main Petak Umpet 🥺 (Part 1) / Ternyata Malam Itu, Bapak Nggak Pernah Ngumpet 😭 (Part 2) | Ada |
 | [Salah Masuk Kelas](24-salah-masuk-kelas.md) | Kalo Kamu Salah Masuk Kelas 😭 #shorts | Ada |
 | [Salah Manggil "Kak"](25-salah-manggil-kak.md) | Kalo Kamu Salah Manggil "Kak" 😭 #shorts | Ada |
 | [Kota di Atas Daun](26-kota-di-atas-daun.md) | Kota Ini Ada di Dalam Tanaman Pemakan Serangga 😱 | Ada |

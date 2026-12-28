@@ -68,3 +68,7 @@ Kalau masih bisa, telepon dia hari ini 💙
 ## Catatan
 - Kode videonya ada di `animasi/petak/`. Dua part ada di satu proyek, dipotong di detik awal `TP2` (`urutan.py`).
 - Lagunya cover milik orang lain, jadi nggak disimpan di GitHub.
+
+## Thumbnail
+![23-petak-umpet-part-1-dan-2-PART1.png](thumbnail/23-petak-umpet-part-1-dan-2-PART1.png)
+![23-petak-umpet-part-1-dan-2-PART2.png](thumbnail/23-petak-umpet-part-1-dan-2-PART2.png)

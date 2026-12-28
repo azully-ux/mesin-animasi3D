@@ -34,3 +34,7 @@ Siapa nama temen main lu dulu yang sekarang udah jarang ketemu? Tulis di sini ğŸ
 ## Catatan
 - Kredit musik Scott Buckley di deskripsi jangan dihapus. Cocokin dulu sama teks di halaman lagunya.
 - Kode videonya ada di `animasi/terakhir/`.
+
+## Thumbnail
+![21-main-terakhir-A.png](thumbnail/21-main-terakhir-A.png)
+![21-main-terakhir-B.png](thumbnail/21-main-terakhir-B.png)
