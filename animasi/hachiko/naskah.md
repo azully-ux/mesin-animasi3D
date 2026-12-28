@@ -16,7 +16,8 @@ N1 Ini kisah nyata. Anjing ini nunggu satu orang, hampir sepuluh tahun.
 N2 Tahun seribu sembilan ratus dua puluh empat, dia dikirim naik kereta ke Tokyo. Dua puluh jam, di dalem karung beras.
 N3 Namanya Hachi. Dan sejak hari itu, mereka nggak bisa dipisahin.
 N4 Tiap pagi, dia nganter. Tiap sore, dia jemput.
-N5 Sore itu, Profesor nggak pulang. Dan nggak ada yang bisa ngejelasin ke Hachi.
+N5 Sore itu, keretanya dateng. Tapi Profesor nggak. Siangnya, beliau pergi, ke tempat yang nggak ada kereta pulangnya. Semua orang tau, Profesor udah meninggal. Cuma Hachi yang nggak tau.
+(adegan 5 jadi lebih panjang sekitar 6-8 detik, total sekitar 1:42; waktu adegan sesudahnya ikut mundur)
 N6 Karena kesetiaannya, Hachiko dibikinin patung di Stasiun Shibuya. Tempat dia selalu nunggu.
 N7 Dan tahun dua ribu lima belas, dibikin satu patung lagi. Kali ini, Profesornya udah pulang.
 P1 Nah... halo, kecil.
