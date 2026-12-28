@@ -14,7 +14,7 @@ def bag(t0,t1,kuat,rapat):
         m=ML[i%32]
         if m:nt(0,t+.01,m,44+int(34*kuat),B*1.9)
         t+=B;i+=1
-sy=WK['sunyi'];bag(sy-.4-B*int((sy-.4)/B),sy-.5,.25,0);bag(TB,TB+B*11,1.,1);bag(TB+B*11,WK['T_H1'],.75,1);t=TB+B*11;n=int((WK['T_H1']-t)/B)+1;bag(t+n*B,TOT-2.2,.45,1);nt(0,TOT-2.1,45,50,3);[nt(0,TOT-2.1,q,44,3) for q in(57,60,64,69)]
+sy=WK['sunyi'];bag(TB-B*int(TB/B),TB-.01,.25,0);bag(TB,TB+B*11,1.,1);bag(TB+B*11,WK['T_H1'],.75,1);t=TB+B*11;n=int((WK['T_H1']-t)/B)+1;bag(t+n*B,TOT-2.2,.45,1);nt(0,TOT-2.1,45,50,3);[nt(0,TOT-2.1,q,44,3) for q in(57,60,64,69)]
 def vl(n):o=[n&127];n>>=7
 E.sort(key=lambda e:e[0]);o=bytearray([0,0xC0,0,0,0xC1,48,0,0xB1,7,70]);l=0
 for t,s,p,v in E:
