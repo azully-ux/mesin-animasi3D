@@ -1,0 +1,4 @@
+_h='../../herlambang/sfx/cari/';_k='../../kebelet/sfx/cari/';_r='../../remote2/sfx/'
+REK=dict(wus=(_k+'wus_169867.mp3',.55,.75,.20),pop=(_r+'pop_319107.mp3',.80,.25,.34),lari=(_r+'cari_langkah.wav',0,None,.22),plak=(_k+'jatuh_244259.mp3',0,.35,.34),gebrak=(_h+'gebrak_364835.mp3',0,None,.40),
+ dengung=('cari/dengung_328398.mp3',0,None,.26),byur=('cari/byur_442773.mp3',0,None,.44),air=('cari/byur_173930.mp3',0,None,.24),boing=('cari/boing_540790.mp3',0,None,.26),sorak=('cari/sorak_365132.mp3',1.0,None,.20),panik=('cari/panik_675053.mp3',0,None,.15),
+ tetes=('cari/tetes_273870.mp3',0,None,.30),teguk=('cari/teguk_320139.mp3',0,None,.30),ayam=('cari/ayam_607245.mp3',0,None,.24),derit=('cari/bor_377552.mp3',0,None,.30),desis=('cari/desis_862443.mp3',0,None,.26),gempa=('cari/gempa_258341.mp3',0,None,.36),sepak=('cari/sepak_555042.mp3',0,None,.44),didih=(_h+'didih_137229.mp3',0,None,.14),tawa=(_h+'tawa_863626.mp3',0,None,.12),uang=(_h+'uang_214854.mp3',0,None,.22))
