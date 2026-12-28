@@ -1,4 +1,4 @@
-# NUMPANG MAKAN
+# Numpang Makan di Kondangan Orang, Malah Disuruh Pidato
 
 - Durasi: 1:37
 - Folder proyek: `animasi/kondangan/`

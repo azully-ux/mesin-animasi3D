@@ -114,11 +114,13 @@ def potong(o,z):   # potong ujung celana lurus
     # hanya kaki yang terpotong; lengan selalu lebih tinggi
     bm.to_mesh(o.data);bm.free()
 def kamulama():h=Human('kamu',skin=(.52,.285,.165),shirt=(.80,.40,.03),pants=(.05,.075,.13));HM.append(h);return h
+BIRU_LANGIT=(.045,.34,.86)   # baju ciri khas tokoh utama Tesseracta Lab; warna lama: BAJU_MC=kuning
+WARNA_MC=lambda:(.80,.345,.012) if os.environ.get('BAJU_MC')=='kuning' else BIRU_LANGIT
 def kamu():
     mk=int(os.environ.get('MK','2'));X=[('head/head-oval',[.25,.35,.25][mk]),('head/head-fat-decr',[.35,.5,.45][mk]),('head/head-scale-horiz-decr',[0,.10,.05][mk]),('head/head-scale-vert-decr',[.10,.10,.25][mk]),('chin/chin-height-decr',[.10,.10,.15][mk]),('chin/chin-triangle',[0,0,.25][mk]),('chin/chin-prominent-incr',.25),('nose/nose-scale-depth-incr',.55),('nose/nose-volume-decr',.45),('nose/nose-scale-horiz-decr',.30),('nose/nose-point-up',.10),('nose/nose-hump-incr',.12),('mouth/mouth-scale-horiz-decr',.15),('mouth/mouth-upperlip-volume-decr',.6),('mouth/mouth-lowerlip-volume-decr',.5),('mouth/mouth-scale-vert-decr',.55),('neck/neck-double-decr',1.),('chin/chin-jaw-drop-decr',.5),('torso/torso-scale-horiz-decr',1.0),('macrodetails/universal-male-young-averagemuscle-averageweight',-.3),('macrodetails/universal-male-young-maxmuscle-averageweight',.3)]+D2('eyes/eye-scale-incr',.9)+D2('eyes/eye-height2-incr',.25)+D2('eyes/eye-bag-decr',.6)
-    Tokoh.cv=.90;h=Tokoh('kamu',skin=(.52,.285,.165),shirt=(.8,.4,.03),pants=(.05,.075,.13),hair=None,sleeve=.4,extra=X,weight=-.35);buang(h,'baju','celana','bulu');h.cm0,h.nk0=.38,.15;h.u=0
+    Tokoh.cv=.90;h=Tokoh('kamu',skin=(.52,.285,.165),shirt=WARNA_MC(),pants=(.05,.075,.13),hair=None,sleeve=.4,extra=X,weight=-.35);buang(h,'baju','celana','bulu');h.cm0,h.nk0=.38,.15;h.u=0
     dasar(h,'young_lightskinned_male_diffuse3',(.70,.515,.39),os.environ.get('AL','eyebrow001'),(.42,.34,.29),tebal=3.);alishelai(h);rambutberdiri(h)
-    lt=h.H['lowerleg01.L'].z+.055;b='clothes/male_casualsuit06/male_casualsuit06';m=bajuuv('km_baju',b,((.80,.345,.012),.5,.70),((.030,.050,.115),.03,.35),.585)
+    lt=h.H['lowerleg01.L'].z+.055;b='clothes/male_casualsuit06/male_casualsuit06';m=bajuuv('km_baju',b,(WARNA_MC(),.5,.70),((.030,.050,.115),.03,.35),.585)
     o,dl=pakai(h,'baju',b,m,sub=1);potong(o,lt);h.shirt=o;istirahat(o,h.H['upperleg01.L'].z-.12);nk=h.H['neck01'];buangtubuh(h,dl,lambda p:(p.z>nk.z-.16 and abs(p.x)<.075 and p.y<nk.y) or p.z<lt+.05);d=o.modifiers.new('T','SOLIDIFY');d.thickness=.004;d.offset=1
     HM.append(h);return h
 def emak(nm,X,warnahj,bunga,rokc,berat,tint,kunci,tua=.4,panjang=.33):
