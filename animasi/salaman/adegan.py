@@ -134,3 +134,7 @@ if sh=='L3':
     def upd(t):B_.ganti(1);bapakulur(t,1,.55);p=dasarp(P_);kemulut(P_,p,.65);P_.pose(p);BK.location=ujungjari(P_);kam((.02,-1.62,1.52),(.36,.02,1.38),42)
 if sh=='L4':
     def upd(t):majuantre(t*.3);B_.ganti(1);bapakulur(t,1,.30);p=dasarp(P_);k=.5+.5*ez((t-.45)/.25);kemulut(P_,p,k);putarkepala(P_,p,-.25,.0);ngunyah(P_,p,t,.8*(t>.7));P_.pose(p);BK.location=ujungjari(P_);kam((-.10,-3.45,1.46),(.15,.1,1.20),37)
+if sh=='TH':   # gambar thumbnail: tangan menggantung, bapaknya makan bakwan
+    panggung(0,orang=0);P_=mc();B_=bapakg(0);BK=bw(1.9);taruh(P_,-.31,.0,.62);taruh(B_,.33,.12,-.40)
+    def upd(t):
+        p=dasarp(P_);p['spine']=(.05,0,0);raih(P_,p,'.R',(-.10,-.52,1.17),(.75,-.55,.10),(.5,.8,.1),1,.08);putarkepala(P_,p,-.42,.0);P_.pose(p);q=dasarp(B_);kemulut(B_,q,1);q['hand.R']=(V(q['hand.R'][0])+V((-.05,-.04,-.05)),*q['hand.R'][1:]);putarkepala(B_,q,.28,.0);B_.pose(q);BK.location=ujungjari(B_)+Wd(0,-.02,.02);kam((.0,-1.95,1.46),(.02,.0,1.475),48)
