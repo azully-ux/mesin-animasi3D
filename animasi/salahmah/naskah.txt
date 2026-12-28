@@ -1,0 +1,16 @@
+[deadpan] Kalo kamu keceplosan manggil kasir, "Mah",
+[deadpan] kamu ngapain?
+[matter-of-fact] Biasanya orang bakal ketawa, terus minta maaf.
+[firm] Bukan gitu.
+[calm] Kamu lanjutin.
+[serious] Pertama, salim.
+[matter-of-fact] Dia bakal bingung. [short pause] Tapi tangannya tetep maju.
+[serious] Terus, minta uang jajan.
+[matter-of-fact] Dia bakal ngasih lima ratus. [short pause] Itu emang kembalian kamu.
+[serious] Abis itu, pamit main.
+[matter-of-fact] Dia bakal nunjuk jam. [short pause] Artinya, pulang sebelum magrib.
+[calm] Bapak di belakang kamu bakal ngira, emang gitu aturannya.
+[deadpan] Dia ikut salim.
+[deadpan] Satu antrean, salim semua.
+[calm] Besoknya, dia dateng ke sekolah.
+[deadpan] Ngambil rapor kamu.
