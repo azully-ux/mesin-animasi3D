@@ -1,0 +1,2 @@
+_h='../../herlambang/sfx/cari/';_k='../../kebelet/sfx/cari/'
+REK=dict(wus=(_k+'wus_169867.mp3',.55,.45,.20),jreng=(_h+'gebrak_364835.mp3',0,None,.38),jreng2=(_h+'gebrak_364835.mp3',0,None,.40),pintu=(_h+'buka_364740.mp3',0,None,.40),krek=(_h+'kriuk_816237.mp3',0,.5,.55),plung=(_h+'blup_683102.mp3',0,None,.50),blup=(_h+'blup_156907.mp3',0,1.2,.30),seruput=(_h+'blup_273792.mp3',0,.5,.10),ketawa=(_h+'tawa_807751.mp3',0,1.35,.42))

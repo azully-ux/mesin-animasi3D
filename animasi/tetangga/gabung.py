@@ -149,7 +149,10 @@ def gb(sh,f):
     f=min(f,N.get(sh,1)-1)
     if sh=='G1':f=f%94;f=94-f if f>47 else f
     while f>0 and not os.path.exists(f'{FR}/{sh}_{f:04d}.png'):f-=1
-    p=f'{FR}/{sh}_{f:04d}.png';return load(p) if os.path.exists(p) else None
+    p=f'{FR}/{sh}_{f:04d}.png';return load(p).makeRasterImage() if os.path.exists(p) else None
+@functools.lru_cache(1)
+def vinyet():
+    s=skia.Surface(W,H);c=s.getCanvas();c.clear(0);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((540,900),1250,[0,0,0x3C000000],[0,.55,1])));return s.makeImageSnapshot().makeRasterImage()
 ceil_=lambda d:int(math.ceil(d*24))
 exec(compile(open(HERE+'tampil.py').read(),'tampil','exec'))
 def frame(n):
@@ -167,8 +170,8 @@ def frame(n):
     bl=0
     c.save();(wb>1 or bl>.5) and c.saveLayer(None,skia.Paint(ImageFilter=skia.ImageFilters.Blur(max(wb,bl,.1),max(bl,.1),skia.TileMode.kClamp)));c.translate(540+sx,960+sy);c.rotate(rot);c.scale(z,z);c.translate(-540,-960)
     if im:
-        k=max(W/im.width(),H/im.height());R_=skia.Rect.MakeXYWH(540-im.width()*k/2,960-im.height()*k/2,im.width()*k,im.height()*k);c.drawImageRect(im,R_,skia.SamplingOptions(skia.CubicResampler.CatmullRom()),skia.Paint(ColorFilter=warna(sh,t)))
-    c.restore();(wb>1 or bl>.5) and c.restore();c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((540,900),1250,[0,0,0x3C000000],[0,.55,1])))
+        k=max(W/im.width(),H/im.height());R_=skia.Rect.MakeXYWH(540-im.width()*k/2,960-im.height()*k/2,im.width()*k,im.height()*k);c.drawImageRect(im,R_,skia.SamplingOptions(skia.FilterMode.kLinear) if os.environ.get('CPT') else skia.SamplingOptions(skia.CubicResampler.CatmullRom()),skia.Paint(ColorFilter=warna(sh,t)))
+    c.restore();(wb>1 or bl>.5) and c.restore();c.drawImage(vinyet(),0,0)
     bawah(c,sh,t,u)
     for ws,T,end in CUES:
         if not(T[0]-.04<=t<end):continue

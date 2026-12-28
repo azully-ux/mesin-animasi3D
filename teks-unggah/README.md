@@ -1,7 +1,7 @@
 # Teks upload dan thumbnail semua video
 
 Backup judul, deskripsi, komen pin, dan thumbnail. Satu file satu video, tinggal copas. Semua gambar thumbnail ada di folder [`thumbnail/`](thumbnail), nomornya sama dengan nomor videonya.
-Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File videonya (mp4) TIDAK ada di GitHub.
+Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File videonya (mp4) TIDAK ada di GitHub, kecuali [Namanya Juga Anak Kecil](../animasi/anakkecil/NAMANYA%20JUGA%20ANAK%20KECIL.mp4).
 
 | Video | Judul | Thumbnail |
 |---|---|---|
@@ -35,5 +35,6 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Kalo Kamu Keceplosan Manggil Kasir "Mah"](27-salah-manggil-mah.md) | Kalo Kamu Keceplosan Manggil Kasir "Mah" 😭 #shorts | Ada |
 | [Anak Tetangga](28-anak-tetangga.md) | Tuh Liat Anak Tetangga! 😭 #shorts | Ada |
 | [Anak di Dalam Kardus](29-anak-di-dalam-kardus.md) | Anak 7 Tahun Ini Diumpetin di Dalam Penjara 📦 (Part 1) / Bapaknya Dibohongin Karena Nggak Bisa Baca 💔 (Part 2) / Anak di Dalam Kardus \| Animasi 3D Sedih Tentang Bapak | Ada |
+| [Namanya Juga Anak Kecil](30-namanya-juga-anak-kecil.md) | "Namanya Juga Anak Kecil" 😭 #shorts | Ada |
 
 Post komunitas channel (foto dan teks): [`post-channel/`](post-channel)

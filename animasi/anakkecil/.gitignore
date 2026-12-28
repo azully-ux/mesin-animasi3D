@@ -1,0 +1,13 @@
+awal/
+akhir/
+jadi/
+ruas/
+uji/
+kira/
+__pycache__/
+sfx/_*
+daftar.txt
+*.mp4
+*.log
+suara/semua.wav
+suara/dodo1.wav
