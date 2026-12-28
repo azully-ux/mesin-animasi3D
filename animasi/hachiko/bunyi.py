@@ -55,12 +55,12 @@ def audio():
         if k in BISU:dk[i:j]=.55 if k not in ting else .8
         else:m_=r(LG,s,min(TOT-.01,s+D(k)));dk[i:j]=np.minimum(dk[i:j],10**(min(0,r(V,s,s+D(k))-m_-tg_)/20) if m_>-70 else 1)
     w=np.hanning(int(.40*SR));w/=w.sum();sm=lambda q:FC(np.pad(q,len(w)//2,'edge'),w)[len(w)//2:][:len(q)]
-    mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:,None]+A_;sf.write(FR+'/mentah.wav',np.clip(mix/max(1,abs(mix).max()),-1,1),SR,subtype='FLOAT')
+    mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:,None]+A_;sf.write(FR+f'/mentah{TL}.wav',np.clip(mix/max(1,abs(mix).max()),-1,1),SR,subtype='FLOAT')
     # volume -14 LUFS, puncak < -1.5
     def ukur(p):o=subprocess.run(['ffmpeg','-hide_banner','-i',p,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr.split('Summary:')[-1];return float(re.search(r'I:\s+(-?[\d.]+)',o).group(1)),float(re.search(r'Peak:\s+(-?[\d.]+)',o).group(1))
     g=1.
     for _ in range(3):
-        y=mix*g;ab=np.abs(y).max(1);lm=.80;env=np.minimum(1,lm/np.maximum(ab,1e-9));kk=int(.006*SR);from scipy.ndimage import minimum_filter1d,uniform_filter1d;env=uniform_filter1d(minimum_filter1d(env,2*kk+1),kk);y=y*env[:,None];sf.write(FR+'/mix.wav',np.clip(y,-.82,.82),SR);L_,P_=ukur(FR+'/mix.wav')
+        y=mix*g;ab=np.abs(y).max(1);lm=.80;env=np.minimum(1,lm/np.maximum(ab,1e-9));kk=int(.006*SR);from scipy.ndimage import minimum_filter1d,uniform_filter1d;env=uniform_filter1d(minimum_filter1d(env,2*kk+1),kk);y=y*env[:,None];sf.write(FR+f'/mix{TL}.wav',np.clip(y,-.82,.82),SR);L_,P_=ukur(FR+f'/mix{TL}.wav')
         if abs(L_+14)<.3:break
         g*=10**((-14-L_)/20)
     print('LUFS',L_,'puncak',P_);print('per adegan dB',[(s[0],round(r(y,s[1],s[1]+s[2]))) for s in SH])
