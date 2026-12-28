@@ -21,7 +21,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
 - `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
-- `teks-upload/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar.
+- `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar.
 
 Isi tiap proyek:
 - `set.py` = pintu masuk render, `dunia.py` = tempat & benda, `adegan.py` = tiap shot (`if shot=='A1'` + fungsi `upd(t)`).
