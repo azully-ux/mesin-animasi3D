@@ -237,3 +237,11 @@ if sh=='H2':
         taruh(P_,-.24,-.50,.08);taruh(G_,.42,-.35,-.20);p=dasarp(P_);pinggang(p,P_,'.L');p['hand.R']=((-.24,-.36,1.30),(-1,.5,-.7),(.45,-1,.05),(1,.45,0));p['curl.R']=(.0,1.15,1.15,1.15,1.15);p['spine']=(-.05,0,0);putarkepala(P_,p,.0,-.06);P_.pose(p);eksp(P_,t,[(0,'senyum')]);up();a=(P_.o.matrix_world@P_.pm['spine01']).translation;MD.location=P_.o.matrix_world@V((0,-.165,1.20));MD.rotation_euler=(-.12,0,P_.o.rotation_euler.z)
         p=dasarp(G_);pinggang(p,G_,'.L');kibasp(G_,p,t,TK,-1,.9,1.2);G_.pose(p);eksp(G_,t,[(0,'haru'),(TK+.05,'senyum')]);goyang(WR,t,.05);kam((.02,-3.25,1.42),(.04,.0,1.45),35)
     upd=main(ps,[(G_,dict(berat=6.,angin=hembus((-2.8,-.3,2.0),[(TK-.02,.12,TK+.7,.5)],3.)))])
+# ---------- gambar thumbnail (bukan bagian video) ----------
+if sh in('TN','TM'):
+    jalanan(sd=5,lalu=[]);P_=mc();G_=gondrong();DN=daunan(34,((-1.6,2),(-.9,.8),(.9,2.1)));kn=1 if sh=='TN' else -1
+    def ps(t):
+        taruh(P_,-.27,-.16,.30);p=dasarp(P_)
+        putarkepala(P_,p,-.05,-.02);p['head']=(p['head'][0],-.10,p['head'][2]);P_.pose(p);P_.eks('kaku')
+        taruh(G_,.25,.02,-.12);p=dasarp(G_);e=G_.eyeC[0].z;o_=EL(G_);p['hand.R']=((-.075,o_.y-.075,e-.215),(-1,.3,-.7),(.45,.15,.9),(.2,.9,-.1));p['curl.R']=(.5,.1,1.3,1.35,1.4);pinggang(p,G_,'.L');putarkepala(G_,p,-.10,-.04);p['head']=(p['head'][0],.14,p['head'][2]);G_.pose(p);G_.eks('senyum');DN(t,.6,-3.5*-kn,.4);kam((.0,-1.72,1.56),(.0,.0,1.585),38)
+    upd=main(ps,[(G_,dict(berat=3.,angin=hembus((kn*6.,-1.2,4.2),[(0,.3,9,1)],5.,.25)))])
