@@ -10,9 +10,9 @@ def topeng(h,on):
     for o in h.o.children:
         if any(q in o.name for q in RBT):o.hide_render=on
 UJ=(-.80,.02,.80)
-if sh in('A1','A2','A3','B1','C2','D1','E1','E2'):
+if sh in('A1','A2','A3','B1','C2','D1','E1','E2','TH'):
     tempat([('mart',0,1)],orang=1);J_=tukangjoget();P_=mc();KR=emp();kresek(KR,.92);MV.append(KR)
-    if sh not in('A3','E2'):TP=tripod(0,-.62)
+    if sh not in('A3','E2','TH'):TP=tripod(0,-.62)
     def jogets(t,k=1.,lihat=None,vs=(.85,.95,.85)):   # lihat: (u,v) yang ditatap
         for i,(h,u) in enumerate(zip(J_,UJ)):
             taruh(h,u,vs[i],0);p=joget(h,t,.035*i,k)
@@ -107,3 +107,12 @@ if sh in('L4','L5'):
         else:r=max(0,t-.18);d=(-SB-.095-VM*r,V0);b=(SB+.095+VM*r,V0);k=0;g=ez((t-.15)/.12)
         taruh(P_,*d,RK);p=campur(tatap(dasarp(P_),-1,k),mundurkaki(P_,t,.95,.21 if sh=='L5' else .10),0 if g==0 else g);p2=tatap(dasarp(P_),-1,k);p['spine']=p2['spine'];p['neck']=p2['neck'];p['head']=p2['head'];P_.pose(p)
         taruh(B_,*b,-RK);q=campur(tatap(dasarp(B_),1,k),mundurkaki(B_,t+.4,.95,.21 if sh=='L5' else .10),0 if g==0 else g);q2=tatap(dasarp(B_),1,k);q['spine']=q2['spine'];q['neck']=q2['neck'];q['head']=q2['head'];B_.pose(q);bawakresek(B_,KR);B_.ganti(1);kam((0,-4.0,1.45),(0,.0,1.12),37 if sh=='L4' else 36)
+if sh=='TH':   # gambar thumbnail: kamu mundur di depan, tiga orang bengong di belakang, satu ngerekam
+    HPJ=hape(1.2)
+    def upd(t):
+        taruh(P_,-.06,-1.50,1.0);p=mundurkaki(P_,.55,.95,.26);putarkepala(P_,p,-.88,.0);P_.pose(p);bawakresek(P_,KR)
+        for i,(h,u,v,r) in enumerate(zip(J_,(.34,.74,1.13),(.45,.10,.45),(-.42,-.50,-.62))):
+            taruh(h,u,v,r);p=dasarp(h);p['spine']=(.10,0,0);putarkepala(h,p,-.12,.02);miring(p,(.14,-.10,-.12)[i])
+            if i==1:p['hand.R']=((-.16,-.40,1.16),(-1,.4,-.5),(.15,-.35,.9),(.2,1,.2));p['curl.R']=.45
+            h.pose(p)
+        up();pghp(J_[1],HPJ);kam((.16,-3.32,1.46),(.24,.0,1.40),40)
