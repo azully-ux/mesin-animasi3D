@@ -51,7 +51,7 @@ def kantong(h,c=(0,-.165,1.12)):   # gumpalan mantel berisi anak anjing
             if i:fs+=[((i-1)*10+a,(i-1)*10+(a+1)%10,i*10+(a+1)%10,i*10+a) for a in range(10)]
         pasang(h,'ktk%d'%g,(v,fs),bpy.data.materials['mantelk'],'spine01')
 def peluklengan(h,z=1.0):   # dua tangan menopang kantong
-    return {'hand.L':tgn((.035,-.300,z),(.9,.2,-.5),(-.95,-.25,.12),(0,1,.15)),'hand.R':tgn((-.055,-.305,z+.09),(-.9,.2,-.5),(.95,-.25,.10),(0,1,.1)),'curl.L':(.3,.35,.38,.42,.46),'curl.R':(.3,.35,.38,.42,.46)}
+    return {'hand.L':tgn((.035,-.332,z),(.9,.2,-.5),(-.95,-.25,.12),(0,1,.15)),'hand.R':tgn((-.055,-.337,z+.09),(-.9,.2,-.5),(.95,-.25,.10),(0,1,.1)),'curl.L':(.3,.35,.38,.42,.46),'curl.R':(.3,.35,.38,.42,.46)}
 def anjdalam(h,d,t,naik=1.,**k):   # anak anjing di dalam mantel: kepala keluar dari kerah
     T=h.o.matrix_world@h.pm['spine01']@h.rest['spine01'].inverted();p={**duduk_a(d),'rz':h.o.rotation_euler.z};p.update(k);d.pose({**p,'pos':(0,0,0)});a=d.K.translation;q=T@V((0,-.200,1.165+.10*naik+.002*sn(t*3)));p['pos']=tuple(q-a);d.pose(p)
 # ---- perangkat dunia
