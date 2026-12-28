@@ -73,7 +73,7 @@ def bawah(c,sh,t,u):   # di bawah teks
     q=t-MUN2
     if 0<=q<.16:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(150*(1-ease(q/.16))))))
     def tanya(v,x,y,sz=250):
-        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,0xFFFFCE2E,.5,18);c.restore()
+        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,AKSEN,.5,18);c.restore()
     if sh=='D1':tanya(u-.40,860,560,210);tanya(u-.66,215,600,170)
     for x,y,s in KLP.get(sh,()):bling(c,x,y,u-s)
     for a in AGN:garisangin(c,t,*a)
