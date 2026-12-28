@@ -1,4 +1,6 @@
-# Anak Tetangga: bahan unggah
+# Anak Tetangga
+
+Tanggal dibuat: 28 Desember 2026. Proyek: `animasi/tetangga/`. Thumbnail: `animasi/tetangga/thumbnail_TETANGGA.png`
 
 ## Judul
 Tuh Liat Anak Tetangga! 😭 #shorts
