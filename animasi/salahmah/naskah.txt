@@ -12,5 +12,5 @@
 [calm] Bapak di belakang kamu bakal ngira, emang gitu aturannya.
 [deadpan] Dia ikut minta uang jajan.
 [deadpan] Dikasih juga.
-[calm] Besoknya, dia dateng ke sekolah.
+[calm] Besoknya, kasirnya dateng ke sekolah.
 [deadpan] Ngambil rapor kamu.
