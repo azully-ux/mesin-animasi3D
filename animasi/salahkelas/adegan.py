@@ -88,7 +88,7 @@ if sh=='F2':
         q=((-.24,-.26,1.30),(-1,.4,-.7),(.05,-.15,1),(.15,-1,0));p['hand.R']=lp(q,p['hand.R'],w);p['curl.R']=lp(.05,.75,w);p['head']=(p['head'][0]-.5*b,.10*(1-w),p['head'][2]);G_.pose(p);eksp(G_,t,[(0,'mikir'),(.10,'maksa')]);mapnya(MA);pulpen(PL);PL.location=PL.location if w>.4 else V((0,0,-5));kam((.50,-1.05,1.56),(.52,-3.2,1.50),36)
 if sh=='F3':
     def upd(t):
-        TS.location=W(0,30,0);p=bugu(t,pi-.45,1.,.16,1.);p['head']=(p['head'][0],.10*sn(t*5.5),p['head'][2]);G_.pose(p);G_.eks('girang');mapnya(MA);pulpen(PL);k=ez((t-.75)/.25);p=dud(P_,KR);putarkepala(P_,p,2.0*k if 0 else 1.0*k,.03);P_.pose(p);P_.eks('senyum');p=dud(MR['tmn'],TM);MR['tmn'].pose(p);kam((1.30,-1.55,1.50),(.58,-3.2,1.44),40)
+        TS.location=W(0,30,0);p=bugu(t,pi-.45,1.,.16,1.);p['head']=(p['head'][0],.10*sn(t*5.5),p['head'][2]);G_.pose(p);eksp(G_,t,[(0,'maksa'),(.55,'lirik'),(1.05,'maksa')]);mapnya(MA);pulpen(PL);k=ez((t-.75)/.25);p=dud(P_,KR);putarkepala(P_,p,2.0*k if 0 else 1.0*k,.03);P_.pose(p);P_.eks('senyum');p=dud(MR['tmn'],TM);MR['tmn'].pose(p);kam((1.30,-1.55,1.50),(.58,-3.2,1.44),40)
 KTU=(-1.17,-.44)
 def buku_kas():return mapabsen((.80,.10,.12),'KAS')
 if sh in('G1','G3'):
