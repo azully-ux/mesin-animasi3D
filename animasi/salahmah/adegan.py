@@ -96,6 +96,9 @@ if sh in KELAS:
     def dgk(t=0,rz=0,rx=0,h=None,pos=None,r=.92,**k):h=h or P_;x,y=pos or KM_;taruh(h,x,y,r);p=dudukk(h,**k);p.update({} if h is not P_ else {'hand.L':((.10,-.27,.655),(1,.55,.1),(-.12,-1,-.12),(0,.1,-1)),'hand.R':((-.10,-.27,.655),(-1,.55,.1),(.12,-1,-.12),(0,.1,-1))});putarkepala(h,p,rz,rx);return p
     def lepas(h):taruh(h,0,30,0);h.pose(dasarp(h))
     PTU.rotation_euler=(0,0,1.75)
+    if sh=='Z1':light('AREA',(-.7,.5,1.9),(-1.13,2.2,1.35),20,.9,(1,.95,.88))
+    if sh=='Z2':light('AREA',(-.3,2.1,2.3),(-.55,.2,1.2),32,1.0,(1,.95,.88))
+    if sh=='H1':light('AREA',(-.1,.3,2.2),(-1.0,1.8,1.3),18,.9,(1,.95,.88))
 def larian(h,w,laju,tg):   # tg: dict tangan tambahan
     lari2(h,w,laju,**tg)
 def garisedar(a,A=1.36,B=1.12,c=(.0,.04)):x,y=c[0]+A*cs(a),c[1]+B*sn(a);dx,dy=-A*sn(a),B*cs(a);return x,y,math.atan2(dx,-dy)

@@ -19,7 +19,7 @@ def _mat(s,r,g,b,k,o):
     for i,q in enumerate((r,g,b)):M+=[q*k*((1-s)*l[j]+(s if i==j else 0)) for j in(0,1,2)]+[0,o+(1-k)*.5*q]
     return M+[0,0,0,1,0]
 def warna(sh,t):
-    a=(1.14,1.02,1.0,.98,1.06,.0)
+    a=(1.12,1.01,1.0,.99,1.03,.0)
     if sh=='C1':a=(.55,.98,1.0,1.05,1.05,.01)
     return skia.ColorFilters.Matrix(_mat(*a))
 def bintang(c,x,y,r,rot,al=1.):
