@@ -356,3 +356,13 @@ elif shot in('S5','S6'):
             cam((-.2,-14.5,1.4),(0,-9,1.1),30,None)
 elif shot=='BANGUN':
     N1['full']=1;simpanan('kota',kotaA) if 'A' in os.environ['BG'] else simpanan('kota2',kotaB);sys.stdout.flush();os._exit(0)
+elif shot=='TH':   # gambar thumbnail: kepergok di pelaminan sambil meluk tumpukan piring
+    SZ=.291;tenda(1,1);PC=pengantinp();PW=pengantinw();K=kamub();EK=K.eyeC[0].z;EP=PC.eyeC[0].z;EW=PW.eyeC[0].z;kr=keringat(K);TP,TL=tumpuk(13,1)
+    def upd(t):
+        K.o.location=(.0,3.0,SZ);PC.o.location=(-.47,3.72,SZ);PC.o.rotation_euler=(0,0,.55);PW.o.location=(.49,3.76,SZ);PW.o.rotation_euler=(0,0,-.40);z=.93
+        dr(K,.3,.2,kdp=0,spine=(-.03,0,0),head=(-.04,.0,.10),look=(.30,0),jaw=.34,lid=-.75,naik=1.7,cemas=1.5,senyum=1.3,**{'hand.L':((.12,-.36,z),(1,.3,-.6),(-.5,-1,.0),(-.1,0,1)),'hand.R':((-.12,-.36,z),(-1,.3,-.6),(.5,-1,.0),(.1,0,1)),'curl.L':.25,'curl.R':.25});kr(.8,1.)
+        TP.location=K.o.location+V((0,-.40,z+.03));TP.rotation_euler=(0,.05,0)
+        for i,o in enumerate(TL):o.location=(.010*sn(i*1.3),.006*cs(i*1.7),.021*i)
+        dr(PC,1.2,.2,kdp=0,spine=(.05,0,.05),neck=(.05,0,.05),head=(.04,-.06,.12),naik=-.2,cemas=-1.7,lid=.02,senyum=-1.1,jaw=.55,**{'hand.L':((.02,-.36,EP-.10),(1,.2,-.6),(.80,-.60,.10),(-.5,-.3,-.8)),'curl.L':(.8,.0,.95,.95,.95)})
+        dr(PW,2.6,.2,kdp=0,head=(-.02,.05,-.15),naik=1.9,cemas=1.2,lid=-.9,jaw=.85,senyum=-.6,**{'hand.L':((.105,-.10,EW-.10),(1,.2,-.6),(-.15,-.1,1),(-1,.1,0)),'hand.R':((-.105,-.10,EW-.10),(-1,.2,-.6),(.15,-.1,1),(1,.1,0)),'curl.L':.15,'curl.R':.15})
+        km_((.0,1.72,SZ+EK-.02),(.0,3.,SZ+EK-.10),30,11,.0,.4)
