@@ -239,10 +239,10 @@ elif shot=='S42':   # atap terbang
         for i,(q,x) in enumerate(zip(H,(-.95,.9))):taruh_(q,x,-9.6-.5*t,.2-.4*i,.08);aksi(q,'takut',t,i,jaw=.9)
         cam(goncang((0,-13.6,.95),t,.05),(0,-4,3.9),23,None)
 elif shot=='S43':   # jemuran terbang
-    K=panggung(orang=0);J=jemuran((-1.5,.3,2.35),(1.9,.6,2.35),5,2);h=ibuk(1);BJ=[(e,e.location.copy(),i) for i,(e,_) in enumerate(J.L)];sr=ob('srg',[V((.15*x,0,.0-.105*z)) for z in range(4) for x in(-1,0,1)],[(z*3+x,z*3+x+1,z*3+x+4,z*3+x+3) for z in range(3) for x in(0,1)],mat('srm',(.95,.2,.2),.9));lm((1.2,-2.8,2.6),(0,0,1.4),32,1.2)
+    K=panggung(orang=0);J=jemuran((-1.5,.3,2.35),(1.9,.6,2.35),5,2);h=ibuk(1);BJ=[(e,e.location.copy(),i) for i,(e,_) in enumerate(J.L)];SX,SZ=24,20;ISI=lambda x,z:(abs(x)<=.62 and z>=.0) or (abs(x)>.62 and z<=.42-.25*(abs(x)-.62));sr=ob('srg',[V((0,0,0)) for _ in range((SX+1)*(SZ+1))],[(b*(SX+1)+a,b*(SX+1)+a+1,(b+1)*(SX+1)+a+1,(b+1)*(SX+1)+a) for b in range(SZ) for a in range(SX) if ISI((a+.5)/SX*2-1,(b+.5)/SZ) and not(abs((a+.5)/SX*2-1)<.22 and (b+.5)/SZ<.10)],mat('srm',(.98,.62,.06),.9));[setattr(p,'material_index',p.index//11%2) for p in sr.data.polygons];sr.data.materials.append(mat('srm2',(1,.93,.80),.9));[setattr(p,'material_index',int(sr.data.vertices[p.vertices[0]].index//(SX+1)//3%2)) for p in sr.data.polygons];sr.modifiers.new('t','SOLIDIFY').thickness=.006;lm((1.2,-2.8,2.6),(0,0,1.4),32,1.2)
     def upd(t):
         for e,p,i in BJ:v=max(0,t-.04-.04*i);e.location=p+V(((1.6+.3*i)*v+3*v*v,2.6*v,2.6*v+.6*sn(v*9+i)));e.rotation_euler=(1.3*v*4,3*v,p.x+4*v)
-        taruh_(h,-.1,-.35,.1,.08);g=ez((t-.12)/.14);up();aksi(h,'takut',t,jaw=.75,**tg(h,((.42,-.25,1.68),(.3,-.2,1),(0,-1,0)),((-.42,-.25,1.68),(-.3,-.2,1),(0,-1,0)),.1,.1));p=mata_(h);sr.location=V((-.9+.8*g,p.y-.19,p.z+.13));sr.rotation_euler=(.12*sn(t*30)-.1,0,.05*sn(t*22));cam(goncang((.25,-2.3,1.40),t,.02),(0,0,1.48),29,None)
+        taruh_(h,-.1,-.35,.1,.08);g=ez((t-.12)/.14);up();aksi(h,'takut',t,jaw=.75,**tg(h,((.42,-.25,1.68),(.3,-.2,1),(0,-1,0)),((-.42,-.25,1.68),(-.3,-.2,1),(0,-1,0)),.1,.1));p=mata_(h);sr.data.vertices.foreach_set('co',[c for b in range(SZ+1) for a in range(SX+1) for q,w in(((a/SX*2-1),b/SZ),) for c in(.25*q,.20*q*q*g-.02*g*sn(pi*w)+.025*sn(q*7+t*26)*(.3+abs(q))+.03*w*sn(t*31+q*3)*(w>.5),-.36*w+.03*sn(t*24+q*5)*abs(q)*g)]);sr.data.update();sr.location=V((-.95+.93*g,p.y-.17-.12*(1-g),p.z+.16));sr.rotation_euler=(0,-.9*(1-g)+.10*sn(t*13),.06*sn(t*17));cam(goncang((.25,-2.3,1.40),t,.02),(0,0,1.48),29,None)
 elif shot in('S44','S45'):   # kaki lalat turun, nyenggol bulu kedua
     K=panggung(orang=0,pagar_=0);bx,by=BLX[1];o_,g=K['B'][1];ht=mat('llk',(.045,.045,.055),.42,coat=.3);kr=mat('llwk',(.10,.56,.40),.3,metal=.3,coat=.8);a=Rakit();a.putar((0,0,0),[(1.0,0),(1.25,2),(1.0,9),(1.5,20),(1.9,22)],ht,20);[a.tabung((1.2*cs(i*2.4),1.2*sn(i*2.4),1.5+1.1*i),.07,1.6,ht,.01,6,(sn(i*2.4)*-.9,cs(i*2.4)*.9,0)) for i in range(16)];a.bola((0,-.6,.5),(2.0,2.8,1.0),mat('llant',(.95,.55,.10),.4),22,14);[a.putar((x*1.1,-2.8,.3),[(.35,0),(.05,1.5)],ht,10,(1.7,0,0)) for x in(-1,1)];a.tabung((0,14,34),2.2,34,kr,2.6,18,(-.85,0,0));KK=a.jadi('kakib');G=Lalat(1.);G.e.location=(-6,12,34);h=kamu();lm((bx-4,by-7,3),(bx-2,by-3,1),70,1.6);DB=[ob('dbu',*ell((0,0,0),(.6,.6,.45),12,8),mat('awan2',(1,.9,.75),1,emit=.25)) for _ in range(12)]
     def upd(t):
@@ -310,7 +310,7 @@ elif shot in('S55','S56','S57','S58','S59'):   # sayap turun, semua naik
     pt=lambda u,v=.5:G.sy[1][0].matrix_world@V((78*u,-8+16*v,1.1))
     if shot=='S55':
         W=warga_mini(46,lambda i,r:(52+r.uniform(-1,16),-26+r.uniform(-9,16),.6),4,1.7)
-        def upd(t):k=ez((t-.15)/1.1);G.pose(t,naik=-7,kepala=(.10*k,.12*k,.45*k),mata=dict(look=(.45,-.35),pupil=.66,kelopak=.12,bawah=.28*k));G.sayap((.3,lp(.75,AW,k)+.02*sn(t*18)*(1-k)),(.5,.12));W(t);cam((88-8*t,-104,18),(33,0,17),21,None)
+        def upd(t):k=ez((t-.15)/1.1);G.pose(t,naik=-7,kepala=(.10*k,.12*k,.45*k),mata=dict(look=(.45,-.35),pupil=.66,kelopak=.12,bawah=.28*k));G.sayap((.3,lp(.75,AW,k)+.02*sn(t*18)*(1-k)),(.5,.12));W(t);cam((62-6*t,-112,20),(24,0,16),21,None)
     elif shot=='S56':
         G.sayap((.25,AW),(.5,.12));h=kamu();p=G.e.location+V((0,0,-7))+G.atas(0,-9)[0];b=bocil('b2',(.95,.30,.55),(.2,.2,.45),1);W=warga_mini(60,lambda i,r:(0,0,0),4,1.25);up();lm(p+V((2.5,-5,3)),p+V((0,0,1.2)),120,1.6,(1,.80,.60));JL=[q[1] for q in W.L];r=random.Random(3);LN=[(r.uniform(-4.5,4.5),r.random()) for _ in W.L]
         def upd(t):
@@ -346,7 +346,7 @@ elif shot in('S55','S56','S57','S58','S59'):   # sayap turun, semua naik
                 else:cam(bs+V((-1.15,-1.75+.15*(t-1),1.40)),bs+V((.02,0,1.40)),29,None)
 elif shot in('S60','S61','S62','S63'):   # warga nyerang daunnya
     N1['full']=1;langit((.30,.10,.09),(.40,.16,.14),(.30,.10,.10),1.4,sun=0);dinding();lm((3,-7,5),(0,0,1.2),620,2.5,(1,.92,.82));lm((-5,-4,4),(0,1,2),260,2,(1,.66,.50))
-    box('blk',(0,-22,5),(60,.2,40),mat('dlg',(.55,.05,.06),.9),0);KH=[kamu,lambda:warga(1),hansip,lambda:ibuk(0),lambda:warga(2),lambda:warga(4),lambda:bocil('b2',(.95,.30,.55),(.2,.2,.45),1)]
+    box('blk',(0,-22,5),(240,.2,160),mat('dlg',(.55,.05,.06),.9),0);KH=[kamu,lambda:warga(1),hansip,lambda:ibuk(0),lambda:warga(2),lambda:warga(4),lambda:bocil('b2',(.95,.30,.55),(.2,.2,.45),1)]
     if shot=='S60':
         H=[q() for q in KH];BB=[bambu(2.6)[0] for _ in range(3)];SP_=[]
         def upd(t):
