@@ -1,0 +1,7 @@
+_c='cari/';_p=dict(potong=1,ekor=.25)
+REK=dict(kereta1=(_c+'kereta_420655.mp3',0,6,.20,dict(potong=1,ekor=.3,masuk=.4,hi=7000)),peluit=(_c+'peluit_71778.mp3',.4,2.6,.075,dict(gema=1,hi=4500,masuk=.15)),keretadalam=(_c+'keretadalam_474618.mp3',1,6,.17,dict(potong=1,ekor=.1,masuk=.1,hi=900)),
+ rintih=(_c+'rintih_110816.mp3',.4,1.2,.16,dict(hi=8000,masuk=.05)),rintih2=(_c+'rintih_110816.mp3',2.6,.9,.12,dict(hi=8000,masuk=.05)),rintih3=(_c+'rintih_110816.mp3',.4,.9,.09,dict(hi=6500,masuk=.05)),
+ kain=(_c+'kainjaket_556711.mp3',1.2,1.8,.14,dict(masuk=.05,hi=9000)),larian=(_c+'larianjing_208654.mp3',0,3.6,.16,dict(potong=1,masuk=.03)),langkahanjing=(_c+'larianjing_208654.mp3',1.,1.3,.12,dict(masuk=.05)),langkahkayu=(_c+'langkah_456038.mp3',1,2.4,.10,dict(potong=1,hi=6000)),
+ napas=(_c+'napas_511319.mp3',.2,1.7,.05,dict(masuk=.2,hi=6000,potong=1)),payung=(_c+'payung_235494.mp3',.2,1.6,.10),langkahorang=(_c+'langkah_459964.mp3',0,6,.13,dict(potong=1,ekor=.3,masuk=.1,hi=7000)),kereta2=(_c+'kereta_656616.mp3',2,5.4,.16,dict(potong=1,ekor=.6,masuk=.5,hi=5000)),
+ gonggong=(_c+'gonggong_277058.mp3',0,.25,.17,dict(hi=7000)),jam=(_c+'jam_450509.mp3',0,2.7,.13,dict(potong=1)),pintu=(_c+'pintu_876475.mp3',0,2.2,.13,dict(masuk=.1,hi=6000)),kereta3=(_c+'kereta_656616.mp3',44,8,.13,dict(potong=1,ekor=.8,masuk=.9,hi=4000)),
+ kereta4=(_c+'kereta_420655.mp3',1,4,.09,dict(gema=1,potong=1,ekor=.8,masuk=.8,hi=3000)),pintu2=(_c+'pintu_522127.mp3',.2,2.4,.09,dict(gema=1,hi=4500,masuk=.1)),langkah1=(_c+'langkah_543385.mp3',0,1.5,.14,dict(hi=8000)))
