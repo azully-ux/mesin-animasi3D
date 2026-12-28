@@ -20,6 +20,11 @@ if sh=='FT':
     dirumah();N1['full']=1;box('lt',(0,0,-.05),(8,8,.1),mat('ftl',(.42,.62,.30),.9),0);box('bg',(0,1.6,1.5),(8,.1,5),mat('ftb',(.45,.75,.95),.9),0);dunia((.9,.9,.95),.7);light('SUN',(-3,-5,5),(0,0,0),3.4,col=(1,.95,.85)).data.angle=.1;C_=cewek();bl=sph('bln',(.26,.16,1.10),.13,mat('blnm',(.95,.12,.10),.15,coat=1),(1,1,1.2));cyl('tlb',(.27,.0,.86),.003,.40,mat('pt',(1,1,1),.6),bev=0,N=6)
     def upd(t):
         taruh(C_,0,0,0);p=dasarp(C_);z=C_.H['upperleg01.L'].z;p['hand.R']=((-.22,-.17,z+.36),(-1,.4,-.6),(.1,-.2,1),(.2,-1,0));p['curl.R']=(.9,.0,.0,1.2,1.2);p['hand.L']=((.24,-.10,z+.16),(1,.4,-.6),(.0,-.4,.8),(-1,0,0));p['curl.L']=1.;putarkepala(C_,p,.0,-.02);p['head']=(p['head'][0],.10,0);C_.pose(p);C_.eks('girang');e=mata_(C_);cam((0,-1.55,e.z-.02),(0,0,e.z-.085),50)
+# ---------- THUMBNAIL ----------
+if sh=='TH':
+    jalanan();P_=mc();A_=asing()
+    def upd(t):
+        taruh(P_,-.27,0,.75);taruh(A_,.20,.10,RA);q=dasarp(A_);q['spine']=(.05,0,-.60);putarkepala(A_,q,-1.62,.02);A_.pose(q);p=dasarp(P_);tepukpundak(P_,p,A_,t,-9);putarkepala(P_,p,-.45,.02);P_.pose(p);P_.eks('kaku');A_.eks('melotot');kam((-.14,-1.95,1.56),(-.01,.0,1.56),46)
 # ---------- A B C: salah tepuk ----------
 if sh in('A1','A2','A3','B1','C2'):
     jalanan(lalu=[('angkot',(.05,.32,.62),-1.75,-3.,4.5),('mobil',(.75,.76,.78),1.55,17.,-3.)] if sh!='B1' else [('mobil',(.62,.05,.05),-1.75,-2.,4.)]);P_=mc();A_=asing()
