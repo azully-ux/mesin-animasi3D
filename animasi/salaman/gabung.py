@@ -102,7 +102,7 @@ def audio():
         w=np.hanning(int(.16*SR));w/=w.sum();return FC(np.pad(g,len(w)//2,'edge'),w)[len(w)//2:][:n][:,None]
     LUAR={s[0]:1 for s in SH }
     A_=rek('birds',14,250,7000)*lajur({k:(.006 if k[0]!='L' else .004) for k in LUAR})+rek('wind',8,60,900)*lajur({k:.004 for k in LUAR})
-    A_+=rek('coffee-shop',20,200,5000)*lajur({k:v for k,v in dict(F1=.004,F2=.006,G1=.016,G2=.016,H1=.014,H2=.014,I1=.010,I2=.008,J1=.012,J2=.012,K1=.010,K2=.006).items()})+rek('city',10,80,4000)*lajur({k:.006 if k[0]!='L' else .003 for k in LUAR})
+    A_+=rek('coffee-shop',1,200,5000)*lajur({k:v for k,v in dict(F1=.004,F2=.006,G1=.016,G2=.016,H1=.014,H2=.014,I1=.010,I2=.008,J1=.012,J2=.012,K1=.010,K2=.006).items()})+rek('city',1,80,4000)*lajur({k:.006 if k[0]!='L' else .005 for k in LUAR})
     A_*=np.interp(tm,[0,.05,TOT-.12,TOT-.02],[0,1,1,0])[:,None]
     q=tt(.30);ir=R.normal(size=(len(q),2))*np.exp(-18*q)[:,None];ir/=np.sqrt((ir**2).sum(0));k_=len(q)-(len(q)-1)//2
     gema=lambda x:np.concatenate([np.stack([FC(np.concatenate([np.zeros(len(q)),x[:,c]]),ir[:,c]) for c in(0,1)],1)[k_:],np.zeros((k_,2))])[:len(x)]
@@ -114,7 +114,7 @@ def audio():
         else:
             m_=r(LG,s,min(TOT,s+D(k)));dk[i:j]=np.minimum(dk[i:j],10**(min(0,r(V,s,s+D(k))-m_-13)/20) if m_>-70 else 1)
     w=np.hanning(int(.18*SR));w/=w.sum();sm=lambda q:FC(np.pad(q,len(w)//2,'edge'),w)[len(w)//2:][:len(X)]
-    mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:n,None]+A_;m=np.tanh(mix*1.1);m*=.80/abs(m).max();sf.write(FR+'/mix.wav',m,SR)
+    mix=V[:n]+(Z*sm(sx)[:,None])[:n]+LG*sm(dk)[:n,None]+A_;m=np.tanh(mix*1.1);m*=.75/abs(m).max();sf.write(FR+'/mix.wav',m,SR)
     print('per adegan dB',[(s[0],round(r(m,s[1],s[1]+s[2]))) for s in SH])
 # ---------- gambar ----------
 load=skia.Image.open;TF=skia.Typeface.MakeFromFile('/home/user/animasi/parkir/font/Jakarta800.ttf')
