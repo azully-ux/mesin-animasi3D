@@ -27,6 +27,9 @@ Isi tiap proyek:
 - `urutan.py` = urutan adegan, ngikutin durasi suara asli. `tampil.py` = lapisan teks/kartu. `gabung.py` = gabung gambar + suara. `rek.py` = daftar efek suara.
 - `suara_pakai.json` = potongan suara (`kunci: [file, awal, akhir]`), `kata.json` = waktu tiap kata.
 
+## Teks upload
+`teks_upload/` = backup judul, deskripsi, dan komen pin. Satu file per video, dinamain sesuai judulnya. Tiap video baru jadi, tambahin filenya di situ.
+
 ## Urutan kerja
 1. **Cerita dulu.** Kirim cerita lengkap, tunggu gua setuju. Bocil harus langsung ngerti.
 2. **Naskah ElevenLabs** per tokoh: pakai tag ekspresi (narator juga), tanpa baris kosong antar kalimat.
