@@ -15,3 +15,7 @@ animasi/alat/*.png
 # kondangan: mesh hasil panggang (bisa dibikin ulang: panggang.py; set.py BANGUN) dan gambar tes
 animasi/kondangan/*.blend
 animasi/alat/kd.*/
+
+# herlambang2: mesh murid (bikin ulang: set.py PG_*) dan hasil render
+animasi/herlambang2/*.blend
+animasi/herlambang2/akhir/

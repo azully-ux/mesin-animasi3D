@@ -76,9 +76,19 @@ Aturan: yang megang remote nggak ikut berhenti.
 Part 3 = TAMAT, udah jadi (2 menit 1 detik). Penonton milih A: Mamah ditarik keluar, Oyen nginjek tombol kompor, Mamah pause pas api di depan tangan temen, 10 detik terakhir beresin gas, jam 19.00 selamat, dua remote terbang jadi cahaya, besoknya lelucon remote TV. Serial ini SELESAI, jangan bikin lanjutan kecuali user minta.
 Di `remote3/`: adegan malam otomatis kaos kuning, adegan pagi (F*, G*) kaos biru langit (diatur di `set.py`). `dunia.py` diambil dari `remote2`, tambahannya di `dunia3.py` (Oyen berdiri, api volumetrik, remote TV). `perban/` = potongan gambar Part 1 buat kilas balik. Nama penonton di `tampil.py` (`KOM`): cuma @username publik, tanpa foto, hapus kalau orangnya minta.
 
-## Herlambang (6 part, Part 1 jadi)
-Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
-P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di kantong. P3: Rendi jadi murid, ada surat ancaman. P4: permen merah bikin orang nurut, pembuatnya Kepala Sekolah. P6: Herlambang ketangkep, Rendi ngambil topinya.
+## Herlambang (4 part, Part 1 jadi, Part 2-4 di `herlambang2/`)
+
+FORMAT serial (kata user): satu proyek, satu video, isinya semua part. Tambahin juga video per part, dipotong di momen gantung + layar gelap, dan kirim file per part. Tengah video lengkap nggak ada tulisan "bersambung".
+
+Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam. User minta gampang dipahami dan akhirannya bikin Herlambang keren. Nggak ada permen merah, nggak ada kilas balik (rencana 6 part yang lama batal).
+
+- P1 "Permen Jujur": habis di permen depan mulut, gelap, KRIUK. `herlambang/` (jangan diubah). Jangan spoiler botak/topi di judul atau thumbnail Part 1.
+- P2 "Yang Makan": yang makan istrinya, Sekar. Dia keceplosan di depan Heri (adik ipar, polisi). Gantung: Heri ngeluarin topi hitam dari jaket, "Ketemu kamu."
+- P3 "Topi Siapa?": dibuka teaser bisu 14 detik, lalu Heri nyobain topi ke semua guru. Rendi ngaku itu topinya, jadi murid Herlambang. Kepala Sekolah ngintip dan nelepon polisi. Gantung: "Maaf, Mas." "Pas." KLIK borgol.
+- P4 "Yang Lengkap" (tamat): upacara. Kepala Sekolah diam-diam udah makan permennya, jadi ngaku semua di depan mikrofon. "Sebut nama saya." "Herlambang..." "Yang lengkap." Satu sekolah: "HERLAMBANG, S.PD.!" Borgol pindah. Penghapus dilempar, dia tangkap tanpa nengok. "Ngajar."
+- Teaser P3 (`herlambang2/teaser.py`): hitam putih, cuma permen yang biru, tanpa narator, musik, subtitle. Isinya lapangan, mikrofon, HP retak, permen, borgol, penghapus, topi, lalu "SEHARI SEBELUMNYA". Semua benda itu wajib muncul lagi di P4. Di video lengkap tetap di awal P3, bukan paling depan.
+- Murid satu sekolah: `set.py PG_mr0..3` dan `PG_sw0..1` dipanggang jadi `murid_*.blend` (nggak masuk repo, bikin ulang ±2 menit), lalu `barisan()` nyusun ±150 murid. Pose: diri, tengok, tengokR, kaget, teriak0, teriak1.
+- Suara: Narator Bagas, Rendi Ikhsan, Kepala Sekolah Bian, Heri Faishol, ibu-ibu Ningsih, murid Fikry, Sekar suara baru. Jangan kasih baju biru langit ke tokoh lain.
 
 ## Pelajaran penting
 - Kalau suara satu kalimat diganti, jangan render ulang: cocokin tempo gambar yang ada ke suara baru (contoh `alat/tempo.py`).
