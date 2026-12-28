@@ -24,8 +24,8 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Salah Naik Ojol](16-salah-naik-ojol.md) | Kalo Kamu Salah Naik Ojol 😭 #shorts | Ada |
 | [Salaman Dikacangin](17-salaman-dikacangin.md) | Dikira Ngajak Salaman, Ternyata... 😭 #shorts | Ada |
 | [Jalan Mundur (Masuk Video Joget)](18-jalan-mundur.md) | Kalo Kamu Masuk Video Joget Orang, Jalan Mundur Aja 😭 #shorts | Ada |
-| [Kalo Kamu Salah Nepuk Pundak Orang](19-salah-nepuk-pundak.md) | Kalo Kamu Salah Nepuk Pundak Orang 😭 #shorts | Ada |
-| [Numpang Makan di Kondangan Orang, Malah Disuruh Pidato](20-numpang-makan-kondangan.md) | Numpang Makan di Kondangan Orang, Malah Disuruh Pidato 😭 | Ada |
+| [Numpang Makan (Kondangan)](19-numpang-makan.md) | Numpang Makan di Kondangan Orang, Malah Disuruh Pidato 😭 | Ada |
+| [Kalo Kamu Salah Nepuk Pundak Orang](20-salah-nepuk-pundak.md) | Kalo Kamu Salah Nepuk Pundak Orang 😭 #shorts | Ada |
 | [Main Terakhir](21-main-terakhir.md) | "Besok Lanjut, Ya!" Ternyata Itu yang Terakhir 🥺 | Belum ada |
 | [Nanti Sore, Ya (Hachiko)](22-hachiko.md) | Anjing Ini Nunggu Hampir 10 Tahun di Stasiun 😢 (Kisah Nyata) | Belum ada |
 | [Petak Umpet](23-petak-umpet-part-1-dan-2.md) | Bapak Bilang, Ini Cuma Main Petak Umpet 🥺 (Part 1) / Ternyata Malam Itu, Bapak Nggak Pernah Ngumpet 😭 (Part 2) | Belum ada |

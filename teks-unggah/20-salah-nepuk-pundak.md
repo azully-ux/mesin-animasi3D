@@ -25,4 +25,4 @@ Cadangan:
 - Tag temen kamu yang masih nunggu 🐦
 
 ## Thumbnail
-![19-salah-nepuk-pundak.png](thumbnail/19-salah-nepuk-pundak.png)
+![20-salah-nepuk-pundak.png](thumbnail/20-salah-nepuk-pundak.png)
