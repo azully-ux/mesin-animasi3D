@@ -47,7 +47,7 @@ def gambarbalon(c,t,b):
         ek=skia.Path();ek.moveTo(ar*rx*.18,ry*.6);ek.quadTo(ar*rx*.50,ry*1.35,ar*rx*.98,ry*1.72);ek.quadTo(ar*rx*.78,ry*1.10,ar*rx*.62,ry*.5);ek.close();o_=skia.Rect.MakeLTRB(-rx,-ry,rx,ry);st=skia.Paint(AntiAlias=True,Color=hk,Style=skia.Paint.kStroke_Style,StrokeWidth=22,StrokeJoin=skia.Paint.kRound_Join)
         c.save();c.translate(0,10);c.drawRoundRect(o_,ry*.85,ry*.85,skia.Paint(AntiAlias=True,Color=0x70000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,14)));c.restore()
         c.drawRoundRect(o_,ry*.85,ry*.85,st);c.drawPath(ek,st);c.drawRoundRect(o_,ry*.85,ry*.85,P_(pt));c.drawPath(ek,P_(pt))
-    c.drawString(s,-w/2,sz*.35,f,P_(0xFFD81E1E if s[:2]=='KA' else 0xFF1450C8));c.restore();c.restore()
+    c.drawString(s,-w/2,sz*.35,f,P_(0xFFD81E1E if s[:2] in('KA','FR') else 0xFF1450C8));c.restore();c.restore()
 AGN=[]   # garis angin: (mulai, lama, arah, y tengah, banyak)
 _wk=lambda sh:S0[sh]+WK.get(sh,0)
 AGN+=[(_wk('C3'),.85,1,760,7),(_wk('D4')+.02,1.1,1,720,7),(S0['D5']-.1,1.05,1,850,10),(_wk('E2')+.02,1.0,1,760,8),(_wk('E3')+.02,1.0,1,760,8),(_wk('E4')+.02,1.1,1,760,10),(S0['F1']+.46,.6,1,760,6),(S0['F1']+1.16,.6,-1,760,6),(S0['F1']+1.86,.7,1,760,7),(S0['F2']+.4,2.8,1,850,16),(S0['F3']-.1,1.55,1,850,14),(S0['G5']+.34,.8,1,800,7),(S0['G5']+1.34,.9,1,800,7),(S0['H2']+1.45,.8,-1,760,6)]

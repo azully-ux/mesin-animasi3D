@@ -2,9 +2,9 @@
 MUKA[7]=('gondrong_kaget.png',.2207,(0,-.024))
 # ---------- tokoh ----------
 def gondrong():
-    h=pria('gdg',[('head/head-rectangular',.3)],.40,.45,(.62,.45,.345),'short04','male_casualsuit02',(.36,.025,.045),(.05,.055,.075));tempel(h,7);h.rb=Rambut(h);return h
+    h=pria('gdg',[('head/head-rectangular',.3)],.40,.45,(.62,.45,.345),'short04','male_casualsuit02',(.36,.025,.045),(.05,.055,.075));tempel(h,7);h.rb=Kuncir(h,cukur=0,n=150);return h
 def mbak():
-    os.environ['HJ']='0';h=emak('mbk',[('head/head-oval',.4)],(.93,.90,.82),'bunga_pink.png',(.05,.055,.075),.15,(.72,.52,.38),'mbk',tua=.0);os.environ.pop('HJ');h.shirt.data.materials[0]=mat('mbkmerah',(.36,.025,.045),.85);d_=h.shirt.modifiers.new('D','DISPLACE');d_.strength=.014;d_.mid_level=0;tempel(h,6,sk=1.0);h.rb=Rambut(h);return h
+    os.environ['HJ']='0';h=emak('mbk',[('head/head-oval',.4)],(.93,.90,.82),'bunga_pink.png',(.05,.055,.075),.15,(.72,.52,.38),'mbk',tua=.0);os.environ.pop('HJ');h.shirt.data.materials[0]=mat('mbkmerah',(.36,.025,.045),.85);d_=h.shirt.modifiers.new('D','DISPLACE');d_.strength=.014;d_.mid_level=0;tempel(h,6,sk=1.0);h.rb=Kuncir(h,cukur=0);return h
 def parkiran(topi_=1):
     h=pria('pkr',[('head/head-round',.4)],.15,.25,(.56,.40,.30),'short01','male_casualsuit02',(.95,.27,.02),(.10,.10,.13));tempel(h,3);tulisbaju(h,'PARKIR',h.H['neck01'].z-.19,-.15,.055,mat('pkt',(1,.95,.55),.5,emit=.2),0,0);h.tp=topilepas(h,(.95,.62,.03)) if topi_ else None;[setattr(o,'hide_render',True) for o in h.o.children if any(q in o.name for q in RBT)];return h
 def ibuwarung():h=emak('tante',[('head/head-round',.4)],(.10,.42,.40),'bunga_pink.png',(.05,.10,.20),.6,(.70,.51,.39),'tante',tua=.4);tempel(h,2);return h

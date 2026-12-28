@@ -7,7 +7,7 @@ def om(k,s=.10):return omong(k,t+s)-t
 ev('kilau',.12);e=om('N1a',.12);adegan('A1',e+.26,1.,1.05)          # jeda sebelum "Kak"
 balon(.12,'KAK!',640,400,170,-1,.80);e=om('N1b',.14);tj(.12,.06);adegan('A2',e+.52,1.,1.03)
 ev('wus',.10,.6);ev('kilau',.45);e=om('N2');adegan('A3',e+.38,1.,1.05)
-BPK=t+mulai('N3','bapak')+.08;WK['A4']=BPK-t;ev('jreng2',WK['A4']);tj(WK['A4'],.12);e=om('N3');adegan('A4',e+.34,1.,1.05)
+BPK=t+mulai('N3','bapak')+.08;WK['A4']=BPK-t;ev('jreng2',WK['A4']);tj(WK['A4'],.12);e=om('N3');WK['A4P']=e+.14;ev('prikitiw',e+.14);balon(e+.16,'FREEKITIW!',540,330,175,0,1.02,1);tj(e+.18,.05);adegan('A4',e+1.38,1.,1.03)   # prikitiw
 e=om('N4');tj(.05,.05);adegan('A5',e+.50,1.,1.10)
 # B C: biasanya / bukan gitu
 e=om('N5');adegan('B1',e+.15,1.,1.03)

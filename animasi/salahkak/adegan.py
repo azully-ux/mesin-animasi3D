@@ -26,10 +26,14 @@ if sh in('A3','Z3'):
         kam((.02,-1.62,1.60),(.26,.03,1.44),41)
     upd=main(ps,[(G_,dict(berat=6.5,angin=hembus((-1.6,-.3,.5),[(.30,.25,.95,.3)],3.2)))])
 if sh=='A4':
-    TA=WK.get('A4',.5)
+    TA=WK.get('A4',.5);TPK=WK.get('A4P',1.5)
     def ps(t):
-        k=ez((t-TA+.38)/.34);taruh(G_,.0,.05,2.0-1.8*k);p=dasarp(G_);putarkepala(G_,p,-.05*k,-.03);p['head']=(p['head'][0],.0,p['head'][2]);G_.pose(p);G_.eks('kaget');taruh(P_,-3,0,0);P_.pose(dasarp(P_));e=G_.eyeC[0].z;z=ez((t-TA)/.12);kam((-.05,-1.55+.42*z,e+.03),(0,.0,e-.055),44)
-    upd=main(ps,[(G_,dict(berat=7.5,angin=hembus((-1.2,0,.3),[(-.1,.2,TA+.05,.25)],3.)))])
+        k=ez((t-TA+.38)/.34);q=ez((t-TPK+.10)/.16);l=t-TPK-.10;hp=sum(h_*max(0,1-((l-c_)/.15)**2) for c_,h_ in((.15,.075),(.52,.095)));taruh(G_,.0,.05,2.0-1.8*k-.45*q);p=dasarp(G_);e=G_.eyeC[0].z;o_=EL(G_)
+        r0=p['root'];p['root']=((r0[0][0],r0[0][1],r0[0][2]+hp),r0[1])
+        for f_ in('.L','.R'):x_=p['foot'+f_];p['foot'+f_]=((x_[0][0],x_[0][1],x_[0][2]+hp*.9),)+tuple(x_[1:])
+        p['hand.R']=lp(p['hand.R'],((-.075,o_.y-.075,e-.215+hp),(-1,.3,-.7),(.45,.15,.9),(.2,.9,-.1)),q);p['curl.R']=(.5,.1,1.3,1.35,1.4) if q>.4 else p.get('curl.R',.3)
+        putarkepala(G_,p,-.05*k*(1-q)+.38*q,-.03);p['head']=(p['head'][0],.17*q*sn(t*8.5+1),p['head'][2]);G_.pose(p);eksp(G_,t,[(0,'kaget'),(TPK-.02,MK4)]);taruh(P_,-3,0,0);P_.pose(dasarp(P_));z=ez((t-TA)/.12)*(1-.95*ez((t-TPK+.12)/.22));kam((-.05,-1.55+.42*z,e+.03),(0,.0,e-.055),44)
+    MK4=os.environ.get('MK4','senyum');upd=main(ps,[(G_,dict(berat=8.,angin=hembus((-1.2,0,.3),[(-.1,.2,TA+.05,.25)],3.)))])
 if sh=='A5':
     def ps(t):
         taruh(P_,UK,.02,.55);p=dasarp(P_);lambaian(P_,p,t,'.R',5,.45*(1-ez((t-.6)/.5)),-.05);putarkepala(P_,p,.10,.02);p['head']=(p['head'][0],.06*sn(t*3),p['head'][2]);P_.pose(p);eksp(P_,t,[(0,'datar'),(.30,'kaku')]);taruh(G_,3,0,2);G_.pose(dasarp(G_));e=P_.eyeC[0].z;kam((-.20,-1.50,e+.04),(-.52,.0,e-.04),42)
@@ -63,7 +67,7 @@ if sh=='D1':
 if sh=='D2':
     TD2=WK.get('D2',.97)
     def ps(t):
-        diam(-.02,-.75,1.10);k=ez((t-TD2+.25)/.35);j=ez((t-1.55)/.25);p=dasarp(P_);G=V((UG-.17,-.10,1.42+.05*sn(t*6)*(1-j)));raih(P_,p,'.R',tuple(G),(1,.15,.1),(0,.6,-1),k*(1-j),(.6,.0,1.2,1.3,1.3),.13);b=((-.24,-.36,1.32),(-1,.5,-.7),(.45,-1,.05),(1,.45,0));p['hand.R']=lp(p['hand.R'],b,j)
+        diam(-.02,-.75,1.10);k=ez((t-TD2+.25)/.35);j=ez((t-1.55)/.25);p=dasarp(P_);G=V((UG-.20,-.06,1.60+.05*sn(t*6)*(1-j)));raih(P_,p,'.R',tuple(G),(1,.15,.1),(0,.6,-1),k*(1-j),(.6,.0,1.2,1.3,1.3),.13);b=((-.24,-.36,1.32),(-1,.5,-.7),(.45,-1,.05),(1,.45,0));p['hand.R']=lp(p['hand.R'],b,j)
         if j>.5:p['curl.R']=(.0,1.15,1.15,1.15,1.15)
         putarkepala(P_,p,-.12-.30*j,-.02);p['head']=(p['head'][0],.10*j,p['head'][2]);P_.pose(p);eksp(P_,t,[(0,'datar'),(TD2-.2,'mikir'),(1.60,'senyum')]);q=dasarp(G_);putarkepala(G_,q,.35*ez((t-1.1)/.3),.10*ez((t-1.1)/.3));G_.pose(q);eksp(G_,t,[(0,'mikir'),(TD2+.3,'kaget')]);kam((-.12,-2.15,1.58),(-.06,.0,1.36),39)
     upd=main(ps,[(G_,{})])
@@ -126,7 +130,7 @@ if sh=='E4':
     upd=main(ps,[(G_,dict(berat=5.5,angin=hembus((3.8,-.3,2.6),[(TK-.02,.12,TK+.75,.5)],3.2,.35)))])
 # ---------- F : makin kenceng ----------
 if sh=='F1':
-    jalanan(sd=5,lalu=MOB);G_=gondrong();WR=warga([('parkir_dadah',-.82,.75,.35),('tante_dadah',.80,.80,-.35),('ayah_dadah',-1.6,1.2,.4),('ibu_dadah',1.55,1.25,-.4)]);[muka_(k,e) for k,e in(('ibu_dadah','girang'),('parkir_dadah','girang'),('tante_dadah','kaget'),('ayah_dadah','haru'))];DN=daunan(40,((-1.6,2),(-.7,.6),(.7,2.)))
+    jalanan(sd=5,lalu=MOB);G_=gondrong();WR=warga([('parkir_dadah',-.82,.75,.35),('tante_dadah',.80,.80,-.35),('ayah_dadah',-1.6,1.2,.4),('ibu_dadah',1.55,1.25,-.4)]);[muka_(k,e) for k,e in(('ibu_dadah','girang'),('parkir_dadah','girang'),('tante_dadah','kaget'),('ayah_dadah','haru'))];DN=daunan(40,((-1.6,2),(-.95,-.35),(.7,2.)))
     def ps(t):
         taruh(G_,.0,-.05,.0);p=dasarp(G_);pinggang(p,G_,'.L');pinggang(p,G_,'.R')
         for i in range(3):

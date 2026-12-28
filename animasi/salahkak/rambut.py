@@ -58,13 +58,40 @@ class Rambut:
                     # kepala
                     q_=(P[:,1:]-c)@Rm/(s.E*(1.04-.02*s.lap[:,None,None]));r=np.linalg.norm(q_,axis=2,keepdims=True);m=r<1;D_=np.where(m,c+(q_/np.maximum(r,1e-6)*(s.E*(1.04-.02*s.lap[:,None,None])))@Rm.T-P[:,1:],0);P[:,1:]+=D_;O[:,1:]+=D_
                     # leher + bahu + punggung
-                    v_=P[:,1:]-bc;x=v_@bx;y=v_@by-.012;z=v_@bz;up_=np.clip((z-.02)/.11,0,1);rx=.215*(1-up_)+.062*up_;ry=(.128+.012*(1-s.lap[:,None]))*(1-up_)+.066*up_;q2=np.sqrt((x/rx)**2+(y/ry)**2)+1e-9;m=(q2<1)&(z<.17)&(z>-.75);k_=np.where(m,1/q2-1,0);D_=((x*k_)[...,None]*bx+(y*k_)[...,None]*by);P[:,1:]+=D_;O[:,1:]+=D_*.98
+                    v_=P[:,1:]-bc;x=v_@bx;y=v_@by-.012;z=v_@bz;up_=np.clip((z-.02)/.11,0,1);pd=getattr(s,'pad',0);rx=(.215+pd)*(1-up_)+(.062+pd)*up_;ry=(.128+pd+.012*(1-s.lap[:,None]))*(1-up_)+(.066+pd*.4)*up_;q2=np.sqrt((x/rx)**2+(y/ry)**2)+1e-9;m=(q2<1)&(z<.17)&(z>-.75);k_=np.where(m,1/q2-1,0);D_=((x*k_)[...,None]*bx+(y*k_)[...,None]*by);P[:,1:]+=D_;O[:,1:]+=D_*.98
             if f>=-1:s.cache.append(P.copy()) if f>=0 or not s.cache else None
         s.cache=s.cache[-nf:];s.HT=H
     def pasang(s,f):
         P=s.cache[min(f,len(s.cache)-1)];T=s.HT[min(f,len(s.HT)-1)];A=s.rm(T,s.kp.reshape(-1,3)).reshape(s.n,s.J,3);K=s.K;x=np.linspace(0,K-1,s.tg);i=np.minimum(x.astype(int),K-2);u=(x-i)[None,:,None];Z=np.concatenate([A[:,-2:-1]*.3+P[:,:1]*.7,P,2*P[:,-1:]-P[:,-2:-1]],1);p0,p1,p2,p3=Z[:,i],Z[:,i+1],Z[:,i+2],Z[:,i+3]
         G=.5*(2*p1+(p2-p0)*u+(2*p0-5*p1+4*p2-p3)*u*u+(3*p1-p0-3*p2+p3)*u**3);J=np.concatenate([A,G[:,1:]],1);M=s.M
-        tg=np.gradient(J,axis=1);tg/=np.linalg.norm(tg,axis=2,keepdims=True)+1e-9;sd=(s.sd@T[:3,:3].T)[:,None];sd=sd-(sd*tg).sum(2,keepdims=True)*tg;sd/=np.linalg.norm(sd,axis=2,keepdims=True)+1e-9;nr=np.cross(tg,sd);v=np.linspace(0,1,M)
+        tg=np.gradient(J,axis=1);tg/=np.linalg.norm(tg,axis=2,keepdims=True)+1e-9;sd=s.sd@T[:3,:3].T;sd=sd if sd.ndim==3 else sd[:,None];sd=sd-(sd*tg).sum(2,keepdims=True)*tg;sd/=np.linalg.norm(sd,axis=2,keepdims=True)+1e-9;v=np.linspace(0,1,M)
+        if hasattr(s,'th'):   # kuncir mengembang: helai mengelilingi sumbu ekor
+            u1=(np.array([1.,0,0])@T[:3,:3].T)[None,None];u1=u1-(u1*tg).sum(2,keepdims=True)*tg;u1/=np.linalg.norm(u1,axis=2,keepdims=True)+1e-9;u2=np.cross(tg,u1);c_,s_=np.cos(s.th)[:,None,None],np.sin(s.th)[:,None,None];fl=np.interp(v,[0,.33,.40,.58,.80,.93,1],[0,0,.006,.040,.046,.030,.010])[None,:,None]*s.rr[:,None,None];J=J+fl*(c_*u1+s_*u2);kt=np.interp(v,[.33,.45],[0,1])[None,:,None];sd=sd*(1-kt)+(-s_*u1+c_*u2)*kt;sd=sd-(sd*tg).sum(2,keepdims=True)*tg;sd/=np.linalg.norm(sd,axis=2,keepdims=True)+1e-9
+        nr=np.cross(tg,sd)
         lb=np.interp(v,[0,.12,.45,.8,1],[.6,1,1.1,.95,.22])[None,:]*s.w[:,None];tb=np.interp(v,[0,.15,.6,1],[.0045,.0075,.0085,.003])[None,:]*np.ones((s.n,1));f_=2*pi*np.arange(s.S6)/s.S6
-        gl=(.0035*np.sin(v*22+s.ph[:,None])*np.clip((v-.3)*2,0,1))[...,None]*sd;W=(J+gl)[:,:,None]+(lb[...,None,None]*np.cos(f_)[None,None,:,None]*.5)*sd[:,:,None]+(tb[...,None,None]*np.sin(f_)[None,None,:,None])*nr[:,:,None]
+        gl=(getattr(s,'gel',.0035)*np.sin(v*(22 if not hasattr(s,'gel') else 26)+getattr(s,'phs',s.ph)[:,None])*np.clip((v-(.3 if not hasattr(s,'gel') else .42))*(2 if not hasattr(s,'gel') else 5),0,1))[...,None]*(sd if not hasattr(s,'gel') else (np.array([1.,0,0])@T[:3,:3].T)[None,None]);W=(J+gl)[:,:,None]+(lb[...,None,None]*np.cos(f_)[None,None,:,None]*.5)*sd[:,:,None]+(tb[...,None,None]*np.sin(f_)[None,None,:,None])*nr[:,:,None]
         self=np.concatenate([W.reshape(-1,3),s.rm(T,s.al)]);s.o.data.vertices.foreach_set('co',self.astype(np.float32).ravel());s.o.data.update()
+class Kuncir(Rambut):
+    """rambut disisir ke belakang lalu dikuncir; samping dicukur tipis (cukur=1). Simulasinya sama dengan Rambut"""
+    def __init__(s,h,wr=(.36,.155,.034),L=.60,n=120,seed=5,cukur=1):
+        super().__init__(h,wr=wr,L=L,n=n,seed=seed,w=.034);R=np.random.default_rng(seed);z=np.zeros(n);g=np.linspace(-1,1,n)[R.permutation(n)]
+        if cukur:x=g*.66;pt=np.stack([x,-.86+.16*np.abs(g)**2+R.uniform(0,.10,n),z+.52],1);md=np.stack([x*1.12,z+.12,z+1.],1)
+        else:a=g*1.75;el=.74-.80*np.abs(g)**1.7+R.uniform(-.05,.05,n);pt=np.stack([np.sin(a)*np.cos(el),-np.cos(a)*np.cos(el),np.sin(el)],1);md=np.stack([g*.98,z+.25,1.0-.95*np.abs(g)**1.3],1)
+        th=2*pi*np.arange(n)/n;rr=np.sqrt(R.uniform(.15,1,n));kn=np.stack([.17*np.cos(th)*rr+.10*g,z+1.,-.22+.16*np.sin(th)*rr],1);nn=lambda q:q/np.linalg.norm(q,axis=2,keepdims=True)
+        w=np.linspace(0,1,s.J)[None,:,None];pt,md,kn=(q/np.linalg.norm(q,axis=1,keepdims=True) for q in(pt,md,kn));p=nn(pt[:,None]*(1-w)**2+2*md[:,None]*w*(1-w)*1.15+kn[:,None]*w*w);tb=(.945 if cukur else .925)+R.uniform(0,.03,(n,1,1))*np.minimum(1,w*4)+(.075 if cukur else .095)*np.sin(np.minimum(1,w*1.6)*pi/2);tb=tb;s.kp=s.C+p*s.E*tb
+        s.L=L*(1+R.uniform(-.16,.05,n));s.d=s.L/(s.K-1);s.ur=np.arange(n);s.lap=np.arange(n)%2;s.bf=np.stack([.55*np.cos(th)*rr,z+1.,.0*z],1);s.w=.030*R.uniform(.7,1.3,n)
+        k=np.interp(np.arange(s.M),[0,s.J-1,s.J+2,s.M],[0,0,1,1])[None,:,None];s.sd=nn(np.array([1.,0,0])*(1-k)+np.stack([np.cos(th*.5),np.sin(th*.5),z],1)[:,None]*k)
+        s.th,s.rr=th,rr;s.gel=.014;s.pad=.042;s.phs=R.uniform(-.5,.5,n)+.6*np.cos(th);dk=s.al-s.C;s.al=s.C+dk*.962
+        [setattr(r_.color_ramp.elements[0],'color',(wr[0]*.16,wr[1]*.12,wr[2]*.1,1)) for r_ in s.o.data.materials[0].node_tree.nodes if r_.type=='VALTORGB'];me=s.o.data;nnn=lambda q:q/np.linalg.norm(q)
+        if cukur:
+            m=mat('cukur',(.13,.075,.05),.8);me.materials.append(m);b=n*s.M*s.S6;ix=np.zeros(len(me.polygons),int)
+            for i,q in enumerate(me.polygons):
+                if q.vertices[0]>=b:ix[i]=1
+            me.polygons.foreach_set('material_index',ix)
+        c=s.C+nnn(np.array([0,1,-.22]))*s.E*1.05;vs=[];fs=[]
+        for i in range(28):
+            a=2*pi*i/28
+            for q in range(6):f=2*pi*q/6;r=.026+.009*cs(f);vs.append(V((c[0]+r*cs(a),c[1]+.012+.010*sn(f)-.0*r,c[2]+r*sn(a))));fs.append((6*i+q,6*i+(q+1)%6,6*((i+1)%28)+(q+1)%6,6*((i+1)%28)+q))
+        s.kr=ob('karet',vs,fs,mat('karet',(.02,.02,.025),.6))
+    def pasang(s,f):super().pasang(f);s.kr.matrix_world=Matrix_(s.HT[min(f,len(s.HT)-1)].tolist())
+from mathutils import Matrix as Matrix_
