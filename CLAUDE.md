@@ -90,6 +90,12 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
+## Petak Umpet (tamat, 2 part)
+`petak/` = contoh cara tercepat: video 3 menit jadi sekitar 35 menit render. 3D cuma 12 gambar per detik dengan kamera diam, terus zoom, hujan, dan kilat ditambahin di 2D 60 fps (`tampil.py`, pakai cv2).
+- Render: `OPT=c PC=48 SPP=1 python3 garap.py FOLDER`. Gabung per adegan: `python3 gabung.py FOLDER seg:A1`, terus `python3 satu.py FOLDER KELUAR` buat bikin Part 1, Part 2, dan versi penuh sekaligus.
+- Adegan yang ada kain/jemuran gerak jangan diisi pakai interpolasi, bakal rusak. Render semua gambarnya.
+- Lagu cover (`sfx/lagu1.mp3`, `lagu2.mp3`) nggak ada di repo. Minta lagi ke user kalau perlu.
+
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Main Terakhir (`terakhir/`), Nanti Sore, Ya / Hachiko (`hachiko/`), Petak Umpet P1 & P2 (`petak/`).
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).
