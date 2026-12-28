@@ -14,7 +14,7 @@ if ! python3 -c 'import sys;sys.exit(sys.version_info[:2]!=(3,13))'; then   # bp
   command -v uv >/dev/null || python3 -m pip install -q --break-system-packages uv
   uv venv -q --seed --python 3.13 /home/user/.venv-animasi; $S ln -sf /home/user/.venv-animasi/bin/python3 /usr/local/bin/python3; hash -r
 fi
-python3 -m pip install -q --root-user-action=ignore bpy==5.3.1 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.1.0.95 pillow skia-python==144.1 soundfile==0.14.0 mido==1.3.3 onnxruntime sherpa-onnx==2.0.4
+python3 -m pip install -q --root-user-action=ignore bpy==5.3.1 numpy==2.5.3 scipy==1.18.1 opencv-python-headless==5.1.0.95 pillow skia-python==144.1 soundfile==0.14.0 mido==1.3.3 scikit-image onnxruntime sherpa-onnx==2.0.4
 W="$R/animasi/alat/asr/m"; mkdir -p "$W"
 [ -f "$W/sherpa-onnx-whisper-small/small-tokens.txt" ] || curl -fsSL https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-small.tar.bz2 | tar xj -C "$W"
 python3 -c 'import bpy,skia,cv2,scipy,soundfile,mido,onnxruntime,sherpa_onnx;print("SIAP: Blender",bpy.app.version_string)'

@@ -19,8 +19,9 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kardus/`: Anak di Dalam Kardus. `kurir/`: Racta.
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
+- `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar. Gambar thumbnail-nya disalin ke `teks-unggah/thumbnail/` dengan nama yang sama.
 
 Isi tiap proyek:
 - `set.py` = pintu masuk render, `dunia.py` = tempat & benda, `adegan.py` = tiap shot (`if shot=='A1'` + fungsi `upd(t)`).
@@ -38,7 +39,7 @@ Isi tiap proyek:
 8. Gabung: `python3 gabung.py simpan HASIL.mp4`.
 9. Cek sebelum ngasih ke gua: 1080x1920, 60 fps, durasi, sekitar -14 LUFS, puncak di bawah -1,5 dBFS, lihat potongan gambar sampai detik terakhir, dan whisper-in hasil akhirnya. Kalau nggak bisa denger langsung, bilang jujur.
 
-Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu gambar; gerakan cepat (`CEPAT`) semua gambar.
+Render: **100% resolusi (1080x1920), 1 sampel**, denoise OpenImageDenoise, `use_fast_gi` REPLACE (contoh `kondangan/set.py` + `kondangan/garap.py`), 24 fps, **semua gambar dirender asli**, sekitar 8 detik per gambar. Cara lama (60%, 3 sampel, selang satu gambar + `isi.py`) bikin gambar burik dan benda kecil jadi dobel, user komplain. Jangan dipakai lagi.
 
 ## Mesin cloud
 4 CPU, RAM sekitar 15 GB, tanpa GPU. `garap.py` jalan 4 proses. Render panjang selalu di latar belakang. Jangan render barengan sama kerjaan berat lain. Video 1,5 menit sekitar 1-1,5 jam render.
@@ -47,7 +48,7 @@ Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu g
 - Manusia 3D semi-realistis, tokoh jelas beda-beda, tokoh sampingan jangan mirip tokoh utama.
 - 3 detik pertama harus langsung narik. Sekitar 1 menit sampai 1:30.
 - Subtitle muncul kata per kata, putih, kata penting **biru langit** (bukan kuning/oren lagi), font Jakarta800.
-- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`.
+- Teks thumbnail: baris pertama putih, baris penting **biru langit**, garis tepi hitam tebal. Contoh: `remote3/thumbnail.py`. Cara cepat dari satu gambar: `buat()` di `tidur/thumbteks.py`, contoh `hotel/thumbnail.py`.
 - Humor dari kejadian sehari-hari orang Indonesia. Ceritanya simpel, nyambung, nggak kebanyakan twist.
 - Musik di bawah suara (sekitar 13 dB) dan berhenti pas momen lucu/tegang. Efek suara natural, jangan cringe.
 - Penutup serial: pilihan A/B/C yang jelas pakai gambar + ajakan komen dan subscribe.
@@ -75,9 +76,19 @@ Aturan: yang megang remote nggak ikut berhenti.
 Part 3 = TAMAT, udah jadi (2 menit 1 detik). Penonton milih A: Mamah ditarik keluar, Oyen nginjek tombol kompor, Mamah pause pas api di depan tangan temen, 10 detik terakhir beresin gas, jam 19.00 selamat, dua remote terbang jadi cahaya, besoknya lelucon remote TV. Serial ini SELESAI, jangan bikin lanjutan kecuali user minta.
 Di `remote3/`: adegan malam otomatis kaos kuning, adegan pagi (F*, G*) kaos biru langit (diatur di `set.py`). `dunia.py` diambil dari `remote2`, tambahannya di `dunia3.py` (Oyen berdiri, api volumetrik, remote TV). `perban/` = potongan gambar Part 1 buat kilas balik. Nama penonton di `tampil.py` (`KOM`): cuma @username publik, tanpa foto, hapus kalau orangnya minta.
 
-## Herlambang (6 part, Part 1 jadi)
-Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
-P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di kantong. P3: Rendi jadi murid, ada surat ancaman. P4: permen merah bikin orang nurut, pembuatnya Kepala Sekolah. P6: Herlambang ketangkep, Rendi ngambil topinya.
+## Herlambang (4 part, Part 1 jadi, Part 2-4 di `herlambang2/`)
+
+FORMAT serial (kata user): satu proyek, satu video, isinya semua part. Tambahin juga video per part, dipotong di momen gantung + layar gelap, dan kirim file per part. Tengah video lengkap nggak ada tulisan "bersambung".
+
+Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam. User minta gampang dipahami dan akhirannya bikin Herlambang keren. Nggak ada permen merah, nggak ada kilas balik (rencana 6 part yang lama batal).
+
+- P1 "Permen Jujur": habis di permen depan mulut, gelap, KRIUK. `herlambang/` (jangan diubah). Jangan spoiler botak/topi di judul atau thumbnail Part 1.
+- P2 "Yang Makan": yang makan istrinya, Sekar. Dia keceplosan di depan Heri (adik ipar, polisi). Gantung: Heri ngeluarin topi hitam dari jaket, "Ketemu kamu."
+- P3 "Topi Siapa?": dibuka teaser bisu 14 detik, lalu Heri nyobain topi ke semua guru. Rendi ngaku itu topinya, jadi murid Herlambang. Kepala Sekolah ngintip dan nelepon polisi. Gantung: "Maaf, Mas." "Pas." KLIK borgol.
+- P4 "Yang Lengkap" (tamat): upacara. Kepala Sekolah diam-diam udah makan permennya, jadi ngaku semua di depan mikrofon. "Sebut nama saya." "Herlambang..." "Yang lengkap." Satu sekolah: "HERLAMBANG, S.PD.!" Borgol pindah. Penghapus dilempar, dia tangkap tanpa nengok. "Ngajar."
+- Teaser P3 (`herlambang2/teaser.py`): hitam putih, cuma permen yang biru, tanpa narator, musik, subtitle. Isinya lapangan, mikrofon, HP retak, permen, borgol, penghapus, topi, lalu "SEHARI SEBELUMNYA". Semua benda itu wajib muncul lagi di P4. Di video lengkap tetap di awal P3, bukan paling depan.
+- Murid satu sekolah: `set.py PG_mr0..3` dan `PG_sw0..1` dipanggang jadi `murid_*.blend` (nggak masuk repo, bikin ulang ±2 menit), lalu `barisan()` nyusun ±150 murid. Pose: diri, tengok, tengokR, kaget, teriak0, teriak1.
+- Suara: Narator Bagas, Rendi Ikhsan, Kepala Sekolah Bian, Heri Faishol, ibu-ibu Ningsih, murid Fikry, Sekar suara baru. Jangan kasih baju biru langit ke tokoh lain.
 
 ## Pelajaran penting
 - Kalau suara satu kalimat diganti, jangan render ulang: cocokin tempo gambar yang ada ke suara baru (contoh `alat/tempo.py`).
@@ -88,8 +99,11 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 - Cara paling cepat & tajam ada di `tetangga/`: `garap.py` cuma render area tokoh (PC 60, 3 sampel), latar kosong dirender sekali per shot, `satu.py` nempelin tokoh ke latar (background nggak goyang), `pipa.py` nyatuin + encode per shot, `sambung.sh` gabung akhir. Kamera shot harus diam, benda bergerak masukin ke `MV`.
-- Tiap video jadi: simpan judul, deskripsi, dan komen pin di `teks-unggah/<Nama Video>.md`.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Anak Tetangga (`tetangga/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
+- Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Petak Umpet (`petak/`) sama Anak di Dalam Kardus (`kardus/`, 2 part) masih digarap di sesi lain.
+- Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
+- Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
+- Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).

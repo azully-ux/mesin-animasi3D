@@ -1,0 +1,14 @@
+Semua efek suara: Freesound, lisensi CC0. Angka di nama berkas = nomor suara di freesound.org
+ayam_607245.mp3
+boing_540790.mp3
+bor_377552.mp3
+byur_173930.mp3
+byur_442773.mp3
+dengung_328398.mp3
+desis_862443.mp3
+gempa_258341.mp3
+panik_675053.mp3
+sepak_555042.mp3
+sorak_365132.mp3
+teguk_320139.mp3
+tetes_273870.mp3

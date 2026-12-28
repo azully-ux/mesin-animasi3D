@@ -1,0 +1,5 @@
+_c='cari/';_h='../../herlambang/sfx/cari/';_r='../../remote2/sfx/';_k='../../kebelet/sfx/cari/';RAMAI='main_84359.mp3';RAMAI_A=1.
+_p=dict(potong=1)
+REK=dict(lari=(_c+'larian_319224.mp3',.3,4,.26,_p),jendela=(_c+'jendela_524845.mp3',0,.5,.20),sandal1=(_r+'sandal_x.wav',0,.35,.32),jatuh=(_r+'sandal_x.wav',0,.5,.30),bola=(_h+'tendang_441665.mp3',0,.3,.13,dict(hi=5000)),tendang=(_h+'tendang_441665.mp3',0,.4,.34,dict(hi=9000)),
+ daun=(_c+'daun_437356.mp3',2.55,1.5,.20,dict(masuk=.03)),wus=(_k+'wus_169867.mp3',.55,.55,.12,dict(hi=6000)),ketawa=(_c+'tawa_371342.mp3',.1,2.6,.30,dict(masuk=.05)),mobil=(_c+'mobil_332386.mp3',.5,8,.17,dict(hi=5000,potong=1,ekor=.5,masuk=.35)),
+ lampu=(_c+'jendela_524845.mp3',0,.12,.05,dict(lo=1500)),gulir=(_c+'gulir_260778.mp3',.5,1.4,.035,dict(hi=1800,masuk=.1)),rumput=(_c+'rumput_389625.mp3',1.6,2.9,.13,dict(masuk=.2)),jepret=(_c+'jepret_431588.mp3',.05,.4,.22),ketik=(_c+'ketik_853727.mp3',.6,.75,.10),kirim=(_c+'kirim_760370.mp3',0,.4,.22),notif=(_c+'notif_879801.mp3',0,1.4,.11,dict(gema=1,hi=9000)))
