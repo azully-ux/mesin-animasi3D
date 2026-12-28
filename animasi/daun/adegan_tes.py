@@ -18,3 +18,8 @@ elif shot in('T5','T6'):
     N1['full']=1;langit();box('lt',(0,0,-1),(600,600,2),mat('ltt',(.90,.085,.13),.4),0);G=Lalat(1.);shot=='T6' and G.kota()
     def upd(t):
         G.pose(t,mata=dict(look=(.3*sn(t),-.1),miring=.0 if t<.5 else .35,kelopak=.1 if t<.5 else .3,pupil=.8 if t<.5 else .93));G.sayap(.12,.55) if t<.5 else G.kepak(t);cam((-62,-105,42),(-4,0,20),38,None) if shot=='T5' else cam((-75,-95,92),(0,18,24),36,None)
+elif shot=='T90':   # gambar thumbnail
+    K=panggung(orang=0,b=.76,kunci=1);G=Lalat(.72);h=kamu();lm((1.3,-43.2,2.6),(.1,-41,1.3),55,1.4);KB['sun'].data.energy=3.4
+    def upd(t):
+        G.e.location=(-.3,22 if t<.1 else 32,9.5 if t<.1 else 13);G.pose(.3,gantung=.8,kepala=(.10,0,.06),mata=dict(look=(0,-.30),pupil=.84,kelopak=.26,miring=-.32,bawah=.05),belalai=.6);G.kepak(.3)
+        taruh_(h,.04,-41.35,.05,.08);aksi(h,'takut',.5,0,jaw=1.0,melotot=1.15);cam((0,-42.95,1.22),(0,-41.35,1.66),23,None)
