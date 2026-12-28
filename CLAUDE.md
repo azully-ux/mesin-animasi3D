@@ -90,5 +90,5 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 
 ## Status
 - `salahmah/` (Kalo Kamu Keceplosan Manggil Kasir "Mah"): video jadi 44 detik, lengkap sama thumbnail dan teks unggah (`teks-unggah/`). Warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`).
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).
