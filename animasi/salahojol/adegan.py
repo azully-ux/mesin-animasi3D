@@ -32,8 +32,8 @@ def gantung(par,s=1.,loc=(0,-.265,.90)):   # kresek kangkung di cantolan motor
     k=emp(loc);k.parent=par;kresek(k,s*.92)
     for q in(-1,1):o=cyl('tk',(q*.045*s,0,.045*s),.008*s,.13*s,mat('krs2',(.78,.03,.035),.32),par=k,bev=0,N=10);o.rotation_euler=(0,-q*.62,0)
     return k
-if sh in('A1','A2','A3','B1','C2','D1','D2','D3','E1','E2','F1'):
-    y1_={'A1':14,'B1':34}.get(sh,26);mm={'A1':[('mart',.8,1)],'A2':[('mart',2.0,1)]}.get(sh,[]);jalans(mm,-46 if sh not in('A1','B1') else -16,y1_+8,sd={'B1':9}.get(sh,5),matahari=(-4,-6,8.5),orang=2 if sh not in('A1','B1') else 1,kosong=(-4,3.5) if sh=='B1' else (0,0),lalu={'A1':[('mobil',(.75,.76,.78),-1.75,3.,5.)],'A2':[('mobil',(.85,.60,.08),-1.75,-14.,6.)],'B1':[('angkot',(.05,.32,.62),-1.75,-4.,4.5)],'D2':[('angkot',(.05,.32,.62),-1.75,-14.,6.)],'D3':[('mobil',(.62,.05,.05),-1.75,-9.,6.)],'E1':[('mobil',(.85,.85,.86),-1.75,-10.,6.),('angkot',(.05,.32,.62),1.75,9.,-VJ)],'F1':[('angkot',(.05,.32,.62),1.55,7.5,-VJ),('mobil',(.75,.76,.78),-1.75,-16.,6.)]}.get(sh,[]));mt=motors((.03,.03,.035));D_=bapak();P_=mc();helm_(P_,HMC,sembunyi=0);kr=gantung(mt)
+if sh in('A1','A2','A3','B1','C2','D1','D2','D3','E1','E2','F1','TH'):
+    y1_={'A1':14,'B1':34}.get(sh,26);mm={'A1':[('mart',.8,1)],'A2':[('mart',2.0,1)]}.get(sh,[]);jalans(mm,-46 if sh not in('A1','B1') else -16,y1_+8,sd={'B1':9}.get(sh,5),matahari=(-4,-6,8.5),orang=2 if sh not in('A1','B1') else 1,kosong=(-4,3.5) if sh=='B1' else (0,0),lalu={'A1':[('mobil',(.75,.76,.78),-1.75,3.,5.)],'A2':[('mobil',(.85,.60,.08),-1.75,-14.,6.)],'B1':[('angkot',(.05,.32,.62),-1.75,-4.,4.5)],'D2':[('angkot',(.05,.32,.62),-1.75,-14.,6.)],'D3':[('mobil',(.62,.05,.05),-1.75,-9.,6.)],'E1':[('mobil',(.85,.85,.86),-1.75,-10.,6.),('angkot',(.05,.32,.62),1.75,9.,-VJ)],'TH':[('angkot',(.05,.32,.62),-1.9,3.,0.)],'F1':[('angkot',(.05,.32,.62),1.55,7.5,-VJ),('mobil',(.75,.76,.78),-1.75,-16.,6.)]}.get(sh,[]));mt=motors((.03,.03,.035));D_=bapak();P_=mc();helm_(P_,HMC,sembunyi=0);kr=gantung(mt)
     if sh in('A1','A2'):
         O_=ojolasli();mo=motors(HJ2,plat='B 77 OJL');hlo=helmlepas(HJ2)
     if sh=='A1':
@@ -162,3 +162,7 @@ if sh in('H2','H3'):
             cam((1.62,-2.0,1.38),(1.60,1.2,1.06),36)
         else:
             k=ez((t-.05)/.30);SDK.location=(0,0,-5);v=V((-.34,-.36,1.07)).lerp(V((-.10,-.40,.95)),1-k);a['spine']=(.10,0,-.35*k);a['hand.R']=(v+V((-.07,.07,-.02)),(-1,.3,-.6),(.35,-1,.05),(.2,0,1));a['hand.L']=(v+V((.10,.05,-.02)),(1,.3,-.6),(-.55,-1,.05),(-.2,0,1));a['curl.L']=a['curl.R']=.28;putarkepala(P_,a,-.75*k,0);P_.pose(a);up();PRG.location=P_.o.matrix_world@(v+V((0,-.05,.022)));PRG.rotation_euler=(.10*k,0,0);cam((2.05,-1.55,1.42),(1.84,1.2,1.10),39)
+if sh=='TH':   # gambar thumbnail: dua muka besar, kamu ngasih jempol
+    def upd(t):
+        v=int(t*24+.01);rombongan(mt,D_,P_,-3,0,1.7,0);topeng(P_,1);p=supir(D_);putarkepala(D_,p,-.10,.0);p['head']=(p['head'][0],.10,p['head'][2]);D_.pose(p);p=boncengan(P_);p['root']=((-.30,.44,p['root'][0][2]+.03),(0,0,0));p['spine']=(.12,-.10,.0);putarkepala(P_,p,.16,-.02);p['hand.R']=((-.40,-.02,1.36),(-1,.5,-.8),(.35,-1,.05),(1,.35,0));p['curl.R']=(.0,1.1,1.1,1.1,1.1);P_.pose(p)
+        cam((1.38,-4.68,1.55),(1.515,-2.8,1.555),58)
