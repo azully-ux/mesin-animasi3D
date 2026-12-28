@@ -1,0 +1,17 @@
+awal/
+akhir/
+akhirj/
+jadi/
+ruas/
+uji/
+kira/
+suara_mentah/
+suara_pakai.json
+kata.json
+waktu.json
+jumlah.json
+durasi.json
+sfx/_*
+*.mp4
+*.log
+suara/semua.wav
