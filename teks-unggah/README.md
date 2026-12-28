@@ -34,6 +34,6 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Kota di Atas Daun](26-kota-di-atas-daun.md) | Kota Ini Ada di Dalam Tanaman Pemakan Serangga 😱 | Ada |
 | [Kalo Kamu Keceplosan Manggil Kasir "Mah"](27-salah-manggil-mah.md) | Kalo Kamu Keceplosan Manggil Kasir "Mah" 😭 #shorts | Ada |
 | [Anak Tetangga](28-anak-tetangga.md) | Tuh Liat Anak Tetangga! 😭 #shorts | Ada |
-| [Anak di Dalam Kardus](29-anak-di-dalam-kardus.md) | Anak 7 Tahun Ini Diumpetin di Dalam Penjara 📦 (Part 1) / Bapaknya Dibohongin Karena Nggak Bisa Baca 💔 (Part 2) / Anak di Dalam Kardus | Animasi 3D Sedih Tentang Bapak | Ada |
+| [Anak di Dalam Kardus](29-anak-di-dalam-kardus.md) | Anak 7 Tahun Ini Diumpetin di Dalam Penjara 📦 (Part 1) / Bapaknya Dibohongin Karena Nggak Bisa Baca 💔 (Part 2) / Anak di Dalam Kardus \| Animasi 3D Sedih Tentang Bapak | Ada |
 
 Post komunitas channel (foto dan teks): [`post-channel/`](post-channel)
