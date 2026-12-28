@@ -34,3 +34,5 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Kota di Atas Daun](26-kota-di-atas-daun.md) | Kota Ini Ada di Dalam Tanaman Pemakan Serangga 😱 | Ada |
 | [Kalo Kamu Keceplosan Manggil Kasir "Mah"](27-salah-manggil-mah.md) | Kalo Kamu Keceplosan Manggil Kasir "Mah" 😭 #shorts | Ada |
 | [Anak Tetangga](28-anak-tetangga.md) | Tuh Liat Anak Tetangga! 😭 #shorts | Ada |
+
+Post komunitas channel (foto dan teks): [`post-channel/`](post-channel)
