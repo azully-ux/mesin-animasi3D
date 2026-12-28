@@ -10,7 +10,7 @@ Suara 5 tokoh sudah masuk (`suara/semua.mp3`, satu berkas; batas tiap kalimat di
 Lanjutnya:
 1. `ffmpeg -i suara/semua.mp3 -ar 48000 -ac 1 suara/semua.wav && python3 potong.py`
 2. `python3 urutan.py && python3 sfx/musik.py`
-3. `LENGKAP=1 PC=60 SPP=3 python3 garap.py FOLDER` (tanpa LENGKAP=1: gambar diselang dulu, kasar tapi cepat). Yang sudah jadi dilewati.
+3. `LENGKAP=1 PC=60 python3 garap.py FOLDER` (tanpa LENGKAP=1: gambar diselang dulu, kasar tapi cepat). Yang sudah jadi dilewati.
 4. `python3 gabung.py FOLDER HASIL` -> HASIL_full.mp4, HASIL_part1.mp4, HASIL_part2.mp4 (suara -14 LUFS masing-masing).
-`waktu_render.json` = waktu saat gambar dirender tanpa suara asli; `tampil.py` mencocokkan gambar itu ke suara. Shot yang dirender ulang dengan suara asli ditulis di `rinci.json`. Kalau render dari nol dengan suara asli, hapus `waktu_render.json`.
-Kecepatan nyata di mesin 4 CPU: 5-15 detik per gambar per proses untuk adegan dengan tokoh besar.
+Kalau di FOLDER gambar ada `waktu_render.json` (salinan `waktu.json` saat gambar dirender sebelum suara asli masuk), `tampil.py` mencocokkan gambar itu ke suara. Render baru dengan suara asli tidak butuh ini.
+Kecepatan nyata di mesin 4 CPU: SPP=1 + simplify (bawaan sekarang) sekitar 1,5-3 detik per gambar per proses, tampilannya hampir sama dengan SPP=3 yang 5-15 detik.

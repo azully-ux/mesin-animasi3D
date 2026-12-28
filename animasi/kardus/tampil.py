@@ -36,13 +36,13 @@ def jadi(src,f,wr):
 def lukis(c,sh,t,al=1.):
     _,ts,du,(z0,z1),g,pk,ml=SH[IX[sh]];u=t-ts
     if pk=='-':return
-    pt=peta(pk) if pk==sh else None;ug=max(0,float(np.interp(u,*pt)) if pt else ml+u)*FPG;a_,b_,v_=tetangga(pk,ug+1e-4);im=jadi(pk,a_,WRNA[sh]);im2=jadi(pk,b_,WRNA[sh]) if pk in TENANG and v_>.02 and b_-a_<=4 else None
+    pt=peta(pk) if pk==sh else None;ug=max(0,float(np.interp(u,*pt)) if pt else ml+u)*FPG;a_,b_,v_=tetangga(pk,ug+1e-4);im=jadi(pk,a_,WRNA[sh]);im2=jadi(pk,b_,WRNA[sh]) if pk in TENANG and v_>.02 and 2<=b_-a_<=4 else None
     if im is None:return
     z=(z0+(z1-z0)*ease(u/du)*.6+(z1-z0)*.4*min(1,max(0,u/du)))*1.015;i=IX[sh];dx=(g[0]+(g[2]-g[0])*ease(u/du))*W+2.6*math.sin(t*.9+i);dy=(g[1]+(g[3]-g[1])*ease(u/du))*H+2.2*math.sin(t*.7+i*2)
     if sh[:2]=='KF' or sh=='K4':z*=1+.035*math.exp(-7*max(0,u))
     if sh=='D2':v=u-(WK['A1']+D('A1')*.62);z*=1+(.018*math.exp(-8*v) if v>0 else 0)
     c.save();al<1 and c.saveLayerAlpha(None,int(255*al));c.translate(540+dx,960+dy);c.scale(z,z);c.translate(-540,-960);c.drawImageRect(im,skia.Rect.MakeWH(W,H),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint());al<1 and c.restore();c.restore()
-WR_=json.load(open(HERE+'waktu_render.json')) if os.path.exists(HERE+'waktu_render.json') else {}
+WR_=json.load(open(FR+'/waktu_render.json')) if os.path.exists(FR+'/waktu_render.json') else {}   # ada kalau gambar di FR dirender sebelum suara asli masuk
 @functools.lru_cache(None)
 def peta(sh):   # titik (waktu video, waktu gambar) per shot: awal & akhir tiap kalimat
     ts,du=SH[IX[sh]][1:3];ks=[k for k,s in KL if ts-1e-6<=s<ts+du]
