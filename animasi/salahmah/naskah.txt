@@ -10,7 +10,7 @@
 [serious] Abis itu, pamit main.
 [matter-of-fact] Dia bakal nunjuk jam. [short pause] Artinya, pulang sebelum magrib.
 [calm] Bapak di belakang kamu bakal ngira, emang gitu aturannya.
-[deadpan] Dia ikut salim.
-[deadpan] Satu antrean, salim semua.
+[deadpan] Dia ikut minta uang jajan.
+[deadpan] Dikasih juga.
 [calm] Besoknya, dia dateng ke sekolah.
 [deadpan] Ngambil rapor kamu.
