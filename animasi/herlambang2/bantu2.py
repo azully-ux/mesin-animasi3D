@@ -53,7 +53,7 @@ def kempis(h):   # rambut dikempiskan supaya muat di bawah topi
     for o in h.o.children:
         if o.type=='MESH' and 'ramb' in o.name:
             for v in o.data.vertices:
-                k=min(1,max(0,(v.co.z-z0+.045)/.045))
+                k=min(1,max(0,(v.co.z-z0-.004)/.022))
                 v.co.x*=1-.16*k;v.co.y=yc+(v.co.y-yc)*(1-.16*k);v.co.z=min(v.co.z,z0+.055)
 def lapangan2(**k):   # lapangan + langit & pagar di belakang murid, buat kamera yang nengok ke arah murid
     G=lapangan(**k);box('lgt2',(0,-58,10),(200,.02,160),NS('langit3',(.30,.56,.98),1.05),0);w=mat('dsk',(.86,.80,.62),.9);w2=mat('dsk2',(.08,.30,.26),.8)

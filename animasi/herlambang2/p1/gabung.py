@@ -160,7 +160,6 @@ def audio():
         for s in SH:g[int(s[1]*SR):int((s[1]+s[2])*SR)]=d.get(s[0],0)
         w=np.hanning(int(.16*SR));w/=w.sum();return FC(np.pad(g,len(w)//2,'edge'),w)[len(w)//2:][:n][:,None]
     A_=rek('birds',14,180,6500)*lajur({'A0':.012,'A1':.004,'A2':.004,'A3':.004,'B1':.003,'C1':.008,'C2':.008,'C3':.008})+rek('summer-night',5,180,7000)*lajur({'E0':.012,'E1':.006,'E3':.002,'H1':.004,'H2':.004,'H3':.004})+rek('wind',8,60,900)*lajur({k:.008 for k in('D1','D2','D3','F1','F2','F3','G2','G3','G4','G5','G6','J1')})
-    A_=A_+rek('city',4,90,5200)*lajur({'A0':.012,'C1':.010,'C2':.010,'C3':.010,'E0':.014,'E1':.016,'F1':.005,'F2':.005,'F3':.005,'G3':.005,'G5':.005})
     A_*=np.interp(tm,[0,.05,TOT-.12,TOT-.02],[0,1,1,0])[:,None]
     q=tt(.30);ir=R.normal(size=(len(q),2))*np.exp(-18*q)[:,None];ir/=np.sqrt((ir**2).sum(0));k_=len(q)-(len(q)-1)//2
     gema=lambda x:np.concatenate([np.stack([FC(np.concatenate([np.zeros(len(q)),x[:,c]]),ir[:,c]) for c in(0,1)],1)[k_:],np.zeros((k_,2))])[:len(x)]

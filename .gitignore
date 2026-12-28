@@ -19,3 +19,6 @@ animasi/alat/kd.*/
 # herlambang2: mesh murid (bikin ulang: set.py PG_*) dan hasil render
 animasi/herlambang2/*.blend
 animasi/herlambang2/akhir/
+animasi/herlambang2/hasil/
+animasi/herlambang2/akhir_lama/
+!video/**/*.mp4

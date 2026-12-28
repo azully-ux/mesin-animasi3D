@@ -104,7 +104,7 @@ def frame(n):
             f_=skia.Font(TF,sz);w_=[f_.measureText(q) for q in s_];x=540-(sum(w_)+sp*(len(s_)-1))/2
             for q,v in zip(s_,w_):
                 c.drawString(q,x,y+4,f_,skia.Paint(AntiAlias=True,Color=0x80000000,Alphaf=.5*a,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,8)));c.drawString(q,x,y,f_,skia.Paint(AntiAlias=True,Color=cl,Alphaf=a));x+=v+sp
-        c.drawColor(skia.ColorSetARGB(int(70*ease((t-TAM)/.5)),0,0,0));a=ease((t-TAM)/.5);tl('HERLAMBANG',255,104,0xFFFFFFFF,14,a);tl('TAMAT',375,84,AKSEN,22,ease((t-TAM-.25)/.5));v=t-WK14+.05
+        c.drawColor(skia.ColorSetARGB(int(70*ease((t-TAM)/.5)),0,0,0));a=ease((t-TAM)/.5);tl('HERLAMBANG',150,104,0xFFFFFFFF,14,a);tl('TAMAT',760,150,AKSEN,26,ease((t-TAM-.25)/.5));v=t-WK14+.05
         if v>0:
             kl=.75;on=v>kl;sc=spring(v)*(1-.10*math.exp(-((v-kl)/.06)**2));c.save();c.translate(540,1010);c.scale(sc,sc);c.drawRoundRect(skia.Rect.MakeXYWH(-250,-54,500,124),62,62,skia.Paint(AntiAlias=True,Color=0x90000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,14)));c.drawRoundRect(skia.Rect.MakeXYWH(-250,-62,500,124),62,62,skia.Paint(AntiAlias=True,Color=0xFF3A3F47 if on else 0xFFE5152B));f_=skia.Font(TF,60);s_='SUBSCRIBED' if on else 'SUBSCRIBE';c.drawString(s_,-f_.measureText(s_)/2,21,f_,skia.Paint(AntiAlias=True,Color=0xFFFFFFFF));c.restore()
     for ws,T,end in CUES:
