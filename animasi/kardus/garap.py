@@ -9,5 +9,5 @@ for s in sys.argv[2:] or list(N):
     J+=[(s,m)] if m else []
 os.environ.get('URUT') or J.sort(key=lambda q:-len(q[1]));print('tugas',len(J),'gambar',sum(len(m) for _,m in J),flush=True);t0=time.time()
 def r(q):
-    s,f=q;e={**os.environ,'PC':pc(s),'SPP':os.environ.get('SPP','3'),'TH':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','FR':','.join(map(str,f))};c=subprocess.run(['python3','set.py',s,'0','0',O],env=e,capture_output=True,text=True);open(f'{O}/_log_{s}.txt','w').write(c.stdout[-6000:]);print(s,len(f),c.returncode,round(time.time()-t0),'' if c.returncode==0 else c.stderr[-400:],flush=True)
+    s,f=q;e={**os.environ,'PC':pc(s),'SPP':os.environ.get('SPP','1'),'TH':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','FR':','.join(map(str,f))};c=subprocess.run(['python3','set.py',s,'0','0',O],env=e,capture_output=True,text=True);open(f'{O}/_log_{s}.txt','w').write(c.stdout[-6000:]);print(s,len(f),c.returncode,round(time.time()-t0),'' if c.returncode==0 else c.stderr[-400:],flush=True)
 ThreadPool(int(os.environ.get('NP','4'))).map(r,J,chunksize=1);print('SELESAI',flush=True)
