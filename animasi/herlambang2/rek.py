@@ -55,6 +55,7 @@ def audio():
         for s in SH:g[int(s[1]*SR):int((s[1]+s[2])*SR)]=d.get(s[0],0)
         return hal(g)[:,None]
     A_=rek('birds',14,180,6500)*lajur({**{'S%d'%i:.009 for i in(1,2,3,4,5,6)},'S3b':.009,**{k[0]:.006 for k in SH if k[0][0]=='V' and k[0]!='V1' or k[0]=='T1w'}})+rek('summer-night',5,180,7000)*lajur({'M10':.010,'M12':.012,'S12':.010,'M9':.002})+rek('wind',8,60,900)*lajur({k:.009 for k in('M11','M12','S7','S8','S9','S10','S11','S12','V5','V13','V14','V15','V21','V22','V23','V24')})
+    A_+=rek('city',4,90,5200)*lajur({**{k[0]:.011 for k in SH if k[0] in('S1','S2','S3','S3b','S4','S5','S6','T1w') or k[0][0]=='V' and k[0] not in('V1','V25')},'M10':.006,'M12':.020,'S12':.007})
     q=tt(.30);ir2=R.normal(size=(len(q),2))*np.exp(-18*q)[:,None];ir2/=np.sqrt((ir2**2).sum(0));Z=X[:n]+.16*gm(X[:n],ir2);LG=LG[:n];dk=np.full(n,.80);r=lambda w,a,b:20*np.log10(np.sqrt((w[int(a*SR):int(b*SR)]**2).mean())+1e-9)
     for k,s in KL:
         i,j=max(0,int((s-.1)*SR)),int((s+D(k)+.1)*SR);l=r(LG,s,min(TOT,s+D(k)))

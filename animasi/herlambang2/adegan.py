@@ -1,3 +1,4 @@
+exec(compile(open(RD+'kota.py').read(),'kota','exec'))
 """Adegan Herlambang Part 2-4. T* = teaser (hitam putih, cuma permen yang biru)."""
 def polos():pass
 if shot.startswith('PG_'):
@@ -52,4 +53,8 @@ elif shot=='T7':   # satu tangan ngambil topi
         a=ez((t-.35)/.55);c=ez((t-.85)/.18);n=ez((t-1.05)/.85);n=n*n;L=V((-.02,-.02,.42))*n;T.location=V((0,.32,.886))+L;T.rotation_euler=(-.35*n,.10*n,.25);up()
         w=T.location+V((-.172,-.045,.088));m=H.o.matrix_world.inverted();p=V((-.44,.34,1.16)).lerp(w,a);diri(H,spine=(.34,0,-.04),**{'hand.R':(tuple(m@p),(-1,.5,-.2),(1,.12,-.42),(-.35,-.30,-1)),'curl.R':(.20+.25*c,.12+.28*c,.14+.30*c,.16+.32*c,.2+.34*c),'hand.L':((.30,.10,1.0),(1,.4,-.2),(0,-.1,-1),(-1,0,0))});cam((.06,-.70,1.04),(-.085,.32,.93+.09*n),56,1.0,3.)
 elif shot[0] in 'MSV' and shot[1].isdigit():
-    exec(compile(open(RD+'bantu2.py').read(),'bantu2','exec'));exec(compile(open(RD+{'M':'adegan2.py','S':'adegan3.py','V':'adegan4.py'}[shot[0]]).read(),shot,'exec'))
+    exec(compile(open(RD+'bantu2.py').read(),'bantu2','exec'));_tr=teras;teras=lambda *q:(_tr(*q),teras_hidup())[0];exec(compile(open(RD+{'M':'adegan2.py','S':'adegan3.py','V':'adegan4.py'}[shot[0]]).read(),shot,'exec'))
+if HIDUP:
+    _kt=upd;_t0=sum(map(ord,shot))*1.37%23
+    def upd(t):
+        _kt(t);[f(t+_t0) for f in HIDUP]

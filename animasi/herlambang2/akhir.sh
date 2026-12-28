@@ -1,9 +1,9 @@
 #!/bin/bash
 # tunggu render -> susun 4 part -> gabung jadi video lengkap
-cd /home/user/animasi/herlambang2; while pgrep -f "antre.sh|^python3 garap.py" >/dev/null; do sleep 5; done
+cd /home/user/animasi/herlambang2; rm -f akhir.selesai; while pgrep -f '^python3 garap.py' >/dev/null; do sleep 5; done
 K=$(python3 -c "
-import json,os;N=json.load(open('jumlah.json'));print(*[k for k in N if k[0] in 'MSV' and k[1:2].isdigit() and any(not os.path.exists(f'akhir/{k}_{f:04d}.png') for f in range(N[k]))])")
-[ -n "$K" ] && { echo ULANG $K; python3 garap.py akhir $K; }
+import json,os;N=json.load(open('jumlah.json'));print(*[k for k in N if k[0] in 'MSVT' and k[1:2].isdigit() and any(not os.path.exists(f'akhir/{k}_{f:04d}.png') for f in range(N[k]))])")
+[ -n "$K" ] && { echo ULANG $K; python3 garap.py akhir $K > garapA.log 2>&1; }
 mkdir -p hasil; (cd p1 && python3 gabung.py simpan ../hasil/HERLAMBANG_P1.mp4)
 python3 gabung.py akhir suara
 for i in 2 3 4; do BAGIAN=$i python3 gabung.py akhir hasil/HERLAMBANG_P$i.mp4; done
