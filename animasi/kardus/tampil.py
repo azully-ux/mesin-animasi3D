@@ -53,7 +53,7 @@ def peta(sh):   # titik (waktu video, waktu gambar) per shot: awal & akhir tiap 
 RINCI=set(json.load(open(HERE+'rinci.json'))) if os.path.exists(HERE+'rinci.json') else set()   # shot yang sudah dirender dengan suara asli
 _rg=np.random.default_rng(8);DBU=_rg.random((30,6))
 def _siap(w,h,f):s=skia.Surface(w,h);f(s.getCanvas());return s.makeImageSnapshot().makeRasterImage()   # lapisan disiapkan sekali, digambar 1:1 (jauh lebih cepat)
-_gr=_rg.normal(0,1,(6,960,540));_ga=lambda g:np.repeat(np.repeat(np.dstack([np.where(g>0,255,0)]*3+[(np.abs(g)*4.2).clip(0,20)]).astype(np.uint8),2,0),2,1).copy()
+_gr=_rg.normal(0,1,(6,960,540));_ga=lambda g:np.repeat(np.repeat(np.dstack([np.where(g>0,255,0)]*3+[(np.abs(g)*2.0).clip(0,9)]).astype(np.uint8),2,0),2,1).copy()
 GRN=[skia.Image.fromarray(_ga(g),colorType=skia.kRGBA_8888_ColorType) for g in _gr]
 def butiran(c,n,a):c.drawImage(GRN[(n//3)%6],0,0)
 VGN={}
