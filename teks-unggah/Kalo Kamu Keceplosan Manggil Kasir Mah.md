@@ -1,4 +1,6 @@
-# Salah Mah: bahan unggah
+# Kalo Kamu Keceplosan Manggil Kasir "Mah"
+
+Tanggal dibuat: 28 Desember 2026. Proyek: `animasi/salahmah/`. Thumbnail: `animasi/salahmah/thumbnail.png`
 
 ## Judul
 Kalo Kamu Keceplosan Manggil Kasir "Mah" 😭 #shorts
