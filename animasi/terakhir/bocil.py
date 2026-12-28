@@ -105,8 +105,8 @@ def bocil(nm,resep,X,kulit,berat=0,tinggi=1.3,muda=.35,umur='child',muka={},**k)
     if muda:X=X+[(f'macrodetails/asian-male-child',-muda),(f'macrodetails/asian-male-baby',muda),(f'macrodetails/universal-male-child-averagemuscle-averageweight',-muda),(f'macrodetails/universal-male-baby-averagemuscle-averageweight',muda)]
     h=Bocil(nm,resep,age=umur,weight=berat,skin=kulit,extra=X,sleeve=.45,**k);R=muka.get('R',.125);f=(tinggi-1.75*R)/h.H['head'].z;h.o.scale=(f,)*3;h.f=f;botak(h);kulitbadan(h,kulit);h.K=Kepala(h,kulit,rona=muka.pop('pipi_',.55),**muka);HM.append(h);return h
 RAMB=(.022,.014,.010);BDN=[('torso/torso-scale-horiz-decr',.7)]
-def riki():
-    h=bocil('riki',{},BDN,(.56,.30,.175),0,1.26,muka=dict(R=.152));kaus(h,(.75,.03,.03),'riki.png',(.80,.77,.72),celana=(.035,.075,.20));h.K.alis(RAMB,1.1);rambutgumpal(h,RAMB,'riki',4);return h
+def riki(bw=-.03):
+    h=bocil('riki',{},BDN,(.56,.30,.175),0,1.26,muka=dict(R=.152));kaus(h,(.75,.03,.03),'riki.png',(.80,.77,.72),bawah=bw,celana=(.035,.075,.20));h.K.alis(RAMB,1.1);rambutgumpal(h,RAMB,'riki',4);return h
 def tio():
     h=bocil('tio',dict(bahu=.04),BDN[:0]+[('stomach/stomach-pregnant-incr',.75)],(.47,.235,.13),1.15,1.24,muka=dict(R=.158,rahang=(1.0,.86,.66),pipi=.47,px=.52,pz=-.40,dagu=.32,dz=-.72,Re=.265,mx=.40,hid=.15,ml=.24,kup=.25));kaus(h,(.05,.42,.16),'tio.png',(.012,.27,.066),celana=(.20,.10,.055),lb=.016,bawah=.02);h.K.alis(RAMB,1.7,.9,.05);rambutgumpal(h,RAMB,'tio',7);return h
 def dika():

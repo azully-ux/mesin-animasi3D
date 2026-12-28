@@ -125,7 +125,7 @@ def lampunyala(l,on):
             if i_.name in('Strength','Emission Strength'):i_.default_value=.2+26*on
 @shotnya('F1')
 def _():   # nunggu sampai lampu jalan nyala
-    kampung('malam');mangga();h=riki();B=bola();l=lampujl(1.35,2.4,1,300,-1);kn=kunang(16);gawang(1.9,.62,-1.3,k=(0,0));hadap(h,.30,1.95,-.10);B.location=(-.12,1.72,.108+tanahz(-.12,1.72));muka((-1.6,-1.2,2.),(.2,1.8,.6),20,1.6,(.62,.62,1));tl=W('lampu')
+    kampung('malam');mangga();h=riki(.075);B=bola();l=lampujl(1.35,2.4,1,300,-1);kn=kunang(16);gawang(1.9,.62,-1.3,k=(0,0));hadap(h,.30,1.95,-.10);B.location=(-.12,1.72,.108+tanahz(-.12,1.72));muka((-1.6,-1.2,2.),(.2,1.8,.6),20,1.6,(.62,.62,1));tl=W('lampu')
     def upd(t):
         kn(t);v=t-tl;on=0 if v<0 else (.8 if v<.07 else .05 if v<.16 else 1 if v<.22 else .25 if v<.30 else 1);lampunyala(l,on);n=sn(t*1.6);u=uk(h);a=st(t,.5,1.4)-st(t,2.0,2.8);s=st(v,.25,.75)
         duduk(h,.55,.02,spine=(.42+.012*n-.12*s,0,0),neck=(.10-.16*s,0,-.35*a+.10*s),head=(.12-.30*s,0,-.35*a+.10*s),cemas=.75,senyum=-.30,naik=.2+.4*s,buka=.10*s,merem=max(kedip(1,t),.9*math.exp(-((v-.12)/.07)**2)),look=(-.3*a+.1*s,-.15+.55*s),**{'hand.L':((.05,u['s'].y-.80*u['L'],u['fz']+.62*u['T']-.0),(1,.2,-.4),(-1,-.15,-.1),(0,.6,-1)),'hand.R':((-.05,u['s'].y-.82*u['L'],u['fz']+.62*u['T']+.02),(-1,.2,-.4),(1,-.15,-.1),(0,.6,-1)),'curl.L':.3,'curl.R':.3})
@@ -182,7 +182,7 @@ def _():   # layar chat; isi layar digambar di gabung.py memakai sudut.json
     kampung('siang',1);h=rikigede();hadap(h,.0,-.03,pi);hp_=hpn(None,1.,.9,(.62,.60,.56));hp_.location=HPS['p'];hp_.rotation_euler=HPS['e'];muka((-.7,-.2,2.1),HPS['p'],7,.7,(1,.88,.74));up()
     X_=hp_.matrix_world
     def upd(t):
-        kt=.004*sn(t*9)*(t<W('kirim'));P0=li(h,X_@V((.012,.034,-.122)));n_=ld(h,X_.to_3x3()@V((0,-1,0)));a_=ld(h,X_.to_3x3()@V((-.10,.06,1)));pos(h,neck=(-.35,0,0),head=(-.6,0,0),**{'hand.R':(tuple(P0),(-.7,.8,-.9),tuple(a_),tuple(n_)),'curl.R':(.0,.10,.10,.10,.12)});h.headobj_=0
+        kt=.004*sn(t*9)*(t<W('kirim'));P0=li(h,X_@V((.012,.056,-.118)));n_=ld(h,X_.to_3x3()@V((0,-1,0)));a_=ld(h,X_.to_3x3()@V((-.10,.06,1)));pos(h,neck=(-.35,0,0),head=(-.6,0,0),**{'hand.R':(tuple(P0),(-.7,.8,-.9),tuple(a_),tuple(n_)),'curl.R':(.0,.10,.10,.10,.12)});h.headobj_=0
         up();geser((.0,.150,1.610),(.0,.162,1.602),HPS['p']+V((0,0,-.004)),HPS['p']+V((0,0,-.002)),st(t,0,W('L_H1')),52,HPS['p'],4.,t,.0015)
     return upd
 @shotnya('H2')

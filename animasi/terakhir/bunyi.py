@@ -32,7 +32,7 @@ def audio():
     m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',HERE+'sfx/lagu.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float);LG=np.zeros((n,2));i=int(LAGU*SR)
     if i>=0:y=m[i:i+n]
     else:y=np.concatenate([np.zeros((-i,2)),m])[:n]
-    LG[:len(y)]=y;i=int((S0['H2']+1.6)*SR);y=m[int(.0*SR):][:n-i].copy();k=int(1.2*SR);y[:k]*=np.linspace(0,1,k)[:,None];LG[i:i+len(y)]+=y*1.35   # piano pembuka kembali di adegan penutup
+    LG[:len(y)]=y;i=int((S0['H2']+.25)*SR);y=m[int(.0*SR):][:n-i].copy();k=int(1.2*SR);y[:k]*=np.linspace(0,1,k)[:,None];LG[i:i+len(y)]+=y*1.6   # piano pembuka kembali di adegan penutup
     LG/=np.sqrt((m[60*SR:120*SR]**2).mean())/.105
     K_=lambda *p:np.interp(tm,[q[0] for q in p],[q[1] for q in p])
     LG*=K_((0,0),(1.0,.9),(S0['B1'],1.),(S0['D1'],1.),(S0['D1']+1.6,.62),(S0['D3'],.70),(S0['D4'],1.0),(S0['D4']+1.9,.95),(S0['E0']+.1,.10),(S0['E0']+1.2,.10),(S0['E1'],.75),(S0['F1'],1.),(S0['F3'],.70),(S0['G1'],.95),(TOT-1.3,1),(TOT-.05,0))[:,None]

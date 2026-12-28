@@ -62,7 +62,7 @@ def debu(n,p0,sd,s0=.05,c=(.55,.30,.17)):
             g=s*(.5+2.*(1-math.exp(-3*t)))*(1-t/1.1)**.6;o.location=V(p or p0)+v*(1-math.exp(-4*t))*.55;o.scale=(g,)*3
     return f
 def butir(h,sisi=1):   # air mata menyusuri pipi
-    m=mat('airm',(.80,.90,1),.03,coat=1,emit=.15);bsdf(m).inputs['Alpha'].default_value=.55;R_=h.K.R;o=sph('air',(0,0,-5),R_*.060,m,(.8,.6,1.25));jl_=[sph('air2',(0,0,-5),R_*.030,m,(.7,.5,1)) for _ in range(5)]
+    m=mat('airm',(.80,.90,1),.03,coat=1,emit=.15);bsdf(m).inputs['Alpha'].default_value=.55;R_=h.K.R;o=sph('air',(0,0,-5),R_*.060,m,(.8,.6,1.25));jl_=[sph('air2',(0,0,-5),R_*.030,m,(.7,.5,1)) for _ in range(0)]
     def f(u):
         if u<=0:[setattr(q,'location',(0,0,-5)) for q in [o]+jl_];return
         F=h.K.F

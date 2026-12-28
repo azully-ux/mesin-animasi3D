@@ -57,7 +57,7 @@ def kelapa(x,y,h=6.5,s=1.,cond=.5,sd=0,m=None):
         for j in range(N):
             q=pv+d*L/N;d=(d+V((0,0,-.135-.02*j*.6))).normalized();sd_=d.cross(V((0,0,1))).normalized();w=.52*s*sn(pi*min(1,.12+j/N*.95))**.7
             for g in(-1,1):
-                for e in(0,.5):p=pv.lerp(q,e);b=len(vs);u=(sd_*g+d*.55+V((0,0,-.42))).normalized();vs+=[p,p+d*.055*s,p+u*w];fs.append((b,b+1,b+2));co+=[rg.random()*.6+.1*j/N]*3
+                for e in(0,.5):p=pv.lerp(q,e);b=len(vs);u=(sd_*g+d*.55+V((0,0,-.42))).normalized();vs+=[p,p+d*.085*s,p+u*w];fs.append((b,b+1,b+2));co+=[rg.random()*.6+.1*j/N]*3
             pv=q
     jala('klp',vs,fs,m or daunm('dklp',(.028,.075,.016),(.12,.22,.035)),col=co);[sph('bk',T_+V((.16*s*cs(i*1.6),.16*s*sn(i*1.6),-.16*s)),.10*s,mat('bklp',(.16,.22,.05),.6)) for i in range(4)]
 def pisang(x,y,s=1.,sd=0):
@@ -105,7 +105,7 @@ def masjid(x,y,s=1.,nyala=2.2):
 def tiang(x,y,h=5.6):b=mat('tlk',(.18,.16,.15),.8);cyl('tl',(x,y,h/2),.075,h,b,r2=.055,bev=0,N=12);box('pl',(x,y,h-.35),(1.1,.08,.08),b,0);return (x,y,h-.32)
 def kabel(A,B_,tn=.5):
     m=mat('kblh',(.02,.018,.02),.6)
-    for o in(-.45,0,.45):batang(lengkung((A[0]+o,A[1],A[2]),(B_[0]+o,B_[1],B_[2]),-tn,10),.011,.011,m,5)
+    for o in(-.45,0,.45):batang(lengkung((A[0]+o,A[1],A[2]),(B_[0]+o,B_[1],B_[2]),-tn,10),.019,.019,m,6)
 def burung(n=7,p=(-6,38,11),sd=2):   # kawanan burung pulang
     rg=random.Random(sd);m=mat('brg',(.03,.02,.03),1);L=[]
     for i in range(n):o=ob('br',[(-.5,0,.16),(0,-.1,0),(0,.12,0),(.5,0,.16)],[(0,1,2),(1,3,2)],m,None,False);L.append((o,V((-abs(i-n/2)*.9+rg.uniform(-.3,.3),0,(i-n/2)*.55+rg.uniform(-.3,.3))),rg.random()*6))

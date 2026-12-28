@@ -20,10 +20,10 @@ def hang(L,t,p0):   # posisi bola parabola
 # ---------- pembuka ----------
 @shotnya('A1')
 def _():
-    kampung('sore');mangga();bb=burung(7,(-7,38,13));h=riki();B=bola();gawang(1.75,.62,.95,k=(0,0));hadap(h,-.18,1.55,.16);muka((-1.5,-1.0,1.7),(-.1,1.5,.6),30,1.5);muka((1.6,2.6,1.6),(-.1,1.5,.75),26,.7,(1,.48,.20));d=W('L_A1')
+    kampung('sore');mangga();bb=burung(7,(-7,38,13));h=riki(.075);B=bola();gawang(1.70,.34,.70,k=(0,0));hadap(h,-.18,1.55,.16);muka((-1.5,-1.0,1.7),(-.1,1.5,.6),30,1.5);muka((1.6,2.6,1.6),(-.1,1.5,.75),26,.7,(1,.48,.20));d=W('L_A1')
     def upd(t):
         bb(t);n=sn(t*1.7);s=st(t,W('N2')-.3,W('N2')+.9);u=uk(h);lh=-.10*st(t,1.2,2.4)+.42*s;duduk(h,.56,.02,neck=(.05+.10*s,0,lh*.5),head=(.02+.12*s,.05*s,lh*.5),spine=(.36+.012*n,0,0),root=((0,0,-(u['hz']-.105)+.003*n),(-.06,0,0)),**pegangbola(h,B,(0,u['s'].y-.335*u['L']-.10,u['hz']+.62*(u['s'].z-u['hz'])-(u['hz']-.105)),1.),merem=kedip(1,t),senyum=.18-.38*s,cemas=.25+.55*s,naik=.12,look=(.25*lh,-.10-.18*s))
-        B.location=h.o.matrix_world@V((0,u['s'].y-.335*u['L']-.10,u['hz']+.62*(u['s'].z-u['hz'])-(u['hz']-.105)));up();q=ez(min(1,t/d));geser((.75,-3.4,.62),(.22,-1.55,.72),(.35,1.6,1.22),(.06,1.55,.72),q,36,(-.18,1.5,.6),2.4,t,.006)
+        B.location=h.o.matrix_world@V((0,u['s'].y-.335*u['L']-.10,u['hz']+.62*(u['s'].z-u['hz'])-(u['hz']-.105)));up();q=ez(min(1,t/d));geser((.62,-2.35,.58),(.12,-.85,.70),(.26,1.6,1.00),(.02,1.55,.66),q,36,(-.18,1.5,.6),2.4,t,.006)
     return upd
 # ---------- dulu ----------
 @shotnya('B1')
@@ -90,7 +90,7 @@ def _():   # main ramai, kamera rendah
         for h,dx,dy,fr,sd,kk in((K,-.42,.22,14,0,{}),(R,-.80,.62,15.5,1,{}),(U,-1.30,-.15,19,2.4,dict(cemas=.4))):
             hadap(h,pb.x+dx+.06*sn(t*3+sd),pb.y+dy,1.35+.25*sn(t*2+sd));lari(h,t*fr+sd,.85,senyum=.9,buka=.5+.2*sn(t*7+sd),naik=.4,merem=kedip(sd,t),**kk)
         gy=sn(t*7);u=uk(T);hadap(T,-.2+.35*sn(t*2.6),3.95,-.15);pos(T,root=((0,0,-.12*u['T']+.05*abs(gy)),(.14,0,0)),head=(-.1,0,-.2),buka=.6,senyum=.5,belo=.4,naik=.5,**{'hand.L':tgn(T,'.L',.85,-.25,.25+.12*gy,(.4,.4,-1),(.4,-.2,1),(0,-1,0)),'hand.R':tgn(T,'.R',.85,-.25,.25-.12*gy,(.4,.4,-1),(.4,-.2,1),(0,-1,0)),'curl.L':.05,'curl.R':.05,'foot.L':((u['hx']+.12,0,u['fz']+.05*abs(gy)),(.6,-1,0),(0,0,.3)),'foot.R':((-u['hx']-.12,0,u['fz']+.05*abs(gy)),(-.6,-1,0),(0,0,-.3))})
-        up();w=st(t,0,W('L_C1b'));geser((-.55,-2.5,.40),(.35,-2.25,.48),(-.55,2.1,.98),(.15,2.2,1.0),w,27,mata(K),3.2,t,.012)
+        up();w=st(t,0,W('L_C1b'));geser((-.55,-1.9,.40),(.35,-1.7,.48),(-.50,2.1,.86),(.25,2.2,.88),w,31,mata(K),3.2,t,.012)
     return upd
 @shotnya('C2')
 def _():   # Dika gocek, Ucup kegocek muter
@@ -174,8 +174,8 @@ def _():   # semua ketawa, Ucup sampai guling
         s=st(t,.75,1.35);k=dikepala(T,'.L',0);g=lambda q:tgn(T,q,.02,-.45,-.58,(1,.3,-.2),(-1,-.1,0),(0,1,0))
         if s<.5:pos(T,**{**k,**dikepala(T,'.R',0)},head=(-.1,.05*sn(t*9),.2),cemas=.8*(1-s),marah=.0,buka=.25+.2*s,senyum=-.3+1.*s,gembung=.7*s,naik=.4,look=(.3,.2))
         else:ngakak(T,t,3.7,**{'hand.L':g('.L'),'hand.R':g('.R')})
-        uu=uk(U);U.o.location=(-.16+.04*sn(t*5),1.02,.075);U.o.rotation_euler=(-pi/2+.02*sn(t*17),.25*sn(t*3.4),1.25);kk=sn(t*13);U.pose({'neck':(.18,0,0),'head':(.12+.05*sn(t*17),.1*sn(t*4),.35),'spine':(.18,0,0),'hand.L':tgn(U,'.L',-.05,-.40,-.55,(1,.3,-.2),(-1,-.1,0),(0,1,0)),'hand.R':tgn(U,'.R',.0,-.42,-.50,(1,.3,-.2),(-1,-.1,0),(0,1,0)),'curl.L':.3,'curl.R':.3,'foot.L':((uu['hx'],-.42*uu['T'],uu['hz']-(.62+.12*kk)*uu['T']),(.2,-1,.2),(-.5,0,0)),'foot.R':((-uu['hx'],-.42*uu['T'],uu['hz']-(.62-.12*kk)*uu['T']),(-.2,-1,.2),(-.5,0,0)),'senang':1,'senyum':1,'buka':.75+.25*abs(sn(t*9)),'naik':.5})
-        up();geser((.10,-2.35,.72),(.0,-1.95,.76),(0,1.9,.76),(0,1.8,.74),st(t,0,W('L_C8')),30,mata(R),3.4,t,.007)
+        uu=uk(U);U.o.location=(.02+.04*sn(t*5),1.02,.075);U.o.rotation_euler=(-pi/2+.02*sn(t*17),.25*sn(t*3.4),1.25);kk=sn(t*13);U.pose({'neck':(.18,0,0),'head':(.12+.05*sn(t*17),.1*sn(t*4),.35),'spine':(.18,0,0),'hand.L':tgn(U,'.L',-.05,-.40,-.55,(1,.3,-.2),(-1,-.1,0),(0,1,0)),'hand.R':tgn(U,'.R',.0,-.42,-.50,(1,.3,-.2),(-1,-.1,0),(0,1,0)),'curl.L':.3,'curl.R':.3,'foot.L':((uu['hx'],-.42*uu['T'],uu['hz']-(.62+.12*kk)*uu['T']),(.2,-1,.2),(-.5,0,0)),'foot.R':((-uu['hx'],-.42*uu['T'],uu['hz']-(.62-.12*kk)*uu['T']),(-.2,-1,.2),(-.5,0,0)),'senang':1,'senyum':1,'buka':.75+.25*abs(sn(t*9)),'naik':.5})
+        up();geser((.10,-2.05,.72),(.0,-1.6,.76),(0,1.9,.76),(0,1.8,.74),st(t,0,W('L_C8')),30,mata(R),3.4,t,.007)
     return upd
 if os.path.exists(RT+'adegan2.py'):exec(compile(open(RT+'adegan2.py').read(),'adegan2','exec'))
 upd=LAPS[sys.argv[1]]()

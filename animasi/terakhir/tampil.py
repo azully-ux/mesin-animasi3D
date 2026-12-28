@@ -21,14 +21,20 @@ KCL=(1.20,1.05,1.01,.97,1.10,.018)
 WRNA={**{k:KCL for k in('A1','B1','B3','C1','C1b','C2','C3','C4','C5','C6','C7','C8','B2')},**{k:(1.20,1.05,1.0,1.02,1.10,.022) for k in('D1','D2','D3','D4')},'E0':(.72,.99,1.0,1.04,1.08,.02),'E1':(.74,1.0,1.0,1.03,1.08,.02),'E2':(.72,.99,1.0,1.04,1.08,.02),'E3':(.98,1.0,1.0,1.03,1.10,.02),'F1':(1.05,1.0,1.0,1.05,1.12,.025),'F2':(1.05,1.0,1.0,1.05,1.12,.025),'F3':(1.02,1.02,1.0,1.03,1.12,.03),**{k:(1.02,1.04,1.01,.97,1.10,.018) for k in('G1','G2','G3','G4','H1','H2')},'I1':(1.02,1.03,1.0,.98,1.09,.018),'I1k':(1.25,1.09,1.02,.92,1.08,.03)}
 BLM=skia.ColorFilters.Matrix([1.6,0,0,0,-.86,0,1.45,0,0,-.86,0,0,1.3,0,-.86,0,0,0,1,0])
 ALIH={'B1':(.55,'terang'),'E0':(.70,'larut'),'F1':(.45,'larut'),'G1':(.95,'hitam'),'I1':(.50,'larut'),'F2':(.25,'larut')}
+@functools.lru_cache(4)
+def jadi(sh,f):   # gambar sudah diwarnai + pendar, disimpan supaya tidak dihitung ulang
+    im=gb(sh,f)
+    if im is None:return
+    s=skia.Surface(W,H);c=s.getCanvas();R_=skia.Rect.MakeWH(W,H);c.drawImageRect(im,R_,skia.SamplingOptions(skia.CubicResampler.CatmullRom()),skia.Paint(ColorFilter=skia.ColorFilters.Matrix(_mat(*WRNA[sh]))))
+    if sh!='H1':q=skia.Surface(270,480);q.getCanvas().clear(0xFF000000);q.getCanvas().drawImageRect(im,skia.Rect.MakeWH(270,480),skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(ImageFilter=skia.ImageFilters.Blur(7.5,7.5,skia.TileMode.kClamp,skia.ImageFilters.ColorFilter(BLM))));c.drawImageRect(q.makeImageSnapshot(),R_,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(BlendMode=skia.BlendMode.kScreen))
+    return s.makeImageSnapshot()
 def lukis(c,sh,t,al=1.):
-    ts,du,z0,z1=next((s[1],s[2],s[3],s[4]) for s in SH if s[0]==('I1' if sh=='I1k' else sh));u=t-ts;im=gb(sh,int(max(0,u-(LB if sh not in('H1','A1','F2') else 0))*24+1e-4))
+    ts,du,z0,z1=next((s[1],s[2],s[3],s[4]) for s in SH if s[0]==('I1' if sh=='I1k' else sh));u=t-ts;im=jadi(sh,int(max(0,u-(LB if sh not in('H1','A1','F2') else 0))*24+1e-4))
     if im is None:return
     z=(z0+(z1-z0)*ease(u/du))*1.012;c.save();al<1 and c.saveLayerAlpha(None,int(255*al));c.translate(540,960);c.scale(z,z);c.translate(-540,-960);k=max(W/im.width(),H/im.height());R_=skia.Rect.MakeXYWH(540-im.width()*k/2,960-im.height()*k/2,im.width()*k,im.height()*k)
-    c.drawImageRect(im,R_,skia.SamplingOptions(skia.CubicResampler.CatmullRom()),skia.Paint(ColorFilter=skia.ColorFilters.Matrix(_mat(*WRNA[sh]))))
+    c.drawImageRect(im,R_,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint())
     if sh=='H1' and SD:
         x=min(len(SD)-1.001,max(0,u*24));i=int(x);q=[[SD[i][j][m]*(1-x+i)+SD[i+1][j][m]*(x-i) for m in(0,1)] for j in range(4)];M_=skia.Matrix();M_.setPolyToPoly([skia.Point(0,0),skia.Point(LW,0),skia.Point(LW,LH),skia.Point(0,LH)],[skia.Point(*p) for p in q]);c.save();c.concat(M_);c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeWH(LW,LH),26,26),True);gambar(c,u,WK,None);c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([(0,0),(LW,LH)],[0x1CFFFFFF,0x00FFFFFF,0x12000000],[0,.4,1])));c.restore()
-    else:c.drawImageRect(im,R_,skia.SamplingOptions(skia.FilterMode.kLinear),skia.Paint(BlendMode=skia.BlendMode.kScreen,ImageFilter=skia.ImageFilters.Blur(30,30,skia.TileMode.kDecal,skia.ImageFilters.ColorFilter(BLM))))
     al<1 and c.restore();c.restore()
 def frame(n):
     t=(n+.5)/FPS;i=max(k for k,x in enumerate(SH) if x[1]<=t);sh,ts,du,z0,z1=SH[i];u=t-ts;s=skia.Surface(W,H);c=s.getCanvas();c.clear(0xFF000000)
