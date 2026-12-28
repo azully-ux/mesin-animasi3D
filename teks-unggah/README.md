@@ -22,3 +22,6 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Racta Part 1](14-racta-part-1.md) | Kenalin, Ini Racta. Dia Cuma Kurir... 📦 (Part 1) #shorts | Baru |
 | [Racta Part 2](15-racta-part-2.md) | Racta Kejepit di Lantai 5... Terus Lampunya Mati 😨 (Part 2) #shorts | Baru |
 | [Salah Nepuk Pundak](<Kalo Kamu Salah Nepuk Pundak Orang.md>) | Lihat filenya | Dari sesi lain |
+| [Salah Naik Ojol](16-salah-naik-ojol.md) | Kalo Kamu Salah Naik Ojol 😭 #shorts | Dari chat |
+| [Salaman Dikacangin](17-salaman-dikacangin.md) | Dikira Ngajak Salaman, Ternyata... 😭 #shorts | Dari chat |
+| [Jalan Mundur (Masuk Video Joget)](18-jalan-mundur.md) | Kalo Kamu Masuk Video Joget Orang, Jalan Mundur Aja 😭 #shorts | Dari chat |
