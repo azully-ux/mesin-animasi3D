@@ -15,7 +15,7 @@ def tempat(isi=(),sd=5,lalu=(),orang=1,kosong=(-19,12)):
     for q in isi:
         if q[0]=='mart':box('isi',(4.42,q[1],.052),(.27,8.6,.09),mat('mml2',(.62,.61,.59),.8),0)
 def tukangjoget():   # tiga orang
-    a=pria('jg1',[('head/head-round',.4)],-.1,.0,(.64,.46,.35),'short02','male_casualsuit02',(.85,.20,.42),(.10,.12,.20));tempel(a,3);b=istri();c=pria('jg3',[('head/head-oval',.4)],.25,.0,(.58,.41,.31),'short01','male_casualsuit03',(.12,.55,.62),(.12,.10,.09));tempel(c,2);return [a,b,c]
+    a=pria('jg1',[('head/head-round',.4)],-.1,.0,(.64,.46,.35),'short02','male_casualsuit02',(.85,.20,.42),(.10,.12,.20));tempel(a,3);b=istri();c=pria('jg3',[('head/head-oval',.4)],.25,.0,(.58,.41,.31),'short01','male_casualsuit03',(.42,.20,.58),(.12,.10,.09));tempel(c,2);return [a,b,c]
 def batang(p,q,r,m,par,r2=None):   # batang lurus dari p ke q
     p,q=V(p),V(q);d=q-p;o=cyl('bt',(p+q)/2,r,d.length,m,r2=r2,bev=0,N=14,par=par);o.rotation_mode='QUATERNION';o.rotation_quaternion=d.to_track_quat('Z','Y');return o
 def tripod(u,v,rz=pi,H=1.16):   # tripod hape: tiga kaki melebar ke bawah, tiang, penjepit, hape tegak; layar menghadap -y lokal
@@ -29,7 +29,7 @@ def tripod(u,v,rz=pi,H=1.16):   # tripod hape: tiga kaki melebar ke bawah, tiang
 def sayur():
     h=pria('syr',[('head/head-square',.4)],.3,.35,(.54,.38,.28),'short04','male_casualsuit03',(.16,.36,.16),(.13,.12,.14),abu=.2);tempel(h,3);return h
 def gerobak(u,v=.62):
-    e=lk(u,v);b=mat('gsy',(.06,.36,.62),.4,coat=.4);k=wood('kayug',(.35,.17,.06),(.48,.26,.10));bx=lambda n,l,q,mm,b_=.01,**kw:box(n,l,q,mm,b_,par=e,**kw)
+    e=lk(u,v);b=mat('gsy',(.80,.27,.04),.4,coat=.4);k=wood('kayug',(.35,.17,.06),(.48,.26,.10));bx=lambda n,l,q,mm,b_=.01,**kw:box(n,l,q,mm,b_,par=e,**kw)
     bx('b',(0,0,.62),(1.45,.62,.42),b);bx('mj',(0,0,.85),(1.55,.72,.04),k);[bx('t',(x,y,1.45),(.04,.04,1.2),k) for x in(-.70,.70) for y in(-.28,.28)]
     c1=mat('td1',(.96,.72,.08),.8);c2=mat('td2',(.95,.94,.90),.8)
     for i in range(10):x0=-.92+.184*i;ob('at',[V((x,y,z)) for x in(x0,x0+.184) for y,z in((-.62,1.98),(0,2.26),(.55,1.98))],[(0,3,4,1),(1,4,5,2)],c1 if i%2 else c2,e,False);ob('rb',[V((x0,-.62,1.98)),V((x0+.184,-.62,1.98)),V((x0+.184,-.62,1.84)),V((x0+.092,-.62,1.79)),V((x0,-.62,1.84))],[(0,4,3,2,1)],c1 if i%2 else c2,e,False)

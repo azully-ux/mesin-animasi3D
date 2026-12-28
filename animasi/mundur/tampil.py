@@ -35,7 +35,7 @@ def bawah(c,sh,t,u,ts_=None):   # di bawah teks
         q=t-a
         if 0<=q<.16:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(150*(1-ease(q/.16))))))
     def tanya(v,x,y,sz=250):
-        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,0xFFFFCE2E,.5,18);c.restore()
+        if v>0:s=spring(v);c.save();c.translate(x,y);c.rotate(12+7*math.sin(t*6+x));c.scale(s,s);tulis(c,'?',0,80,sz,AKSEN,.5,18);c.restore()
     if sh=='F2':tanya(u-.55,300,420)
     if sh=='G2':tanya(u-.35,620,400)
     if sh=='A3':   # layar hape yang lagi merekam
