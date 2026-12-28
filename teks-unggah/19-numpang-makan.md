@@ -1,10 +1,10 @@
-# Numpang Makan di Kondangan Orang, Malah Disuruh Pidato
+# Numpang Makan (Kondangan)
 
-- Durasi: 1:37
-- Folder proyek: `animasi/kondangan/`
-- Thumbnail: `animasi/kondangan/thumbnail_NUMPANG_MAKAN.png`
+- **File video:** `NUMPANG_MAKAN_HD.mp4`
+- **Folder proyek:** `animasi/kondangan/`
+- **Status teks:** Teks dari chat, judulnya udah dipakai di YouTube
 
-## Judul (yang dipakai di YouTube)
+## Judul
 ```
 Numpang Makan di Kondangan Orang, Malah Disuruh Pidato 😭
 ```
@@ -36,3 +36,6 @@ A. Makan dulu, salaman belakangan
 B. Nambah rendang 3x
 C. Nggak kenal siapa-siapa, yang penting kenyang
 ```
+
+## Thumbnail
+![kondangan/thumbnail_NUMPANG_MAKAN.png](../animasi/kondangan/thumbnail_NUMPANG_MAKAN.png)
