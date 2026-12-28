@@ -19,7 +19,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet.
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
 
 Isi tiap proyek:
@@ -63,7 +63,8 @@ Part 1: kamu nemu remote pengatur waktu, lihat besok dapur gosong dan kamu udah 
 Pilihan Part 3: A tarik Mamah keluar, B teriak jangan masak, C kabur lagi.
 Rencana hasil (RAHASIA, jangan ditulis di judul/deskripsi/komen): A = Mamah selamat tapi kucing masih di dalam. B = Mamah nggak jadi masak, tapi bapak ronda dateng sambil ngerokok. C = temen masuk nolongin Mamah, makanya tangannya diperban.
 Aturan: yang megang remote nggak ikut berhenti.
-Part 3 = TAMAT (user minta). Draf cerita, BELUM disetujui: buka dengan hasil pilihan A/B/C, Mamah mencet pause di detik terakhir, kamu dan Mamah nyabut selang gas + buka pintu jendela, jam 19.00 aman, besok dapur bersih, ditutup lelucon "Udah mandi?" - "Mau Mamah puter ulang?".
+Part 3 = TAMAT, udah jadi (2 menit 1 detik). Penonton milih A: Mamah ditarik keluar, Oyen nginjek tombol kompor, Mamah pause pas api di depan tangan temen, 10 detik terakhir beresin gas, jam 19.00 selamat, dua remote terbang jadi cahaya, besoknya lelucon remote TV. Serial ini SELESAI, jangan bikin lanjutan kecuali user minta.
+Di `remote3/`: adegan malam otomatis kaos kuning, adegan pagi (F*, G*) kaos biru langit (diatur di `set.py`). `dunia.py` diambil dari `remote2`, tambahannya di `dunia3.py` (Oyen berdiri, api volumetrik, remote TV). `perban/` = potongan gambar Part 1 buat kilas balik. Nama penonton di `tampil.py` (`KOM`): cuma @username publik, tanpa foto, hapus kalau orangnya minta.
 
 ## Herlambang (6 part, Part 1 jadi)
 Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
@@ -71,11 +72,12 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 
 ## Pelajaran penting
 - Kalau suara satu kalimat diganti, jangan render ulang: cocokin tempo gambar yang ada ke suara baru (contoh `alat/tempo.py`).
+- Api: pakai `api_()` di `remote3/dunia3.py` (volumetrik). Api dari mesh biasa kelihatan kayak kertas.
 - Orang lari di trotoar, bukan di tengah jalan. Barang yang dibawa harus beneran digenggam (`jinjing`, `pegang` di `remote2/dunia.py`). Cek tangan dari dekat sebelum render final.
 - Pilihan akhir harus sekonkret Part 1. Jangan pakai tombol misterius atau twist yang bikin bocil bingung.
 - Nama variabel global di `adegan.py` bisa ketimpa bagian akhir `set.py`. Pakai nama yang unik.
-- `kata.json` untuk N1 dan K2 di `remote2` disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
+- `kata.json` untuk N1 dan K2 di `remote2`, sama M6 dan M7 di `remote3`, disetel tangan. `selaras.py` bakal nimpa, jadi simpan dulu.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1 dan P2.
-- Berikutnya: Percepat Waktu P3 (tunggu hasil pilihan penonton), Herlambang P2, Racta (nunggu suara asli).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat).
+- Berikutnya: Herlambang P2, Racta (nunggu suara asli).
