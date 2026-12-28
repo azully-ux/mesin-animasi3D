@@ -194,3 +194,9 @@ elif shot[:2]=='TS':   # cek tempat
 elif shot=='XFT':   # foto keluarga di dinding (Rio ikut difoto di tengah)
     N1['full']=1;S.render.resolution_x=1040;S.render.resolution_y=744;box('ltr',(0,.6,1.5),(6,.05,4),mat('ltr',(.20,.36,.50),.9),0);light('AREA',(-1.2,-2.4,2.6),(0,0,1.2),90,1.2,(1,.96,.9));light('AREA',(1.4,-2.2,1.6),(0,0,1.2),40,1.2,(.9,.95,1));h=kamu();I=mamah();r_=rio();I.o.location=(.52,.08,0);r_.o.location=(-.02,-.10,0);h.o.location=(-.62,.12,0)
     def upd(t):diri(I,spine=(0,0,-.1),head=(0,.10,-.12),senyum=1.3,jaw=.12,naik=.4);diri(r_,head=(-.03,0,0),senyum=1.5,jaw=.25,naik=.6);diri(h,head=(.05,-.12,.35),senyum=-.9,cemas=-.7,lid=.35,look=(.12,0));cam((0,-3.1,1.40),(0,0,1.30),58,None)
+elif shot=='XTN':   # gambar thumbnail
+    N1['full']=1;rumah('sore',jam=(8,0),pintu=0);pagi();redup(.3);[setattr(q,'hide_render',True) for o in list(S.objects) if o.name[:2]=='jb' for q in o.parent.children_recursive];h=kamu();I=mamah();r_=rio();h.o.location=(-.02,.28,-.20);I.o.location=(-.33,.86,.14);I.o.rotation_euler=(0,0,.25);r_.o.location=(.38,.92,.02);r_.o.rotation_euler=(0,0,-.12);light('AREA',(.4,-1.5,2.2),(0,.6,1.4),46,.8,(1,.95,.88));light('AREA',(1.1,.2,2.5),(.44,.92,1.5),22,.3,(1,.92,.62))
+    def upd(t):
+        diri(I,spine=(.10,0,.05),neck=(.03,0,0),head=(-.06,.08,-.02),jaw=1.05,naik=1.1,cemas=-1.2,lid=-.5,**{**PINGR,'hand.L':((.33,-.30,1.50),(1,.4,-.6),(.92,-.20,.10),(-.1,-.1,-1)),'curl.L':TJ})
+        diri(h,spine=(.02,0,0),neck=(.02,0,0),head=(.02,-.10,.0),jaw=.35,senyum=-1.0,naik=1.5,cemas=1.2,lid=-.65,look=(.10,.10),**{'hand.L':((.10,-.20,1.46),(1,.4,-.4),(-.12,.10,1.),(-.9,.3,0)),'hand.R':((-.10,-.20,1.46),(-1,.4,-.4),(.12,.10,1.),(.9,.3,0)),'curl.L':.12,'curl.R':.12} if 0 else {})
+        diri(r_,spine=(-.05,0,.05),neck=(0,0,0),head=(-.08,.12,-.06),senyum=.75,jaw=.04,naik=.9,lid=.08,**PING,**{'hand.R':DG});cam((.02,-1.30,1.50),(.02,.6,1.50),46,None)

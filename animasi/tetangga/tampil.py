@@ -46,4 +46,4 @@ def bawah(c,sh,t,u):
     v=t-KOMEN;c.save();c.translate(540,300);k=.85+.15*spring(v)+.012*math.sin(t*6);c.scale(k,k);tulis(c,'Siapa RIO',0,0,150,0xFFFFFFFF,.5,17,ease(v/.12));tulis(c,'di hidup lu?',0,140,150,AKSEN,.5,17,ease(v/.12));c.restore()
     v=t-SUB
     if v>0:kl=.55;on=v>kl;sc=spring(v)*(1-.10*math.exp(-((v-kl)/.06)**2));c.save();c.translate(540,1640);c.scale(sc,sc);kotak(c,-270,-58,540,132,66,0x70000000);kotak(c,-270,-66,540,132,66,0xFF3A3F47 if on else 0xFFE5152B);tulis(c,'SUBSCRIBED' if on else 'SUBSCRIBE',0,22,64,0xFFFFFFFF,.5);c.restore()
-GIGI=(600,760)
+GIGI=(512,765)

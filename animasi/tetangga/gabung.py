@@ -8,7 +8,7 @@ TX=dict(N1='Di hidup kamu, / ada *satu *orang / yang *nggak *pernah *salah.',N2=
  N6='Sampai suatu sore, / kamu disuruh / ke *rumahnya.',N7='Tunggu. / *Anak *sebelah itu... / *kamu.',N8='Ternyata selama ini / mereka *bangga.',N9='Cuma, ngomongnya / ke *orang *lain.',N10='Siapa nama *Rio / di hidup *lu? / Tulis di *komen!',
  K1='Hmm... / *lima menit lagi, Mah.',K2='Gua *benci banget / sama tuh anak.',K3='Lah... / *elu juga?',K4='Mah, / aku *pulang!',
  M1='*Tuh *liat *Rio! / Jam segini / udah *nyapu!',M2='Rio aja dapet / *sembilan *lima!',M3='Rio mah, abis makan / langsung *cuci *piring!',M4='Rio napasnya / *nggak *berisik!',M5='Nih, anterin / ke rumah *Rio. / Sekalian *belajar / dari dia!',M6='Anak saya mah / *baik banget, Bu. / Saya *bangga sama dia.',M7='Dari mana aja? / *Tuh *liat *Rio, / jam segini / udah *mandi!',
- R1='Oh... / jadi *elu orangnya.',R2='Gua *belum *mandi, / Tante.',L1='*Contoh tuh / *anak *sebelah! / Dia mah nggak pernah / *ngebantah!',L2='Sama, Bu. / Saya juga *bangga banget / sama anak saya.')
+ R1='Oh... / jadi *elu orangnya.',R2='Aku *belum *mandi, / Tante.',L1='*Contoh tuh / *anak *sebelah! / Dia mah nggak pernah / *ngebantah!',L2='Sama, Bu. / Saya juga *bangga banget / sama anak saya.')
 def suku(w):
     w=w.lower();return {'s.pd.':3,'spp-nya':4}.get(w.strip('*!'),max(1,len(re.findall('[aiueo]+' if 'ai' in w or 'au' in w else '[aiueo]',w))))
 _au={}
@@ -179,7 +179,7 @@ def frame(n):
                 sp=spring(v);al=ease(v/.09)*(1-out);sc=.72+.28*sp-.08*out;jx=6*math.sin(t*88) if big and v<.5 else 0;c.save();c.translate(X+w_/2+jx,26*(1-min(1,sp))-14*out);c.scale(sc,sc);col=AKSEN if q[1] else 0xFFFFFFFF;y=size*.35
                 if '☠' in q[0]:c.scale(1+.25*math.exp(-5*max(0,v)),1+.25*math.exp(-5*max(0,v)));c.rotate(9*math.exp(-3*v)*math.sin(v*16));c.saveLayerAlpha(None,int(255*al));c.drawString(q[0][:1],-w_/2,y,fe,skia.Paint(AntiAlias=True));c.restore();c.restore();X+=w_+gp;continue
                 c.saveLayerAlpha(None,int(255*al));c.drawString(q[0],-w_/2,y+5,fn,skia.Paint(AntiAlias=True,Color=0xB0000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,9),Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=9))
-                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=10,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
+                c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=0xFF15110F,Style=skia.Paint.kStroke_Style,StrokeWidth=17,StrokeJoin=skia.Paint.kRound_Join));c.drawString(q[0],-w_/2,y,fn,skia.Paint(AntiAlias=True,Color=col));c.restore();c.restore()
             X+=w_+gp
         c.restore()
     return s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)

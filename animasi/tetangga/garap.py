@@ -13,4 +13,4 @@ if 'n' in os.environ.get('CEK',''):sys.exit()
 def r(q):
     s,f=q;e={**os.environ,'O':O,'PC':os.environ.get('PC','75'),'SPP':os.environ.get('SPP','4'),'TH':'1','OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1'};e.update({'LB':os.environ.get('LBS','24')} if f=='LB' else {'FR':','.join(map(str,f))})
     c=subprocess.run(['python3','set.py',s,'0','0',O],env=e,capture_output=True,text=True);print(s,len(f),c.returncode,round(time.time()-t0),'' if c.returncode==0 else c.stderr[-400:],flush=True)
-ThreadPool(4).map(r,sorted(J,key=lambda q:-len(q[1])),chunksize=1);print('SELESAI',flush=True)
+ThreadPool(4).map(r,sorted(J,key=lambda q:-99 if q[1]=='LB' else -len(q[1])),chunksize=1);print('SELESAI',flush=True)

@@ -25,8 +25,9 @@ O_('M6',.15);e=sela('M6','saya','E2');adegan('E3',e+.35,1.,1.08);adegan('E2b',O_
 O_('N8',.25);adegan('E4',O_('N9',WK['N8']+D('N8')+.25)+.75,1.,1.10)
 # F: pulang
 ev('pintu',.02);adegan('F1',O_('K4',.45)+.35,1.,1.04);DIAM.append([t,0]);ev('jreng',.0,.6);adegan('F2',O_('M7',.10)+.20,1.,1.06)
-ev('kriuk',.35);WK['F3']=.55;adegan('F3',O_('R2',1.15)+.35,1.,1.03);ev('ting',.75);adegan('F4',1.45,1.,1.16);DIAM[-1][1]=t
+ev('kriuk',.35);WK['F3']=.55;adegan('F3',O_('R2',1.15)+.35,1.,1.03);ev('jangkrik',.05);adegan('F4',1.45,1.,1.16);DIAM[-1][1]=t
 G0=t;KOMEN=t+.12;O_('N10',.12);SUB=t+WK['N10']+D('N10')-.2;ev('jreng2',.02);ev('klik',WK['N10']+D('N10')+.35);adegan('G1',WK['N10']+D('N10')+1.6,1.,1.04)
+RM=dict(A2=[(0,0),(1.96,1.58)],A4=[(0,0),(1.2,1.2),(3.83,2.72)],A5=[(0,0),(1.3,1.3),(3.05,2.18)],B3=[(0,0),(2.77,2.18)],D1=[(0,0),(1.2,1.2),(4.18,3.25)],D2=[(0,0),(.72,.37),(1.3,.95),(2.10,1.65),(2.5,2.05),(3.42,2.68)],E3=[(0,0),(1.4,1.4),(3.69,2.46)],E4=[(0,0),(2.51,2.43),(5.3,4.90)])   # shot draf yang diregang ke suara asli
 GUB=S0_D1=next(s[1] for s in SH if s[0]=='D1')+WK['D1'];PZ.append((GUB,.08));TOT=t;S0={s[0]:s[1] for s in SH};LN={s[0]:s[2] for s in SH}
 if FR=='waktu':
     json.dump({k:float(D(k)) for k in TX},open(HERE+'durasi.json','w'));N['G1']=48;json.dump(N,open(HERE+'jumlah.json','w'));json.dump({**{k:round(v,3) for k,v in WK.items()},'_d':{s[0]:round(s[2],3) for s in SH}},open(HERE+'waktu.json','w'))
