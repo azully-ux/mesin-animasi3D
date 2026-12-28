@@ -16,7 +16,16 @@ def tempat(isi=(),sd=5,lalu=(),orang=1,kosong=(-19,12)):
         if q[0]=='mart':box('isi',(4.42,q[1],.052),(.27,8.6,.09),mat('mml2',(.62,.61,.59),.8),0)
 def tukangjoget():   # tiga orang
     a=pria('jg1',[('head/head-round',.4)],-.1,.0,(.64,.46,.35),'short02','male_casualsuit02',(.85,.20,.42),(.10,.12,.20));tempel(a,3);b=istri();c=pria('jg3',[('head/head-oval',.4)],.25,.0,(.58,.41,.31),'short01','male_casualsuit03',(.12,.55,.62),(.12,.10,.09));tempel(c,2);return [a,b,c]
-def tripod(u,v,rz=pi):e=cincinl((0,0,0),0);e.location=W(u,v);e.rotation_euler=(0,0,rz-pi/2);return e
+def batang(p,q,r,m,par,r2=None):   # batang lurus dari p ke q
+    p,q=V(p),V(q);d=q-p;o=cyl('bt',(p+q)/2,r,d.length,m,r2=r2,bev=0,N=14,par=par);o.rotation_mode='QUATERNION';o.rotation_quaternion=d.to_track_quat('Z','Y');return o
+def tripod(u,v,rz=pi,H=1.16):   # tripod hape: tiga kaki melebar ke bawah, tiang, penjepit, hape tegak; layar menghadap -y lokal
+    e=emp(W(u,v),rz-pi/2);hk=mat('trph',(.025,.025,.03),.4);ab=mat('trpa',(.55,.56,.60),.3,metal=.9);kr=mat('trpk',(.02,.02,.02),.9);zh=.62
+    for k in range(3):
+        f=2*pi*k/3+pi/2;c,s=cs(f),sn(f);a=V((.030*c,.030*s,zh));b=V((.30*c,.30*s,.025));m=a.lerp(b,.52);batang(a,m,.0135,hk,e);batang(m,b,.0095,ab,e);sph('kj',m,.017,hk,par=e);sph('kr',b,.020,kr,(1,1,.9),par=e);batang(V((0,0,zh-.24)),a.lerp(b,.42),.005,ab,e)
+    cyl('hb',(0,0,zh),.040,.075,hk,par=e);cyl('tg',(0,0,(zh+H-.12)/2-.12),.0115,H-.12-zh+.24,ab,par=e);cyl('kn',(0,0,zh+.055),.022,.035,hk,par=e);cyl('kp',(0,0,H-.13),.022,.05,hk,par=e)
+    box('jp',(0,.012,H),(.030,.016,.225),hk,.004,par=e);[box('jj',(0,-.004,H+q*.108),(.050,.040,.014),hk,.004,par=e) for q in(-1,1)]
+    box('hp',(0,-.008,H),(.098,.012,.200),mat('hpv2',(.05,.06,.09),.2,coat=1),.008,par=e);box('ly',(0,-.0148,H),(.088,.002,.186),mat('lyt',(.35,.55,.85),.15,emit=.8),0,par=e)
+    box('bm',(.024,.0,H+.066),(.036,.008,.046),mat('bmp',(.02,.02,.025),.25,coat=1),.004,par=e);[cyl('ln',(.024,.0055,H+.066+q*.011),.0085,.004,mat('lns',(.10,.14,.22),.05,coat=1),rot=(pi/2,0,0),par=e) for q in(-1,1)];return e
 def sayur():
     h=pria('syr',[('head/head-square',.4)],.3,.35,(.54,.38,.28),'short04','male_casualsuit03',(.16,.36,.16),(.13,.12,.14),abu=.2);tempel(h,3);return h
 def gerobak(u,v=.62):

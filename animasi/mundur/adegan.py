@@ -12,7 +12,7 @@ def topeng(h,on):
 UJ=(-.80,.02,.80)
 if sh in('A1','A2','A3','B1','C2','D1','E1','E2'):
     tempat([('mart',0,1)],orang=1);J_=tukangjoget();P_=mc();KR=emp();kresek(KR,.92);MV.append(KR)
-    if sh not in('A3','E2'):TP=tripod(0,-1.0);TP.scale=(.72,)*3
+    if sh not in('A3','E2'):TP=tripod(0,-.62)
     def jogets(t,k=1.,lihat=None,vs=(.85,.95,.85)):   # lihat: (u,v) yang ditatap
         for i,(h,u) in enumerate(zip(J_,UJ)):
             taruh(h,u,vs[i],0);p=joget(h,t,.035*i,k)
