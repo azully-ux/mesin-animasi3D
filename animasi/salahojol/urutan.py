@@ -1,7 +1,7 @@
 # ---------- urutan adegan Salah Naik Ojol ----------
 RM={};PKL=2.0
 # A: salah naik
-ev('naik',1.12);e=omong('N1a',t+.10)-t;ev('tok',1.45,.6);adegan('A1',e+.12,1.,1.04)
+ev('naik',1.12,.5);e=omong('N1a',t+.10)-t;ev('tok',1.45,.3);adegan('A1',e+.12,1.,1.04)
 e=omong('N1b',t+.10)-t;adegan('A2',e+.15)
 e=omong('N1c',t+.12)-t;tj(.12,.05);adegan('A3',e+.35,1.,1.08)
 # B: biasanya / bukan gitu
