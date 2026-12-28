@@ -1,3 +1,4 @@
+import sys as _s;_s.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN
 # ---------- lapisan di atas gambar ----------
 TX2=TF
 P_=lambda col:skia.Paint(AntiAlias=True,Color=col)
@@ -26,14 +27,14 @@ def bintang(c,x,y,r,rot,al=1.):
     p=skia.Path()
     for i in range(10):q=r if i%2==0 else r*.46;a=-math.pi/2+i*math.pi/5;(p.lineTo if i else p.moveTo)(q*math.cos(a),q*math.sin(a))
     p.close();c.save();c.translate(x,y);c.rotate(rot);c.drawPath(p,skia.Paint(AntiAlias=True,Color=0x80000000,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,12)))
-    c.drawPath(p,skia.Paint(AntiAlias=True,Color=0xFF8A5200,Style=skia.Paint.kStroke_Style,StrokeWidth=16,StrokeJoin=skia.Paint.kRound_Join));c.drawPath(p,skia.Paint(AntiAlias=True,Color=0xFFFFC91F,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=6,StrokeJoin=skia.Paint.kRound_Join));c.restore()
+    c.drawPath(p,skia.Paint(AntiAlias=True,Color=0xFF123A5C,Style=skia.Paint.kStroke_Style,StrokeWidth=16,StrokeJoin=skia.Paint.kRound_Join));c.drawPath(p,skia.Paint(AntiAlias=True,Color=AKSEN,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=6,StrokeJoin=skia.Paint.kRound_Join));c.restore()
 def miring(c,x,y,r,s):c.save();c.translate(x,y);c.rotate(r);c.scale(s,s)
 def bawah(c,sh,t,u):   # di bawah teks
     if MUN-.02<=t<MUN2:k=min(1,(t-MUN+.02)/.08);garisvhs(c,t,k);ikonmundur(c,540,330,.8+.2*spring(t-MUN),k)
     for a,g_,d_ in((MUN2,150,.16),(BSK,235,.30),(TGB,235,.30),(JPR,250,.40),(AKH,200,.30)):
         q=t-a
         if 0<=q<d_:c.drawPaint(skia.Paint(Color=skia.Color(255,255,255,int(g_*(1-ease(q/d_))))))
-    if sh=='E6' and u>.10:miring(c,800,430,12+7*math.sin(t*6),spring(u-.10));tulis(c,'?',0,80,250,0xFFFFCE2E,.5,18);c.restore()
+    if sh=='E6' and u>.10:miring(c,800,430,12+7*math.sin(t*6),spring(u-.10));tulis(c,'?',0,80,250,AKSEN,.5,18);c.restore()
     v=t-BUB
     if 0<v<1.62:   # balon omongan Bu Guru
         o=1-ease((v-1.46)/.14);miring(c,560,400,-2+1.2*math.sin(t*5),spring(v)*(.7+.3*o));o<1 and c.saveLayerAlpha(None,int(255*o));R_=skia.Rect.MakeXYWH(-430,-150,860,290)

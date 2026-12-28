@@ -1,4 +1,5 @@
 """python3 thumbnail.py : coba/th/TH_0000.png + teks -> thumbnail.png (1080x1920). Render dulu: O=$PWD/coba/th FULL=1 PC=100 SPP=24 TH=4 FR=0 python3 set.py TH 0 0 $PWD/coba/th"""
+import sys as _s;_s.path.insert(0,'/home/user/animasi/tidur');from gaya import AKSEN
 import skia,math
 I=skia.Image.open('coba/th/TH_0000.png');TF=skia.Typeface.MakeFromFile('/home/user/animasi/parkir/font/Jakarta800.ttf');A=dict(AntiAlias=True)
 def M(s,b):
@@ -16,5 +17,6 @@ def gambar(c,z,x,y,w,h):c.save();c.translate(x,y);c.scale(z,z);c.drawImage(I,0,0
 def kotak(c,s,x,y,sz,col=0xFFFF2D2D,rot=0):
     f=skia.Font(TF,sz);w=f.measureText(s)+sz*.9;h=sz*1.5;c.save();c.translate(x,y);c.rotate(rot);R=skia.Rect.MakeXYWH(-w/2,-h/2,w,h);c.drawRoundRect(R,h*.28,h*.28,skia.Paint(Color=0xFFFFFFFF,Style=skia.Paint.kStrokeAndFill_Style,StrokeWidth=14,**A));c.drawRoundRect(R,h*.28,h*.28,skia.Paint(Color=col,**A));c.drawString(s,-f.measureText(s)/2,sz*.35,f,skia.Paint(Color=0xFFFFFFFF,**A));c.restore()
 if __name__=='__main__':
-    s=skia.Surface(1080,1920);c=s.getCanvas();gambar(c,1.0,0,0,1080,1920);tulis(c,'SALAH MASUK',540,290,142,0xFFFFFFFF);tulis(c,'KELAS!',540,500,235,0xFFFFD21F,32)
+    s=skia.Surface(1080,1920);c=s.getCanvas();gambar(c,1.0,0,0,1080,1920);tulis(c,'SALAH MASUK',540,290,134,0xFFFFFFFF,30);tulis(c,'KELAS!',540,510,240,AKSEN,40)
+    panah(c,(560,1560),(470,1290),(640,1400));kotak(c,'ANAK KELAS 7',600,1640,92,rot=-5)
     s.makeImageSnapshot().save('thumbnail.png',skia.kPNG)

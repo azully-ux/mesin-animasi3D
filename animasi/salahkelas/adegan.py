@@ -182,4 +182,4 @@ if sh=='TH':   # gambar thumbnail: kamu megang buku kebalik, sekelas ngeliatin
     BK=bukup()
     def upd(t):
         TS.location=W(0,30,0);p=dud(P_,KR);pegangbuku(P_,p,1.,.86,-.43);putarkepala(P_,p,.04,.02);p['head']=(p['head'][0],-.10,p['head'][2]);P_.pose(p);P_.eks('kaku');dilokal(P_,BK,(0,-.47,.86),(-.10,pi,0));BK.scale=(1.1,)*3
-        kelasdiam(t,G=KR,k=1.,eks={'tmn':'bingung','bng':'maksa'});kam((-.02,-2.05,1.42),(-.04,-.2,1.24),38)
+        kelasdiam(t,G=KR,k=1.,eks={'tmn':'bingung','bng':'maksa'});kam((-.10,-2.20,1.44),(-.13,-.2,1.22),40)
