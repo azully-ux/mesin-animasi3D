@@ -77,7 +77,7 @@ def frame(n):
     if sh[0]=='F':   # angka tahun bergulir
         th=1924+int(sh[1:]);v=1-(1-min(1,u/.20))**3;c.save();c.clipRect(skia.Rect.MakeXYWH(0,262,W,118));teks(c,str(th),350+92*(1-v),82,v,6);v<1 and teks(c,str(th-1),350-92*v,82,1-v,6);c.restore()
     if sh=='I2':
-        q=ease((u-(WK['N9b']-ts+D('N9b')+.42))/.6)
+        q=ease((u-(WK['N9b']+D('N9b')+.42))/.6)
         if q>0:teks(c,'HACHIKO',1360,84,q,12,(255,211,74));teks(c,'1923 – 1935',1436,48,q,4);teks(c,'Diangkat dari kisah nyata.',1520,38,q*.9,1);teks(c,'Beberapa adegan didramatisasi.',1570,34,q*.75,1)
     for ws,T,end in CUES:
         if not(T[0]-.04<=t<end):continue
