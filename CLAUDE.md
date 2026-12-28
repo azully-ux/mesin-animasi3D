@@ -91,5 +91,5 @@ P2: istrinya yang kemakan permen; Heri (adik ipar, polisi) nyimpen topi hitam di
 - Tiap video jadi: simpan judul, deskripsi, dan komen pin di `teks-unggah/<Nama Video>.md`.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Anak Tetangga (`tetangga/`).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Anak Tetangga (`tetangga/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
 - Berikutnya: Herlambang P2, Racta (nunggu suara asli).
