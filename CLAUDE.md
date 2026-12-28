@@ -53,11 +53,17 @@ Render: 60% resolusi, 3 sampel + denoise OpenImageDenoise, 24 fps, selang satu g
 - Nama orang yang komen boleh ditampilin (username aja, tanpa foto). Jangan ngarang nama.
 - Nggak ada darah, nggak ada yang jorok, nggak pakai wajah orang asli.
 
+## Tokoh utama (ciri khas channel)
+- Tokoh utama ("kamu") SELALU pakai **kaos biru langit** di semua video baru. Dari `kamu()` di `tidur/tokoh_KUNCI_v7.py`, warnanya `BIRU_LANGIT`, otomatis kepakai.
+- Tokoh lain jangan pakai kaos biru langit, biar tokoh utama gampang dikenalin. Background di belakangnya juga jangan biru yang sama.
+- Percepat Waktu P1 dan P2 udah tayang pakai kaos kuning. Kalau perlu render ulang adegan lama itu, tambahin `BAJU_MC=kuning` di depan perintahnya.
+
 ## Percepat Waktu
 Part 1: kamu nemu remote pengatur waktu, lihat besok dapur gosong dan kamu udah nggak ada. Part 2: penonton milih C (lari). Mamah ternyata punya remote juga. Akhirnya jam 18.59, dapur bau gas, Mamah mau nyalain kompor.
 Pilihan Part 3: A tarik Mamah keluar, B teriak jangan masak, C kabur lagi.
 Rencana hasil (RAHASIA, jangan ditulis di judul/deskripsi/komen): A = Mamah selamat tapi kucing masih di dalam. B = Mamah nggak jadi masak, tapi bapak ronda dateng sambil ngerokok. C = temen masuk nolongin Mamah, makanya tangannya diperban.
 Aturan: yang megang remote nggak ikut berhenti.
+Part 3 = TAMAT (user minta). Draf cerita, BELUM disetujui: buka dengan hasil pilihan A/B/C, Mamah mencet pause di detik terakhir, kamu dan Mamah nyabut selang gas + buka pintu jendela, jam 19.00 aman, besok dapur bersih, ditutup lelucon "Udah mandi?" - "Mau Mamah puter ulang?".
 
 ## Herlambang (6 part, Part 1 jadi)
 Guru yang bikin permen: siapa yang makan nggak bisa bohong 1 jam. P2 "Yang Makan", P3 "Murid Pertama", P4 "Permen Merah", P5 "Satu Sekolah", P6 "Yang Lengkap". Jangan spoiler botak/topi di judul atau thumbnail Part 1.
