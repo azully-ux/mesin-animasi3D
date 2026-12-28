@@ -113,7 +113,7 @@ def audio():
         x=filt(klip(k),75,16000);q=x[abs(x)>.02*abs(x).max()];r=np.sqrt((q**2).mean());y=np.tanh(x*(.16/r)**.92*1.3)/1.3;add(V,s-.05,y)
     sys.path.insert(0,'/home/user/animasi/tidur');import musik as M;LG=np.zeros((n+SR*6,2));P=os.path.join(HERE,'sfx/')
     def lagu(f,s,e,*a,g=1.):x=f(P+'_'+f.__name__+'.wav',e-s,*a);i=int(s*SR);LG[i:i+len(x)]+=x*g
-    a0,a1=DIAM[0];b0,b1=DIAM[1];lagu(M.siang,.02,a0);lagu(M.heboh,a1,S0['E3']+.3,99,g=.8);lagu(M.siang,S0['E4']-.1,b0,g=.8);lagu(M.siang,b1,TOT-.05);LG=LG[:n]
+    a0,a1=DIAM[0];b0,b1=DIAM[1];lagu(M.siang,.02,a0,g=1.6);lagu(M.heboh,a1,S0['E3']+.3,99,g=.8);lagu(M.siang,S0['E4']-.1,b0,g=1.3);lagu(M.siang,b1,TOT-.05,g=1.6);LG=LG[:n]
     tm=np.arange(n)/SR
     def rek(f,a,lo,hi):
         x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',str(a),'-i','/home/user/animasi/tidur/ambience/'+f+'.ogg','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).astype(float);k=SR
