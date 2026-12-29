@@ -40,5 +40,6 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Herlambang Part 3: Topi Siapa?](32-herlambang-part-3.md) | Polisi Nyari Kepala yang Pas Buat Topi Ini 🎩 HERLAMBANG Part 3 #shorts | Ada |
 | [Herlambang Part 4: Yang Lengkap (TAMAT)](33-herlambang-part-4-tamat.md) | "Sebut Nama Saya... YANG LENGKAP." 🎩 HERLAMBANG Part 4 (TAMAT) #shorts | Ada |
 | [Herlambang Lengkap (Part 1-4)](34-herlambang-lengkap.md) | Guru yang Selalu Diinjek Ini Bikin Permen Jujur 🔵 HERLAMBANG Full Movie \| Animasi 3D | Ada |
+| [Balon Pulang](36-balon-pulang.md) | Jangan Pernah Terima Balon dari Badut Ini 🎈 #shorts | Ada |
 
 Post komunitas channel (foto dan teks): [`post-channel/`](post-channel)

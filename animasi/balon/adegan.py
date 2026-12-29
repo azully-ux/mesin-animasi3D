@@ -29,8 +29,8 @@ elif shot=='A2':   # abang komidi putar: dadah, senyumnya kelamaan
     def upd(t):
         km(t);bg(t);[w(t) for w in b_];k=EZ(.2,.9,t);stop=EZ(DU-2.3,DU-1.6,t);s=k*(1-stop*.0);g=sn(t*7.5)*(1-stop)
         diri(Ab,spine=(.05,0,0),neck=(.03,0,0),head=(.10,.10+.10*stop,0),senyum=1.5+1.3*stop,naik=.7+.5*stop,jaw=.04,lid=kedip(.4,t)*(1-stop)-.45*stop,look=(0,-.12),**{'hand.R':((-.30+.05*g,-.22,Ab.H['neck01'].z+.02),(-1,.4,-.8),(-.05+.42*g,-.1,1),(0,-1,.1)),'curl.R':.08});cam(fk((0,-1.55,1.24),t),(.05,.55,1.52),40,2.05,2.4)
-elif shot in('A4','B1','B2','B3','B4','B5'):
-    G=gerbang({'A4':.70,'B1':.48,'B2':.42,'B3':.34,'B4':.28,'B5':.20}[shot]);EVS=.10;B=badut();YB={'A4':8.2}.get(shot,8.2);B.o.location=(0,YB,0);L_=lampubadut(0,YB,520);b=Balon();bh=B.o.scale[0]
+elif shot in('A4','B1','B2','B3','B4','B5','TH'):
+    G=gerbang({'A4':.70,'B1':.48,'B2':.42,'B3':.34,'B4':.28,'B5':.20,'TH':.62}[shot]);EVS=.10;B=badut();YB={'A4':8.2}.get(shot,8.2);B.o.location=(0,YB,0);L_=lampubadut(0,YB,520);b=Balon();bh=B.o.scale[0]
     if shot!='A4' and shot!='B5':light('AREA',(-1.4,YB-2.8,2.3),(0,YB,1.8),16,.5,(1,.66,.40));light('AREA',(1.7,YB+1.2,2.5),(0,YB,1.7),20,.4,(.48,.64,1))
     def balonbadut(t,tg='.L',dt=0,sodor=0.):   # badut memegang tali balon
         u=sodor;z0=B.H['upperleg01.L'].z;s=1 if tg=='.L' else -1;A_=V((.30,-.10,z0+.12));C_=V((.10,-.52,z0+.05));p=A_.lerp(C_,u);kw={'hand'+tg:(tuple(p),(1,.6,-.5),(-.25,-.9,-.10) if u>.3 else (-.10,-.8,.2),(-1,0,-.1)),'curl'+tg:(.5,.75,.8,.85,.85)};return kw
@@ -53,6 +53,10 @@ elif shot in('A4','B1','B2','B3','B4','B5'):
             v=EZ(TS+1.2,TS+2.3,t);w=EZ(TS+2.3,TS+2.9,t);n=EZ(TS+3.0,TS+4.2,t);p=MJ((.10,SK+.30,.85),(k.x-.02,min(k.y-.10,SK+.42),k.z-.07),v)+V((0,-.03,-.03))*n;pindah(P,0,SK,1.2,pi);c_=.10+.82*w;diri(P,**tgn(P,'.R',p,(1,-.2,-.9),(-.25,.95,.20),(-1,0,.25)),**{'curl.R':(c_*.8,c_,c_,c_,c_)})
             if w>0:melayang(b,k.lerp(kepal(P),w),t,.03,.5,.05,-.05+.05*w,.85)
             cam(fk((0,SK,1.24),t),(.02,YB,1.60-.20*u),24,None)
+    elif shot=='TH':   # gambar thumbnail: muka badut + balon di tangan kamu
+        SK=YB-1.22;P=POV(1.45,0,SK,pi);light('AREA',(-.75,YB-1.0,1.35),(0,YB,1.75),4.5,.35,(1,.74,.46));light('AREA',(.3,SK-.1,1.9),(.2,YB-.6,1.6),1.6,.4,(1,.86,.7))
+        def upd(t):
+            berdiri(B,t,miring=.42,tunduk=.20);pindah(P,0,SK,1.45,pi);diri(P,**pegangtali(P,(.045,SK+.40,1.40),'.R'));p=kepal(P);b.e.scale=(.50,)*3;b.e.location=(.142,YB-.66,1.64);b.e.rotation_euler=(.05,.10,0);b.tali(p,.03);cam((0,SK,1.46),(.045,YB,1.83),31,None)
     else:   # B5: menoleh ke belakang; badut kecil di bawah lampu, gerbang di belakangnya
         P=POV(1.2,0,18,0);b2=b;light('AREA',(-.5,17.9,2.1),(-.05,16.8,1.2),5,.5,(.60,.70,1))
         def upd(t):

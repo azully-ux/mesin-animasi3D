@@ -19,7 +19,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kardus/`: Anak di Dalam Kardus. `kurir/`: Racta.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kardus/`: Anak di Dalam Kardus. `kurir/`: Racta. `balon/`: Balon Pulang (horor badut, POV).
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
 - `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar. Gambar thumbnail-nya disalin ke `teks-unggah/thumbnail/` dengan nama yang sama.
 
@@ -113,4 +113,6 @@ Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam.
 - Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
 - Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.
+- Nunggu persetujuan user: Balon Pulang (`balon/`, 3 menit, teks nomor 36).
+- Catatan `balon/`: badut cuma kelihatan di pantulan (`hanyakaca()` di `dunia.py`: kaca warung, kaca mobil, cermin tikungan, jendela). Pasar malam rame pakai `ramai()`: orang dipanggang dulu (`python3 panggang.py`, nggak masuk repo), 5 GB memori per proses, jadi `garapsemua.sh` render A1-A3 dua proses aja. Suara: `suara/semua.wav` nggak masuk repo, bikin ulang dari `suara/semua.mp3` (`ffmpeg -i suara/semua.mp3 -ac 1 -ar 48000 suara/semua.wav`). Musik ganti jadi horor di detik 134,1 lagunya, dipasin di `campur.py` (`UBAH`, `BLK`). `kata.json` ada yang disetel tangan, jangan ditimpa `selaras.py`.
 - Berikutnya: Racta (nunggu suara asli).
