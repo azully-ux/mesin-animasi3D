@@ -129,7 +129,7 @@ class Kembang:   # kembang api jauh di langit
             d=V((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized()
             for q,w in((1,1),(.93,.7),(.86,.45)):P.append(d*q*r.uniform(.85,1))
         s.o=ikan(P,.016,s.m);s.p=V((x,y,z))
-    def __call__(s,t):u=(t-s.t0)/1.7;on=0<u<1;k=1-(1-max(0,min(1,u)))**3;s.o.scale=(s.R*k*on+1e-4,)*3;s.o.location=s.p-V((0,0,1.6*max(0,u)**2));s.s.default_value=26*(1-u)**1.5 if on else 0
+    def __call__(s,t):u=(t-s.t0)/1.7;on=0<u<1;k=1-(1-max(0,min(1,u)))**3;s.o.scale=(s.R*k*on+1e-4,)*3;s.o.location=s.p-V((0,0,1.6*max(0,u)**2));q=26*(1-u)**1.5 if on else 0;s.s.default_value=q;bsdf(s.m).inputs['Alpha'].default_value=min(1,q/9)   # memudar jadi tembus, bukan titik hitam
 def korakora(x,y):   # perahu ayun
     e=emp((x,y,5.0));bs=mat('bgl',(.50,.52,.55),.4,metal=.5);m=mat('kkm',(.50,.10,.04),.45,coat=.5);k=mat('kkk',(.75,.52,.12),.4,coat=.5)
     for yy in(-1.1,1.1):
