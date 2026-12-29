@@ -116,7 +116,7 @@ def frame(n):
         if v>0:sc=spring(v);on=v>.9;c.save();c.translate(540,1330);c.scale(sc,sc);c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(-270,-66,540,132),66,66),P_(0xFF3A3F47 if on else 0xFFE5152B));tulis(c,'SUBSCRIBED' if on else 'SUBSCRIBE',0,22,64,0xFFFFFFFF,.5,0);c.restore()
     for ws,T,end in CUES:
         if not(T[0]-.04<=t<end):continue
-        size=104 if any(q[1] for q in ws) else 94;fn=skia.Font(TF,size);wd=[fn.measureText(q[0]) for q in ws];gp=size*.27;tot=sum(wd)+gp*(len(ws)-1);fit=min(1,930/tot);X=-tot/2;out=ease((t-end+.10)/.10);c.save();c.translate(540,1440);c.scale(fit,fit)
+        size=104 if any(q[1] for q in ws) else 94;fn=skia.Font(TF,size);wd=[fn.measureText(q[0]) for q in ws];gp=size*.27;tot=sum(wd)+gp*(len(ws)-1);fit=min(1,930/tot);X=-tot/2;out=ease((t-end+.10)/.10);c.save();c.translate(540,1575 if sh=='A6' else 1440);c.scale(fit,fit)
         for q,t1,w_ in zip(ws,T,wd):
             v=t-t1+.04
             if v>0:
