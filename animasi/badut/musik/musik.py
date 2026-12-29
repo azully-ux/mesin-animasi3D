@@ -1,5 +1,5 @@
 """Backsound horor badut: melodi 'Love is in the Air? Pt. 2', semua instrumen diganti.
-0:00-1:04 kotak musik manis, 1:04 (sudden contrast) melambat & pelan: piano rendah + gesek, gelap. Instrumen saja, tanpa efek suara.
+0:00-1:04 kotak musik manis, 1:04 (sudden contrast) melambat & pelan: biola meliuk, piano rendah, gesek, gelap. Instrumen saja, tanpa efek suara.
 Pakai: python3 musik.py HASIL.wav   (butuh fluidsynth + fluid-soundfont-gm, numpy, scipy, soundfile, mido)"""
 import sys,os,subprocess,tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -7,7 +7,7 @@ import numpy as np,mido,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
 SR=44100;T0=64.0;AKHIR=136.;DUR=140.;N=int(DUR*SR);B=1.32   # B = ketukan bagian 2 (aslinya .94, jadi lebih lambat)
 SF2='/usr/share/sounds/sf2/FluidR3_GM.sf2'
-GELAP=-8.5   # keras-pelannya bagian 2
+GELAP=-10.5   # keras-pelannya bagian 2
 rng=np.random.default_rng(7);S={}
 def n(st,t,d,p,v=90): S.setdefault(st,[]).append((t,d,p,int(np.clip(v,1,127))))
 db=lambda x:10**(x/20)
@@ -55,25 +55,50 @@ for i,k in enumerate('AZBAZBA'):
     L=e*B*(1.75 if akhir else 1.03)
     n('bas',q+a*B,L,bass,72)
     for p in ch: n('alas',q+a*B,L,p,64)
-  if i in(1,3,4,5): n('tipis',q,8*B*1.02,79 if k!='Z' else 80,46)       # satu biola tinggi tipis, bikin nggak tenang
-  if i in(4,5): n('tipis',q,8*B*1.02,78 if k!='Z' else 79,36)          # nempel setengah nada = merinding
+  # biola: melodi meliuk (nada diseret), jawabannya rintihan setengah nada
+  for o,d,p in (MB if k=='B' else MA):
+    t=q+o*B*(1.12 if akhir else 1);n('biola',t,d*B*.98+(3.5 if akhir and o==2 else 0),p,88)
+    if i>=3: n('biola2',t+.09,d*B*.98+(3.5 if akhir and o==2 else 0),p-12,80)
+  if not akhir:
+    for o,p in JAWAB[k]: n('biola',q+o*B,B*.97,p,70)
+  # gerombolan biola getar + dua nada tinggi yang nempel setengah nada
+  a=80 if k=='Z' else 79;L=8*B*(1.02 if not akhir else .9)
+  n('tipis',q,L,a,60);n('tipis',q+2*B,L-2*B,a-1,54)
+  if i>=3: n('tipis',q+4*B,L-4*B,a+5,44)
+  for o,e,ba,ch in AK[k]:
+    if akhir and o: continue
+    for p in (ch[0]+12,ch[1]+12,ch[1]+13): n('getar',q+o*B,e*B*(1.6 if akhir else 1.02),p,66)
 
+for p in (78,79): n('tipis',61.6,2.6,p,44)
 for p in (48,51,55): n('alas',61.2,2.9,p,44)
 n('bas',62.4,1.7,36,46)
 
-PROG=dict(kotak=10,kotak2=10,kotak3=10,celes=8,petik=45,dengung=43,harmo=20,piano=0,selo=42,bas=43,alas=49,tipis=49)
+PROG=dict(kotak=10,kotak2=10,kotak3=10,celes=8,petik=45,dengung=43,harmo=20,piano=0,selo=42,bas=43,alas=49,tipis=49,biola=40,biola2=40,getar=44)
+SERET={'biola':1.6,'biola2':1.6}   # nada masuk diseret (setengah nada), ujungnya melorot
 # gain dB, pan (-1..1), kelompok
 MIX=dict(kotak=(0,-.1,1),kotak2=(-13,.35,1),celes=(-11,.3,1),petik=(-13,-.4,1),dengung=(-9,0,1),harmo=(-15,.2,1),
-  piano=(0,-.08,2),selo=(-11,.25,2),bas=(-10,0,2),alas=(-12,-.2,2),tipis=(-23,.4,2),kotak3=(-13,.5,2))
+  piano=(-3,-.08,2),selo=(-11,.25,2),bas=(-10,0,2),alas=(-12,-.2,2),tipis=(-15,.4,2),biola=(-3,.2,2),biola2=(-9,-.35,2),getar=(-13,-.45,2),kotak3=(-13,.5,2))
 def render(st):
   ch=9 if PROG[st]<0 else 0;ev=[]
   for t,d,p,v in S[st]: t=max(0,t);ev+=[(t+max(.03,d),0,p,0),(t,1,p,v)]
-  ev.sort();m=mido.MidiFile(ticks_per_beat=1000);tr=mido.MidiTrack();m.tracks.append(tr)
+  ev.sort(key=lambda e:e[:2]);m=mido.MidiFile(ticks_per_beat=1000);tr=mido.MidiTrack();m.tracks.append(tr)
   tr.append(mido.MetaMessage('set_tempo',tempo=1000000))
   if ch==0: tr.append(mido.Message('program_change',program=PROG[st],channel=0))
   now=0
+  if st in SERET:
+    g=SERET[st];L=sorted(S[st]);bl=[];lalu=None
+    for t,d,p,v in L:
+      a=0 if lalu is None else np.clip(lalu-p,-g,g)
+      if a==0: a=-.6
+      for u in np.linspace(0,1,24): bl.append((t+u*.42,2,a*(1-(3*u*u-2*u**3)),0))       # seret masuk
+      for u in np.linspace(0,1,10):
+        if d>1.2: bl.append((t+d-.3+u*.28,2,-.45*u,0))                                    # ujung melorot
+      lalu=p
+    ev=sorted(ev+bl,key=lambda e:(round(e[0]*1000),{0:0,2:1,1:2}[e[1]]))
   for t,o,p,v in ev:
-    x=round(t*1000);tr.append(mido.Message('note_on',note=p,velocity=v,channel=ch,time=x-now));now=x
+    x=round(t*1000)
+    if o==2: tr.append(mido.Message('pitchwheel',pitch=int(np.clip(p/2*8191,-8191,8191)),channel=ch,time=x-now));now=x;continue
+    tr.append(mido.Message('note_on',note=p,velocity=v,channel=ch,time=x-now));now=x
   with tempfile.TemporaryDirectory() as d:
     m.save(d+'/a.mid');subprocess.run(['fluidsynth','-ni','-q','-R','0','-C','0','-g','.35','-r',str(SR),'-F',d+'/a.wav',SF2,d+'/a.mid'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     y,_=sf.read(d+'/a.wav')
@@ -97,6 +122,8 @@ def main(out):
       g,pan,k=MIX[st]
       if st in('kotak','kotak2','celes'): y=.75*goyang(y,3,.55)+.4*goyang(y,8,.31,1.3)   # dua kotak musik sumbang tipis
       if st=='kotak3': y=fil(.7*goyang(y,14,.43)+.6*goyang(y,24,.9,2),2600,'low')
+      if st in('biola','biola2'): y=rata(fil(.8*goyang(y,5,.5)+.35*goyang(y,15,.33,2),5200,'low'),.4)
+      if st in('getar','tipis'): y=y*(.65+.35*np.sin(2*np.pi*T/(4*B)-1.2))   # ngembang-ngempis kayak napas
       if st=='piano': y=rata(fil(.75*goyang(y,3,.4)+.4*goyang(y,9,.27,1),2400,'low'),.55)   # piano tua, agak fals
       bus[k]+=db(g)*y[:,None]*np.array([np.cos((pan+1)*np.pi/4),np.sin((pan+1)*np.pi/4)])*1.41
   bus[2]=rata(bus[2],.6)
