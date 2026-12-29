@@ -1,9 +1,8 @@
 # Herlambang Part 1: Permen Jujur
 
-- **File video:** `HERLAMBANG_P1_v1.mp4`
+- **File video:** [`HERLAMBANG_P1.mp4`](../video/herlambang/HERLAMBANG_P1.mp4)
 - **Status teks:** BARU, ditulis pas backup (belum pernah ada di chat)
 - Jangan bocorin perubahan penampilan Herlambang di judul, deskripsi, atau thumbnail.
-- Thumbnail belum dibikin.
 - Suara Herlambang mirip aktor asli, jadi ada risiko klaim.
 
 ## Judul
@@ -37,3 +36,6 @@ B = Temen yang utangnya nggak dibayar-bayar
 C = Diri sendiri 😭
 Tulis juga pertanyaan pertama kamu 👇
 ```
+
+## Thumbnail
+![13-herlambang-part-1.png](thumbnail/13-herlambang-part-1.png)

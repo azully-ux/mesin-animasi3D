@@ -76,7 +76,9 @@ Aturan: yang megang remote nggak ikut berhenti.
 Part 3 = TAMAT, udah jadi (2 menit 1 detik). Penonton milih A: Mamah ditarik keluar, Oyen nginjek tombol kompor, Mamah pause pas api di depan tangan temen, 10 detik terakhir beresin gas, jam 19.00 selamat, dua remote terbang jadi cahaya, besoknya lelucon remote TV. Serial ini SELESAI, jangan bikin lanjutan kecuali user minta.
 Di `remote3/`: adegan malam otomatis kaos kuning, adegan pagi (F*, G*) kaos biru langit (diatur di `set.py`). `dunia.py` diambil dari `remote2`, tambahannya di `dunia3.py` (Oyen berdiri, api volumetrik, remote TV). `perban/` = potongan gambar Part 1 buat kilas balik. Nama penonton di `tampil.py` (`KOM`): cuma @username publik, tanpa foto, hapus kalau orangnya minta.
 
-## Herlambang (4 part, Part 1 jadi, Part 2-4 di `herlambang2/`)
+## Herlambang (TAMAT, 4 part, Part 2-4 di `herlambang2/`)
+
+Video jadi ada di `video/herlambang/`, teks dan thumbnail di `teks-unggah/` (13, 31-34). Latar kota hidup: `herlambang2/kota.py`.
 
 FORMAT serial (kata user): satu proyek, satu video, isinya semua part. Tambahin juga video per part, dipotong di momen gantung + layar gelap, dan kirim file per part. Tengah video lengkap nggak ada tulisan "bersambung".
 
@@ -106,9 +108,9 @@ Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam.
 - Lagu cover (`sfx/lagu1.mp3`, `lagu2.mp3`) nggak ada di repo. Minta lagi ke user kalau perlu.
 
 ## Status
-- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1, Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`), Petak Umpet P1 & P2 (`petak/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
+- Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1-P4 (tamat, `herlambang2/`), Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`), Petak Umpet P1 & P2 (`petak/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
 - Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Anak di Dalam Kardus (`kardus/`, 2 part) masih digarap di sesi lain.
 - Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
 - Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).
 - Catatan `kondangan/`: file `tamu_*.blend` dan `benda_*.blend` nggak disimpan: bikin ulang pakai `panggang.py` dan `BG=A`/`BG=B` + `set.py BANGUN`. `kata.json` disetel tangan, jangan ditimpa `selaras.py`. Videonya tayang pakai kaos dan teks kuning, jadi render ulang pakai `BAJU_MC=kuning`.
-- Berikutnya: Herlambang P2, Racta (nunggu suara asli).
+- Berikutnya: Racta (nunggu suara asli).

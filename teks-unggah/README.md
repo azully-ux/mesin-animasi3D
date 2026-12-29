@@ -1,7 +1,7 @@
 # Teks upload dan thumbnail semua video
 
 Backup judul, deskripsi, komen pin, dan thumbnail. Satu file satu video, tinggal copas. Semua gambar thumbnail ada di folder [`thumbnail/`](thumbnail), nomornya sama dengan nomor videonya.
-Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File videonya (mp4) TIDAK ada di GitHub, kecuali [Namanya Juga Anak Kecil](../animasi/anakkecil/NAMANYA%20JUGA%20ANAK%20KECIL.mp4).
+Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File videonya (mp4) TIDAK ada di GitHub, kecuali [Herlambang](../video/herlambang) dan [Namanya Juga Anak Kecil](../animasi/anakkecil/NAMANYA%20JUGA%20ANAK%20KECIL.mp4).
 
 | Video | Judul | Thumbnail |
 |---|---|---|
@@ -18,7 +18,7 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Percepat Waktu Part 1](10-percepat-waktu-part-1.md) | POV: Kamu Percepat Waktu ke Besok 😨 (Part 1) #PercepatWaktuTL | Ada |
 | [Percepat Waktu Part 2](11-percepat-waktu-part-2.md) | Waktu Berhenti, Tapi Kok Mamah Bisa Gerak?! 😱 PART 2 #PercepatWaktuTL #shorts | Ada |
 | [Percepat Waktu Part 3 (TAMAT)](12-percepat-waktu-part-3-tamat.md) | Oyen Masih di Dalem, Sisa 10 Detik! 😱 Percepat Waktu Part 3 (TAMAT) #shorts | Ada |
-| [Herlambang Part 1: Permen Jujur](13-herlambang-part-1.md) | Siapa yang Makan Permen Ini, Nggak Bisa Bohong 😨 HERLAMBANG Part 1 #shorts | Belum ada |
+| [Herlambang Part 1: Permen Jujur](13-herlambang-part-1.md) | Siapa yang Makan Permen Ini, Nggak Bisa Bohong 😨 HERLAMBANG Part 1 #shorts | Ada |
 | [Racta Part 1](14-racta-part-1.md) | Kenalin, Ini Racta. Dia Cuma Kurir... 📦 (Part 1) #shorts | Belum ada |
 | [Racta Part 2](15-racta-part-2.md) | Racta Kejepit di Lantai 5... Terus Lampunya Mati 😨 (Part 2) #shorts | Belum ada |
 | [Salah Naik Ojol](16-salah-naik-ojol.md) | Kalo Kamu Salah Naik Ojol 😭 #shorts | Ada |
@@ -36,5 +36,9 @@ Teks di sini usulan dari chat, bisa beda sama yang udah tayang di YouTube. File 
 | [Anak Tetangga](28-anak-tetangga.md) | Tuh Liat Anak Tetangga! 😭 #shorts | Ada |
 | [Anak di Dalam Kardus](29-anak-di-dalam-kardus.md) | Anak 7 Tahun Ini Diumpetin di Dalam Penjara 📦 (Part 1) / Bapaknya Dibohongin Karena Nggak Bisa Baca 💔 (Part 2) / Anak di Dalam Kardus \| Animasi 3D Sedih Tentang Bapak | Ada |
 | [Namanya Juga Anak Kecil](30-namanya-juga-anak-kecil.md) | "Namanya Juga Anak Kecil" 😭 #shorts | Ada |
+| [Herlambang Part 2: Yang Makan](31-herlambang-part-2.md) | Istrinya Nggak Sengaja Makan Permen Jujur... di Depan POLISI 😱 HERLAMBANG Part 2 #shorts | Ada |
+| [Herlambang Part 3: Topi Siapa?](32-herlambang-part-3.md) | Polisi Nyari Kepala yang Pas Buat Topi Ini 🎩 HERLAMBANG Part 3 #shorts | Ada |
+| [Herlambang Part 4: Yang Lengkap (TAMAT)](33-herlambang-part-4-tamat.md) | "Sebut Nama Saya... YANG LENGKAP." 🎩 HERLAMBANG Part 4 (TAMAT) #shorts | Ada |
+| [Herlambang Lengkap (Part 1-4)](34-herlambang-lengkap.md) | Guru yang Selalu Diinjek Ini Bikin Permen Jujur 🔵 HERLAMBANG Full Movie \| Animasi 3D | Ada |
 
 Post komunitas channel (foto dan teks): [`post-channel/`](post-channel)
