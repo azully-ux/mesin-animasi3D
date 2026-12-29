@@ -19,7 +19,7 @@ Lu bantu gua bikin video animasi 3D vertikal (Shorts/Reels/TikTok) buat channel 
 ## Isi folder
 - `ayah/`, `tidur/`, `parkir/`, `terowongan/`, `viral/`: mesin dasar (badan, pose, baju, hijab, motor, lampu). Dipakai proyek lain, JANGAN diubah.
 - `remote/`: Percepat Waktu Part 1 (rumah, dapur, remote, tokoh). JANGAN diubah.
-- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kardus/`: Anak di Dalam Kardus. `kurir/`: Racta.
+- `remote2/`: Percepat Waktu Part 2. `remote3/`: Percepat Waktu Part 3 (tamat). `herlambang/`: serial Herlambang. `kebelet/`: Kebelet. `kondangan/`: Numpang Makan. `terakhir/`: Main Terakhir. `hachiko/`: Hachiko. `petak/`: Petak Umpet (2 part). `salahkelas/`, `salahkak/`, `salahmah/`, `salahojol/`, `salahtepuk/`, `salaman/`, `mundur/`: seri "Kalo Kamu ...". `daun/`: Kota di Atas Daun. `tetangga/`: Anak Tetangga. `kardus/`: Anak di Dalam Kardus. `kurir/`: Racta. `fotoultah/`: Foto Ulang Tahun (horor POV, 2 part).
 - `alat/`: `robek.py` (cari gambar rusak), `asrh.py`/`asr2.py` (dengerin suara).
 - `teks-unggah/`: judul, deskripsi, komen pin, dan thumbnail tiap video (satu file satu video, daftar di `README.md`). Tiap video baru jadi, tambahin file barunya di sini, nomornya lanjut, terus masukin ke daftar. Gambar thumbnail-nya disalin ke `teks-unggah/thumbnail/` dengan nama yang sama.
 
@@ -107,8 +107,17 @@ Aturan cerita, cuma satu: yang makan permen biru nggak bisa bohong selama 1 jam.
 - Adegan yang ada kain/jemuran gerak jangan diisi pakai interpolasi, bakal rusak. Render semua gambarnya.
 - Lagu cover (`sfx/lagu1.mp3`, `lagu2.mp3`) nggak ada di repo. Minta lagi ke user kalau perlu.
 
+## Foto Ulang Tahun (tamat, 2 part, horor POV)
+`fotoultah/` = contoh horor. Video di `video/fotoultah/`, teks dan thumbnail nomor 35.
+- Rahasia, jangan dibocorin di teks Part 1: "kamu" itu hantunya, anak aslinya kejebak di foto sejak umur 8.
+- Rumah tua sendiri (`rumahtua.py`, `motif.py`), hantu dan tokoh bergaya creepy di `tokoh.py`. `foto.py` = nyetak foto album, hantunya tipis (user minta hampir nggak kelihatan tapi masih ada).
+- Alur: `garap.py` (semua gambar asli, tokoh doang) barengan `pipa.py` (tempel + encode per shot ke `ruas/`), lalu `python3 gabung.py suara`, lalu `python3 sambung.py` (langsung jadi LENGKAP, PART 1 + layar BERSAMBUNG, PART 2).
+- Kalau jari/badan yang dipanjangin kepotong rata, render shot itu pakai `BTS=0` (batas render otomatis nggak ngitung tulang yang dimelarin).
+- Musik puncak user ditaruh pas muka hantu kelihatan. Suara dan musik asli ada di `suara/*.mp3` (WAV-nya dibikin ulang dari situ).
+
 ## Status
 - Jadi: Terowongan, Parkir, Hotel, Viral Dulu, Tangan Ayah, Pura-pura Tidur, Kebelet, Herlambang P1-P4 (tamat, `herlambang2/`), Percepat Waktu P1, P2, P3 (tamat), Salah Nepuk Pundak (`salahtepuk/`), Salah Naik Ojol (`salahojol/`), Salaman Dikacangin (`salaman/`), Jalan Mundur (`mundur/`), Numpang Makan (`kondangan/`, udah diupload), Salah Manggil Kasir "Mah" (`salahmah/`), Main Terakhir (`terakhir/`), Hachiko (`hachiko/`), Salah Masuk Kelas (`salahkelas/`), Petak Umpet P1 & P2 (`petak/`), Namanya Juga Anak Kecil (`anakkecil/`, ada Dodo, Bu Rini, mobil, akuarium, robot, TV).
+- Baru dikirim, nunggu persetujuan user: Foto Ulang Tahun P1 & P2 (`fotoultah/`).
 - Nunggu persetujuan user: Salah Manggil Kak v2 (`salahkak/`), Kota di Atas Daun (`daun/`), Anak Tetangga (`tetangga/`). Anak di Dalam Kardus (`kardus/`, 2 part) masih digarap di sesi lain.
 - Catatan `salahkak/`: `rambut.py` = simulasi rambut panjang & kuncir (kibas, angin, baling-baling), bisa dipakai proyek lain. Habis `gabung.py`, suaranya dinaikin 1,8 dB + limiter 0,79 biar -14 LUFS.
 - Catatan `salahmah/`: warna rame dari `view_transform` Khronos PBR Neutral + `warnai()` di `dunia.py`-nya (AgX bikin pucat).

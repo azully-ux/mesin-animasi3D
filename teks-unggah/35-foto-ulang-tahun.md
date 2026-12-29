@@ -1,6 +1,6 @@
 # Foto Ulang Tahun (Part 1, Part 2, Lengkap)
 
-- **File video:** `FOTO ULANG TAHUN - PART 1.mp4`, `FOTO ULANG TAHUN - PART 2.mp4`, `FOTO ULANG TAHUN - LENGKAP.mp4` (dikirim lewat chat)
+- **File video:** `FOTO ULANG TAHUN - PART 1.mp4`, `FOTO ULANG TAHUN - PART 2.mp4`, `FOTO ULANG TAHUN - LENGKAP.mp4` di `video/fotoultah/` (versi lengkap di GitHub dikompres biar di bawah 100 MB; yang kualitas penuh dikirim lewat chat)
 - **Kode:** `animasi/fotoultah/`
 - Part 1 jangan bocorin siapa sosoknya dan siapa anak kecilnya.
 
