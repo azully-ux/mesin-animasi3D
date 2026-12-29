@@ -22,3 +22,13 @@ animasi/herlambang2/akhir/
 animasi/herlambang2/hasil/
 animasi/herlambang2/akhir_lama/
 !video/**/*.mp4
+
+# fotoultah: hasil render & tes
+animasi/fotoultah/akhir/
+animasi/fotoultah/diam/
+animasi/fotoultah/fmentah/
+animasi/fotoultah/jadi/
+animasi/fotoultah/ruas/
+animasi/fotoultah/uji/
+animasi/fotoultah/suara/*.wav
+animasi/fotoultah/motif/
