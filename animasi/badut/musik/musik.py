@@ -156,6 +156,9 @@ def main(out):
   b2=np.tanh(.85*b2)                                                # pecah, digencet
   b2=b2+.42*gema(b2,3.2,3600,2)
   b2=b2+.5*fil(b2,1800,'high')                                 # atasnya digelapin
+  # jaga tekanan: bagian yang kendor diangkat, biar intens terus sampai habis
+  e=np.sqrt(np.maximum(sosfiltfilt(butter(1,.8,'low',fs=SR,output='sos'),(b2**2).mean(1)),1e-6));ref=np.percentile(e[int(T0*SR):int(AKHIR*SR)],90)
+  b2=b2*np.clip((ref/e)**.65,.8,2.2)[:,None];b2=1.15*np.tanh(b2/1.15)
   b2*=(T>=T0-.001)[:,None]
   y=b1*db(-5)+b2*db(-3)
   # ekor melorot 1,6 nada lalu putus
