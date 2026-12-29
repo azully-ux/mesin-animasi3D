@@ -55,7 +55,7 @@ def audio():
         x=C.setdefault(f,baca(HERE+'sfx/'+f));x=filt(x[int(mul*SR):],lo,hi);x=pitch(x,k) if k!=1 else x;m=int((b-a)*SR);x=np.tile(x,m//len(x)+1)[:m];x=x/np.sqrt((x**2).mean());t=np.arange(m)/SR;add(X,a,x*np.clip(t/fi,0,1)*np.clip(((b-a)-t)/fo,0,1),g)
     J=X_('B1');loop('ramai_473586.mp3',X_('A1')-.1,X_('A4')+2.5,.050,150,6500,2,.4,3.5)
     loop('langkah_95733.mp3',JLN,X_('C2')+.7,.030,120,6500);loop('langkah_95733.mp3',X_('D1'),X_('D1')+WK['nengok']-.1,.030,120,6500,4,.2,.1);loop('langkah_95733.mp3',X_('A3'),X_('A4')+1.5,.022,120,5000,2,.4,.8)
-    loop('lari_459964.mp3',LRI,X_('G1')+.1,.085,90,9000,1.,.05,.1);loop('napas_260186.mp3',LRI+.2,X_('G1')+1.8,.045,250,8000,1.,.2,.8)
+    loop('lari_459964.mp3',LRI,X_('G1')+.1,.085,90,9000,1.,.05,.1);hh=filt(klip('HAH'),90,12000);hh=hh/abs(hh).max();add(X,LRI+.25,hh,.42);add(X,LRI+.25+len(hh)/SR+.1,hh,.42);add(X,X_('G1')+.55,hh[:int(1.3*SR)]*np.linspace(1,0,int(1.3*SR)),.26)
     KB=KRN+WK['berhenti'];loop('keran_515085.mp3',KRN-.2,KB+.05,.030,200,9000,2,.4,.05)
     def jantung(a,b,p0,p1,g):
         s=a
@@ -70,15 +70,17 @@ def audio():
         if k[0]=='B':x=filt(x,60,9000)
         y=np.tanh(x*g*1.3)/1.3;add(V,s-.05,y);add(U,s-.05,y,{'B':.45,'M':.10,'K':.08}.get(k[0],.03))
     q=tt(2.2);ir=R.normal(size=(len(q),2))*np.exp(-3.0*q)[:,None];ir=np.stack([filt(ir[:,c],180,4500) for c in(0,1)],1);ir/=np.sqrt((ir**2).sum(0));X+=np.stack([fftconvolve(U[:,c],ir[:,c])[:len(U)] for c in(0,1)],1)*.55
-    # musik: kiriman user kalau ada (suara/musik_pasar.*, suara/musik_tegang.*), kalau belum: buatan sendiri
-    ck=lambda p:next(iter(sorted(glob.glob(HERE+'suara/'+p+'.*'))),None);a0=X_('A1')-.15;a1=X_('B4')+WK['sodor']-.4;d=a1-a0;p=ck('musik_pasar')
-    if p:y=baca(p,2);y=np.tile(y,(int(d*SR)//len(y)+1,1))[:int(d*SR)];y/=np.sqrt((y**2).mean())
-    else:y=pasarmalam(d,X_('A4')+.5-a0)
-    t=np.arange(len(y))/SR+a0;y=y*(np.clip((t-a0)/.5,0,1)*np.interp(t,[a0,X_('A4'),X_('B1'),X_('B3'),a1],[.075,.070,.040,.024,0]))[:,None];jh=np.clip((t-X_('A4'))/6,0,1)[:,None];y=y*(1-jh)+np.stack([filt(y[:,c],150,1500) for c in(0,1)],1)*jh;i=int(a0*SR);LG[i:i+len(y)]+=y
-    p=ck('musik_tegang');n2=len(LG)
-    if p:g=baca(p,2);g=np.tile(g,(n2//len(g)+1,1))[:n2];g/=np.sqrt((g**2).mean())
-    else:g=dengung(n2,R)
-    L4_=X_('F1')+.35;LG+=g*lj([(0,0),(.8,.030),(X_('X0')+2.,.030),(a0,0),(X_('A4')+1.,0),(X_('B2'),.030),(X_('B3')+3,.055),(X_('B5')+3,.035),(JLN,.015),(X_('C2'),.022),(X_('C2')+5,.045),(X_('D1'),.040),(X_('D2'),.055),(X_('D3'),.050),(X_('E1'),.070),(X_('E3'),.055),(X_('E5'),.085),(L4_-.05,.085),(L4_,0),(X_('F2')-.2,0),(X_('F2'),.13),(X_('G1')+.3,.13),(X_('G1')+.45,0),(X_('H4')+2.8,0),(X_('H4')+5.5,.045),(MATI-.6,.10),(MATI,.10),(MATI+.02,0),(TOT,0)])[:,None]
+    # musik kiriman user: detik 134,1 = santai -> horor, dipasin ke badut yang cuma diam menatap sesudah pertanyaan pertama
+    MS=baca(HERE+'suara/musik.mp3',2);rm=lambda a,b:np.sqrt((MS[int(a*SR):int(b*SR)]**2).mean());UBAH=134.1;BLK=X_('B2')+WK['K1']+D('K1')+.45
+    def lagu(a,b,m0,g,fi=.3,fo=.5,nr=None):   # a..b detik video, mulai di detik m0 lagu
+        i,j=int(a*SR),min(len(LG),int(b*SR));x=MS[int(m0*SR):int(m0*SR)+j-i];t=np.arange(len(x))/SR;gg=np.interp(t+a,[p for p,_ in g],[q for _,q in g]);LG[i:i+len(x)]+=x/nr*(gg*np.clip(t/fi,0,1)*np.clip((len(x)/SR-t)/fo,0,1))[:,None]
+    ns,nh=rm(100,131),rm(135,200);a0=X_('A1')-.25;L4_=X_('F1')+.35;OV=X_('E3')
+    lagu(0,X_('X0')+2.6,150.,[(0,.0),(1.5,.028),(X_('X0'),.045),(X_('X0')+2.6,.0)],1.,1.,nh)
+    lagu(a0,BLK,UBAH-(BLK-a0),[(a0,.075),(X_('A4'),.075),(X_('B1'),.066),(BLK,.066)],.5,.01,ns)
+    lagu(BLK,OV+3.,UBAH,[(BLK,.105),(BLK+2.5,.09),(X_('B3'),.070),(X_('B4'),.062),(X_('B5'),.055),(JLN,.040),(X_('C2')+1,.045),(X_('D1'),.050),(X_('D2'),.062),(X_('D3'),.055),(X_('E1'),.075),(X_('E2'),.080),(OV+3,.065)],.01,3.,nh)
+    lagu(OV,L4_,146.,[(OV,.060),(X_('E5')+WK['tatap']-.05,.060),(X_('E5')+WK['tatap'],.10),(L4_,.095)],3.,.03,nh)
+    lagu(X_('F2')-.02,X_('G1')+.45,UBAH+.02,[(X_('F2'),.17),(X_('G1')+.3,.16),(X_('G1')+.45,0)],.01,.1,nh)
+    q=X_('H4')+2.6;lagu(q,MATI,170.,[(q,0),(q+2.6,.050),(X_('H5'),.075),(MATI,.125)],.5,.01,nh)
     md=baca('/home/user/animasi/tidur/ambience/summer-night.ogg',2)[SR*8:];md=np.concatenate([md]*(int(len(V)/len(md))+1))[:len(V)];md/=np.sqrt((md**2).mean());an=C.setdefault('an',baca(HERE+'sfx/angin_159509.mp3',2)[SR*4:]);an=np.tile(an,(len(V)//len(an)+1,1))[:len(V)];an/=np.sqrt((an**2).mean())
     X+=md*lj([(0,.003),(X_('A1'),.0),(X_('B1'),.004),(X_('B5'),.012),(JLN,.018),(X_('D1')+1,.018),(L1,.004),(X_('D3'),.005),(X_('E1'),.002),(X_('G1')+.3,.002),(X_('G1')+.35,.001),(MATI,.002),(TOT,.002)])[:,None];X+=an*lj([(0,.0),(X_('B1'),.0),(X_('B4'),.010),(JLN,.006),(X_('C2')+3,.014),(X_('D3'),.018),(X_('G1')+.3,.016),(X_('G1')+.36,.0),(X_('H2'),.003),(MATI,.008),(MATI+.05,0),(TOT,0)])[:,None]
     r=lambda w,a,b:np.sqrt((w[int(a*SR):int(b*SR)]**2).mean())+1e-9;dk=np.ones(len(V));sx=np.ones(len(V))
@@ -86,9 +88,10 @@ def audio():
         if k in BISU:continue
         i,j=max(0,int((s-.15)*SR)),int((s+D(k)+.15)*SR);dk[i:j]=np.minimum(dk[i:j],min(1,r(V,s,s+D(k))*10**(-13/20)/r(LG,s,min(TOT,s+D(k)))));sx[i:j]=.65
     w=np.hanning(int(.25*SR));w/=w.sum();sm=lambda q:fftconvolve(np.pad(q,len(w)//2,'edge'),w,'valid')[:len(q)]
-    mix=(V+X*sm(sx)[:,None]+LG*sm(dk)[:,None])[:n];mix[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];e=int(.4*SR);mix[-e:]*=np.linspace(1,0,e)[:,None];m=np.tanh(mix*1.05);m*=.80/abs(m).max();sf.write(HERE+'jadi/mix0.wav',m,SR)
+    globals().update(_V=V,_LG=LG*sm(dk)[:,None]);mix=(V+X*sm(sx)[:,None]+LG*sm(dk)[:,None])[:n];mix[:int(.004*SR)]*=np.linspace(0,1,int(.004*SR))[:,None];e=int(.4*SR);mix[-e:]*=np.linspace(1,0,e)[:,None];m=np.tanh(mix*1.05);m*=.80/abs(m).max();sf.write(HERE+'jadi/mix0.wav',m,SR)
     uk=lambda f:subprocess.run(['ffmpeg','-hide_banner','-i',f,'-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True).stderr;I=lambda a:float(re.findall(r'I:\s+(-?[\d.]+) LUFS',a)[-1]);g=-14-I(uk(HERE+'jadi/mix0.wav'))
     for _ in range(3):subprocess.run(['ffmpeg','-y','-v','error','-i',HERE+'jadi/mix0.wav','-af',f'volume={g}dB,alimiter=limit=0.79:attack=3:release=60:level=0','-ar','48000','-c:a','pcm_s24le',HERE+'jadi/mix.wav'],check=True);b=uk(HERE+'jadi/mix.wav');g+=-14-I(b)
+    print('suara vs lagu dB',' '.join(f'{k}:{20*math.log10(r(V,s,s+D(k))/r(_LG,s,s+D(k))):.0f}' for k,s in KL),'| ganti musik di',round(BLK,2))
     print('LUFS',I(b),'puncak',re.findall(r'Peak:\s+(-?[\d.]+)',b)[-1],'naik',round(g,1))
 X_=lambda k:next(s[1] for s in SH if s[0]==k)
 if FR=='suara':audio();sys.exit()
