@@ -22,3 +22,10 @@ animasi/herlambang2/akhir/
 animasi/herlambang2/hasil/
 animasi/herlambang2/akhir_lama/
 !video/**/*.mp4
+animasi/balon/*.blend
+animasi/balon/uji/
+animasi/balon/akhir/
+animasi/balon/jadi/
+animasi/balon/ruas/
+animasi/balon/hasil/
+animasi/balon/*.log
