@@ -166,7 +166,7 @@ def main(out):
   lari=np.interp(np.arange(m),[0,e-q],[0,-1.6]);pos=q+np.cumsum(2**(lari/12))
   for c in(0,1): y[q:,c]=np.interp(pos,np.arange(N),y[:,c])
   tail=y[q:]*np.interp(T[q:],[T[q],AKHIR,AKHIR+.02],[.8,1.25,0])[:,None];y[q:]=tail
-  y+=.35*gema(np.where((T>AKHIR-.12)[:,None],y,0),1.9,2500,5)*(T>AKHIR)[:,None]
+  y+=.35*gema(np.where((T>AKHIR-.12)[:,None],y,0),1.9,2500,5)*.6*np.clip((T-AKHIR)/.03,0,1)[:,None]
   y=sosfiltfilt(butter(2,28,'high',fs=SR,output='sos'),y,axis=0)
   y*=np.interp(T,[DUR-.4,DUR],[1,0])[:,None]
   sf.write(out,y/abs(y).max()*.9,SR,subtype='PCM_24')
